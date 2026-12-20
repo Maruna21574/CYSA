@@ -318,44 +318,75 @@
                             </button>
                         </div>
 
-                        <dialog x-ref="popup" class="m-auto max-h-[90dvh] w-[min(44rem,calc(100%-1.5rem))] cursor-auto overflow-y-auto rounded-3xl bg-white p-0 text-left text-slate-700 shadow-2xl backdrop:bg-brand-950/70 backdrop:backdrop-blur-sm"
+                        <dialog x-ref="popup" id="popup-{{ $loop->iteration }}"
+                                class="m-auto max-h-[92dvh] w-[min(60rem,calc(100%-1.5rem))] cursor-auto overflow-y-auto rounded-[1.75rem] bg-white p-0 text-left text-slate-700 shadow-[0_40px_120px_-20px_rgb(8_17_32/0.6)] outline-none backdrop:bg-brand-950/75 backdrop:backdrop-blur-md lg:overflow-hidden"
                                 aria-labelledby="tema-{{ $loop->iteration }}" @click="$event.target === $el && $el.close()">
-                            <div class="sticky top-0 flex items-center justify-between gap-4 bg-linear-to-r from-brand-900 to-brand-600 px-6 py-5 text-white sm:px-8">
-                                <h3 id="tema-{{ $loop->iteration }}" class="font-display flex items-center gap-3 text-xl font-bold sm:text-2xl"><x-icon :name="$icon" class="size-7" />{{ __($title) }}</h3>
-                                <button type="button" class="rounded-full bg-white/15 p-2 transition hover:bg-white/30" @click="$refs.popup.close()">
+                            <div class="relative grid grid-cols-1 lg:h-[min(40rem,92dvh)] lg:grid-cols-[21rem_minmax(0,1fr)]">
+                                <button type="button" class="absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:rotate-90 hover:bg-rose-600 lg:bg-brand-50 lg:text-brand-900 lg:hover:text-white" @click="$refs.popup.close()">
                                     <span class="sr-only">{{ __('Zavrieť') }}</span><x-icon name="x" class="size-5" />
                                 </button>
-                            </div>
 
-                            <div class="flex flex-col gap-6 px-6 py-6 sm:px-8">
-                                <p class="text-lg leading-8 text-brand-900">{{ __($about) }}</p>
-
-                                <div>
-                                    <h4 class="text-xs font-bold tracking-widest text-rose-600 uppercase">{{ __('Situácie z práce') }}</h4>
-                                    <ul class="mt-3 flex flex-col gap-2 leading-7">
-                                        @foreach ($situations as $situation)
-                                            <li class="flex items-start gap-3"><x-icon name="alert" class="mt-1.5 size-4 text-rose-600" />{{ __($situation) }}</li>
-                                        @endforeach
-                                    </ul>
+                                {{-- Cover: what the topic is --}}
+                                <div class="relative isolate flex flex-col overflow-hidden bg-linear-to-b from-brand-900 to-brand-600 p-7 text-white sm:p-9">
+                                    <span class="pointer-events-none absolute -right-16 -bottom-16 -z-10 text-white/[0.06]" aria-hidden="true"><x-icon :name="$icon" class="size-72" /></span>
+                                    <p class="font-display flex items-baseline gap-1.5 tabular-nums" aria-hidden="true">
+                                        <span class="text-5xl font-bold">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                        <span class="text-sm text-brand-300">/ {{ str_pad((string) $loop->count, 2, '0', STR_PAD_LEFT) }}</span>
+                                    </p>
+                                    <span class="mt-5 block h-1 w-12 rounded-full bg-rose-500" aria-hidden="true"></span>
+                                    <h3 id="tema-{{ $loop->iteration }}" class="font-display mt-5 text-3xl leading-tight font-bold tracking-tight text-balance outline-none" tabindex="-1" autofocus>{{ __($title) }}</h3>
+                                    <p class="mt-4 leading-7 text-brand-100">{{ __($about) }}</p>
+                                    <div class="mt-8 border-t border-white/15 pt-6 lg:mt-auto">
+                                        <h4 class="text-xs font-bold tracking-widest text-rose-300 uppercase">{{ __('Ako sa na to zameriame') }}</h4>
+                                        <ol class="mt-4 flex flex-col gap-3">
+                                            @foreach ([['book', 'Výklad', 'na príkladoch z praxe'], ['check-circle', 'Test', 's vysvetlením odpovedí'], ['chart', 'Porovnanie', 'vstupu a výstupu']] as [$stepIcon, $step, $note])
+                                                <li class="flex items-center gap-3">
+                                                    <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10"><x-icon :name="$stepIcon" class="size-5" /></span>
+                                                    <p class="text-sm leading-5"><span class="block font-bold">{{ __($step) }}</span><span class="text-brand-200">{{ __($note) }}</span></p>
+                                                </li>
+                                            @endforeach
+                                        </ol>
+                                    </div>
                                 </div>
 
-                                <div>
-                                    <h4 class="text-xs font-bold tracking-widest text-rose-600 uppercase">{{ __('Čo sa zamestnanec naučí') }}</h4>
-                                    <ul class="mt-3 flex flex-col gap-2 leading-7">
-                                        @foreach ($skills as $skill)
-                                            <li class="flex items-start gap-3"><x-icon name="check" class="mt-1.5 size-4 text-brand-600" />{{ __($skill) }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
+                                <div class="flex min-h-0 flex-col">
+                                    <div class="min-h-0 flex-1 px-6 py-7 sm:px-9 sm:py-9 lg:overflow-y-auto">
+                                        <h4 class="font-display pr-12 text-lg font-bold text-brand-900">{{ __('Situácie z práce') }}</h4>
+                                        <ul class="mt-4 flex flex-col gap-2.5">
+                                            @foreach ($situations as $situation)
+                                                <li class="rounded-2xl rounded-tl-md bg-slate-100 px-5 py-3.5 leading-7 text-slate-800">{{ __($situation) }}</li>
+                                            @endforeach
+                                        </ul>
 
-                                <div class="rounded-2xl bg-brand-50 p-5">
-                                    <h4 class="font-bold text-brand-900">{{ __('Ako sa na to zameriame') }}</h4>
-                                    <p class="mt-1 leading-7">{{ __('Krátky výklad na príkladoch z praxe, test s vysvetlením každej odpovede a porovnanie vstupného a výstupného výsledku, aby bolo vidieť posun.') }}</p>
-                                </div>
+                                        <h4 class="font-display mt-9 text-lg font-bold text-brand-900">{{ __('Čo sa zamestnanec naučí') }}</h4>
+                                        <ol class="mt-2 divide-y divide-brand-100">
+                                            @foreach ($skills as $skill)
+                                                <li class="flex items-center gap-4 py-3.5">
+                                                    <span class="font-display flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">{{ $loop->iteration }}</span>
+                                                    <span class="leading-6 font-medium text-brand-900">{{ __($skill) }}</span>
+                                                </li>
+                                            @endforeach
+                                        </ol>
 
-                                <a href="#kontakt" @click="$refs.popup.close()" class="inline-flex items-center justify-center gap-2 self-start rounded-full bg-rose-600 px-6 py-3 font-semibold text-white transition hover:bg-rose-700">
-                                    {{ __('Mám záujem o túto tému') }}<x-icon name="chevron-right" class="size-5" />
-                                </a>
+                                    </div>
+
+                                    <div class="sticky bottom-0 flex items-center justify-between gap-3 border-t border-brand-100 bg-white px-6 py-4 sm:px-9">
+                                        <div class="flex gap-2">
+                                            <button type="button" class="flex size-11 items-center justify-center rounded-full border border-brand-200 text-brand-900 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+                                                    @click="$refs.popup.close(); document.getElementById('popup-{{ $loop->first ? $loop->count : $loop->iteration - 1 }}').showModal()">
+                                                <span class="sr-only">{{ __('Predchádzajúca téma') }}</span><x-icon name="chevron-left" class="size-5" />
+                                            </button>
+                                            <button type="button" class="flex size-11 items-center justify-center rounded-full border border-brand-200 text-brand-900 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white"
+                                                    @click="$refs.popup.close(); document.getElementById('popup-{{ $loop->last ? 1 : $loop->iteration + 1 }}').showModal()">
+                                                <span class="sr-only">{{ __('Ďalšia téma') }}</span><x-icon name="chevron-right" class="size-5" />
+                                            </button>
+                                        </div>
+                                        <a href="#kontakt" @click="$refs.popup.close()" class="inline-flex items-center gap-3 rounded-full bg-rose-600 py-1.5 pr-1.5 pl-5 text-sm font-semibold text-white transition hover:bg-rose-700">
+                                            {{ __('Mám záujem') }}
+                                            <span class="flex size-8 items-center justify-center rounded-full bg-white text-rose-600"><x-icon name="chevron-right" class="size-4" /></span>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </dialog>
                     </li>
