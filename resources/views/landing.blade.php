@@ -50,21 +50,21 @@
     <a href="#obsah" class="sr-only z-50 bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{{ __('Preskočiť na obsah') }}</a>
 
     <header class="fixed inset-x-0 top-3 z-40 px-4" x-data="{ open: false }" @keydown.escape.window="open = false">
-        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-brand-900 via-brand-700 to-brand-600 px-4 py-3 text-white shadow-xl ring-1 shadow-brand-900/30 ring-white/15 sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
-            <a href="{{ route('home') }}" class="text-white"><x-logo class="h-6" /></a>
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-white px-4 py-3 shadow-[0_14px_40px_-8px_rgb(13_27_50/0.28)] sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
+            <a href="{{ route('home') }}" class="text-brand-600"><x-logo class="h-6" /></a>
 
-            <ul class="hidden items-center gap-6 text-sm font-semibold text-brand-100 lg:flex">
+            <ul class="hidden items-center gap-6 text-sm font-semibold text-slate-700 lg:flex">
                 @foreach ($nav as $anchor => $label)
-                    <li><a href="#{{ $anchor }}" class="transition hover:text-white hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8">{{ __($label) }}</a></li>
+                    <li><a href="#{{ $anchor }}" class="transition hover:text-rose-600 hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8">{{ __($label) }}</a></li>
                 @endforeach
-                <li><a href="{{ route('certificates.verify') }}" class="transition hover:text-white hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8">{{ __('Overiť certifikát') }}</a></li>
+                <li><a href="{{ route('certificates.verify') }}" class="transition hover:text-rose-600 hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8">{{ __('Overiť certifikát') }}</a></li>
             </ul>
 
             <div class="flex items-center gap-2">
-                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700">
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
                     <x-icon :name="auth()->check() ? 'home' : 'lock'" class="size-4" />{{ auth()->check() ? __('Do aplikácie') : __('Prihlásenie') }}
                 </a>
-                <button type="button" class="rounded-lg p-2 text-white hover:bg-white/10 lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
+                <button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
                     <span class="sr-only">{{ __('Menu') }}</span>
                     <x-icon name="menu" class="size-6" />
                 </button>
