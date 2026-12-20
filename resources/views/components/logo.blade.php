@@ -1,10 +1,9 @@
-{{-- CYSA wordmark: hand-drawn letters, the square inside the A takes the accent colour. --}}
-<svg {{ $attributes->merge(['class' => 'h-6 w-auto shrink-0']) }} viewBox="0 0 124 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ config('app.name') }}">
-    <g stroke="currentColor" stroke-width="7" stroke-linejoin="miter">
-        <path d="M27 8.2A12.5 12.5 0 1 0 27 23.8" />
-        <path d="M32 3.5 44 17 56 3.5M44 16v12.5" />
-        <path d="M84 8c-3-5.500-20-6-19 2.5.800 7 19 3.500 19 11.5 0 8.500-16 8-20 2" />
-        <path d="M91 30 106 5l15 25" />
+{{-- CYSA wordmark drawn from exact arcs and straight cuts, so it stays sharp at any size. The square inside the A takes the accent colour. --}}
+<svg {{ $attributes->merge(['class' => 'h-6 w-auto shrink-0']) }} viewBox="0 0 124 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ config('app.name') }}" shape-rendering="geometricPrecision">
+    <g stroke="currentColor" stroke-width="6">
+        <path d="M22.5 9.5a9.2 9.2 0 1 0 0 13" />
+        <path d="M82 7H70.5a4.5 4.5 0 0 0 0 9h6a4.5 4.5 0 0 1 0 9H64" />
     </g>
-    <path class="fill-accent" d="M103 22.5h6v6h-6z" />
+    <path fill="currentColor" d="M29.5 4h7.6l6.4 8.4L49.9 4h7.6L46.6 17.6V28h-6.2V17.6zM87 28l13.2-24h7.6L121 28h-7.2l-9.8-18-9.8 18z" />
+    <path class="fill-accent" d="M101 21.5h6V28h-6z" />
 </svg>
