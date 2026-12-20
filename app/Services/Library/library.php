@@ -32,11 +32,6 @@ $courses = [
         'topic' => 'hesla-a-autentifikacia',
         'description' => 'Ako chrániť firemné účty: dlhé a jedinečné heslá, správca hesiel a viacfaktorové overenie.',
         'sources' => ['nist', 'hibp', 'tips'],
-        'chapters' => [
-            ['Ako útočníci získavajú heslá', '<p>Útočník heslá väčšinou neháda po jednom. Používa hotové zoznamy a programy, ktoré vyskúšajú obrovské množstvo kombinácií.</p><h2>Najčastejšie spôsoby</h2><ul><li><strong>Únik z inej služby:</strong> heslo z napadnutého e-shopu útočník vyskúša aj na firemnej pošte.</li><li><strong>Hádanie bežných hesiel:</strong> mená, roky narodenia, „Heslo123“ či názov firmy.</li><li><strong>Phishing:</strong> falošná prihlasovacia stránka, na ktorej heslo odovzdáte sami.</li><li><strong>Škodlivý program</strong>, ktorý zaznamenáva stlačené klávesy alebo vyberie heslá z prehliadača.</li></ul><h2>Príklad z praxe</h2><p>Zamestnanec používa rovnaké heslo do pracovnej pošty aj na fóre o záhradkárčení. Fórum napadnú, databáza unikne a o pár dní sa niekto cudzí prihlási do firemnej schránky a začne odberateľom posielať faktúry s iným číslom účtu.</p>'],
-            ['Silné heslo a správca hesiel', '<p>Na sile hesla rozhoduje predovšetkým <strong>dĺžka</strong> a <strong>jedinečnosť</strong>.</p><h2>Pravidlá</h2><ul><li>Ak je heslo jedinou ochranou účtu, použite aspoň <strong>15 znakov</strong>.</li><li>Dobre funguje fráza z niekoľkých náhodných slov, ktoré spolu nesúvisia.</li><li>Každý účet má iné heslo.</li><li>Heslo meňte, keď je podozrenie na únik. Vynútená pravidelná zmena vedie k slabým heslám typu „Jar2026!“, „Leto2026!“.</li></ul><h2>Správca hesiel</h2><p>Zapamätať si desiatky jedinečných hesiel nejde. Správca hesiel ich vygeneruje, bezpečne uloží a vyplní len na správnej adrese. Vám stačí jedno silné hlavné heslo. Používajte nástroj, ktorý schválilo vaše IT.</p>'],
-            ['Viacfaktorové overenie', '<p>Viacfaktorové overenie (MFA) pridáva k heslu druhý dôkaz: potvrdenie v aplikácii, kód, bezpečnostný kľúč alebo odtlačok prsta.</p><h2>Od najsilnejšieho po najslabší</h2><ul><li>bezpečnostný kľúč alebo passkey – odolný voči phishingu,</li><li>overovacia aplikácia,</li><li>kód cez SMS – slabší, ale stále lepší než nič.</li></ul><h2>Pozor na zahltenie výzvami</h2><p>Útočník, ktorý pozná heslo, môže posielať jednu výzvu na potvrdenie za druhou a čakať, že ju z otravy schválite. <strong>Výzvu, ktorú ste nevyvolali, vždy odmietnite</strong>, zmeňte heslo a informujte IT.</p><blockquote>Kód z SMS ani z aplikácie nikdy nikomu nediktujte. Ani „technickej podpore“.</blockquote>'],
-        ],
         'questions' => [
             ['single', 'Ktoré heslo je najbezpečnejšie?', ['Firma2026!', '*mačka-vlak-oblak-kompas-72', 'P@ssw0rd', 'Janko1985'], 'Dlhú frázu z náhodných slov je ťažké uhádnuť a dá sa zapamätať.'],
             ['tf', 'Dostatočne dlhé heslo môžem bez rizika použiť na viacerých účtoch.', false, 'Ak heslo unikne z jednej služby, útočník ho vyskúša všade.'],
@@ -54,11 +49,6 @@ $courses = [
         'topic' => 'phishing',
         'description' => 'Ako spoznať podvodný e-mail, SMS či telefonát a čo urobiť, keď už ste klikli.',
         'sources' => ['phishing', 'skcert', 'police'],
-        'chapters' => [
-            ['Čo je phishing a aké má podoby', '<p>Phishing je podvodná správa, ktorá sa tvári dôveryhodne a chce, aby ste niečo urobili: klikli, zadali údaje, otvorili prílohu alebo zaplatili.</p><h2>Podoby</h2><ul><li><strong>Phishing</strong> – hromadný e-mail.</li><li><strong>Spear phishing</strong> – správa na mieru, s vaším menom a skutočnými okolnosťami.</li><li><strong>Smishing</strong> – podvod cez SMS.</li><li><strong>Vishing</strong> – podvod cez telefón.</li><li><strong>Quishing</strong> – QR kód, ktorý vedie na falošnú stránku.</li></ul><p>Dnešné podvodné správy bývajú napísané bez chýb. Na gramatiku sa nespoliehajte.</p>'],
-            ['Ako podvodnú správu rozpoznať', '<h2>Skontrolujte štyri veci</h2><ul><li><strong>Odosielateľ:</strong> nerozhoduje zobrazené meno, ale adresa za znakom @. Sledujte zámeny ako „rn“ namiesto „m“ či nulu namiesto O.</li><li><strong>Odkaz:</strong> pred kliknutím nad ním podržte kurzor a prečítajte skutočnú adresu. V telefóne odkaz pridržte.</li><li><strong>Nátlak:</strong> „do hodiny“, „posledná výzva“, „inak zablokujeme účet“.</li><li><strong>Požiadavka:</strong> heslo, kód, platba, zmena čísla účtu, povolenie makier.</li></ul><h2>Príklad</h2><p>„Vaša schránka je plná. Prihláste sa do 2 hodín, inak prídete o e-maily.“ Odkaz vedie na adresu, ktorá s vašou firmou nemá nič spoločné. Správny postup: neklikať a nahlásiť.</p>'],
-            ['Klikol som. Čo teraz?', '<p>Chyba sa môže stať každému. Najhoršie je mlčať – rýchle nahlásenie často zabráni škode.</p><h2>Postup</h2><ul><li>Ihneď informujte IT alebo zodpovednú osobu, aj keď si nie ste istí.</li><li>Ak ste zadali heslo, zmeňte ho (z iného, bezpečného zariadenia) všade, kde ste ho používali.</li><li>Ak ste otvorili prílohu, odpojte počítač od siete a nevypínajte ho bez pokynu IT.</li><li>Ak ste zaplatili, okamžite volajte banku a políciu (158).</li><li>Správu nemažte, je to dôkaz.</li></ul>'],
-        ],
         'questions' => [
             ['single', 'E-mail „od banky“ prišiel z adresy info@banka-overenie.example. Čo je najpodozrivejšie?', ['Má predmet', '*Doména, ktorá banke nepatrí', 'Prišiel ráno', 'Obsahuje logo'], 'Logo aj meno sa dajú napodobniť, doménu treba skontrolovať.'],
             ['multi', 'Ktoré znaky môžu prezrádzať phishing?', ['*Časový nátlak', '*Žiadosť o kód z SMS', '*Odkaz vedie inam, než sľubuje text', 'Správa obsahuje vaše meno'], 'Meno v správe nie je znakom bezpečia ani podvodu.'],
@@ -76,11 +66,6 @@ $courses = [
         'topic' => 'socialne-inzinierstvo',
         'description' => 'Manipulácia ľudí: falošný riaditeľ, falošná podpora, cudzia osoba v kancelárii a ako sa brániť.',
         'sources' => ['europol', 'skcert', 'police'],
-        'chapters' => [
-            ['Ako funguje manipulácia', '<p>Sociálny inžinier nehľadá chybu v počítači, ale v ľudskej povahe. Využíva vlastnosti, ktoré sú inak dobré: ochotu pomôcť, rešpekt k autorite a snahu vyhovieť rýchlo.</p><h2>Páky, ktoré útočník používa</h2><ul><li><strong>Autorita:</strong> „Volám z vedenia.“</li><li><strong>Naliehavosť:</strong> „Ak to nestihneme do obeda, prídeme o zákazku.“</li><li><strong>Dôvera:</strong> pozná mená kolegov a firemné výrazy.</li><li><strong>Protislužba:</strong> „Pomôžem vám, len mi nadiktujte kód.“</li><li><strong>Zvedavosť:</strong> nájdený USB kľúč s nápisom „Mzdy“.</li></ul>'],
-            ['Falošný riaditeľ a falošná podpora', '<h2>Podvod s falošným nadriadeným</h2><p>Účtovníčka dostane správu: „Som na rokovaní, nevolajte. Uhraďte súrne faktúru, vec je dôverná.“ Spája autoritu, ponáhľanie a zákaz overenia. Hlas aj video sa dnes dajú napodobniť umelou inteligenciou, preto ani známy hlas nie je dôkazom.</p><h2>Falošná technická podpora</h2><p>Volajúci tvrdí, že váš počítač je napadnutý, a žiada nainštalovať program na vzdialený prístup. Skutočné IT vás nebude nútiť inštalovať neznámy nástroj ani diktovať heslo.</p><h2>Obrana</h2><p><strong>Overte požiadavku iným kanálom</strong> – zavolajte na číslo, ktoré už poznáte. Pri platbách platí pravidlo dvoch osôb.</p>'],
-            ['Osobný kontakt a priestory firmy', '<p>Útočník môže prísť aj osobne: ako kuriér, technik alebo nový kolega s plnými rukami, ktorému ochotne podržíte dvere.</p><ul><li>Neznámych ľudí bez sprievodu slušne oslovte a nasmerujte na recepciu.</li><li>Nikoho nevpúšťajte na svoju vstupnú kartu.</li><li>Nepripájajte nájdené ani darované USB zariadenia, odovzdajte ich IT.</li><li>Pred odchodom od stola zamknite obrazovku a odložte dokumenty.</li></ul><blockquote>Zdvorilé „dovoľte, overím si to“ je profesionálne, nie nezdvorilé.</blockquote>'],
-        ],
         'questions' => [
             ['single', 'Správa „od riaditeľa“ žiada o súrne kúpenie darčekových kariet a zaslanie kódov. Čo urobíte?', ['Kúpim ich', '*Overím požiadavku telefonicky na známom čísle', 'Pošlem polovicu kódov', 'Odpíšem a počkám na odpoveď v tej istej správe'], 'Darčekové karty a tajnosť sú typické znaky podvodu.'],
             ['tf', 'Ak v telefóne spoznávam hlas nadriadeného, požiadavku na platbu netreba overovať.', false, 'Hlas sa dá napodobniť umelou inteligenciou.'],
@@ -98,11 +83,6 @@ $courses = [
         'topic' => 'socialne-siete',
         'description' => 'Čo o sebe a o firme zverejňujeme, ako to zneužívajú útočníci a ako si nastaviť súkromie.',
         'sources' => ['social', 'tips', 'uoou'],
-        'chapters' => [
-            ['Digitálna stopa', '<p>Útočník si pred útokom o firme a ľuďoch zisťuje všetko verejne dostupné: pozície, mená nadriadených, formát e-mailových adries, dodávateľov, termíny dovoleniek.</p><p>Z drobností poskladá správu, ktorá pôsobí presne ako od kolegu. „Ahoj, píšem k tej konferencii v Brne, posielam upravený program“ znie dôveryhodne, ak ste účasť sami zverejnili.</p>'],
-            ['Čo na internet nepatrí', '<ul><li>fotky s obrazovkou, tabuľou, dokumentmi či menovkou v zábere,</li><li>fotky vstupnej karty alebo kľúčov,</li><li>informácie o zákazníkoch, projektoch a vnútorných problémoch,</li><li>presný rozvrh, aktuálna poloha a oznámenie o dlhšej neprítomnosti,</li><li>fotky kolegov bez ich súhlasu.</li></ul><h2>Pred zverejnením sa opýtajte</h2><p>Mohol by niekto túto informáciu použiť proti mne, kolegovi alebo firme? Ak áno, nezverejňujte ju.</p>'],
-            ['Súkromie a falošné profily', '<h2>Nastavenia</h2><ul><li>Obmedzte, kto vidí príspevky, zoznam priateľov a kontaktné údaje.</li><li>Zapnite viacfaktorové overenie.</li><li>Raz za čas skontrolujte prihlásené zariadenia a prepojené aplikácie.</li></ul><h2>Falošné profily</h2><p>Falošný náborár alebo „bývalý kolega“ pošle žiadosť o spojenie a neskôr súbor s „ponukou práce“. Varovné znaky: nový profil, málo kontaktov, fotka ako z katalógu a rýchly presun konverzácie inam. Podozrivý profil nahláste prevádzkovateľovi siete.</p>'],
-        ],
         'questions' => [
             ['single', 'Ktorá fotka je najrizikovejšia na zverejnenie?', ['Káva na terase', '*Kancelársky stôl s monitorom, na ktorom je otvorený e-mail', 'Západ slnka', 'Vlastný obed'], 'Z obrazovky sa dajú vyčítať mená, adresy aj obsah správ.'],
             ['tf', 'Informácie z verejných profilov môže útočník použiť na presvedčivejší podvod.', true, 'Presne na tom je postavený cielený phishing.'],
@@ -120,11 +100,6 @@ $courses = [
         'topic' => 'osobne-udaje-a-gdpr',
         'description' => 'Čo sú osobné údaje, aké zásady platia pri práci s nimi a čo robiť pri ich úniku.',
         'sources' => ['gdpr', 'uoou'],
-        'chapters' => [
-            ['Čo je osobný údaj', '<p>Osobný údaj je každá informácia o identifikovanej alebo identifikovateľnej fyzickej osobe.</p><ul><li>meno, adresa, telefón, e-mail,</li><li>fotografia a záznam z kamery,</li><li>IP adresa, poloha, identifikátor zariadenia,</li><li>osobné číslo zamestnanca, číslo účtu.</li></ul><h2>Osobitné kategórie</h2><p>Zdravotný stav, rasový alebo etnický pôvod, politické názory, náboženské presvedčenie, členstvo v odboroch, genetické a biometrické údaje či sexuálna orientácia sa chránia prísnejšie.</p>'],
-            ['Zásady práce s údajmi', '<ul><li><strong>Zákonnosť a transparentnosť:</strong> na spracúvanie musí byť právny dôvod a človek o ňom vie.</li><li><strong>Účel:</strong> údaje získané na jeden účel nepoužívajte na iný.</li><li><strong>Minimalizácia:</strong> zbierajte a posielajte len to, čo je naozaj potrebné.</li><li><strong>Správnosť</strong> a <strong>obmedzené uchovávanie</strong>.</li><li><strong>Bezpečnosť:</strong> prístup majú len tí, ktorí ho potrebujú.</li></ul><h2>V praxi</h2><ul><li>Pred odoslaním skontrolujte príjemcu, pri hromadnej pošte použite skrytú kópiu.</li><li>Dokumenty nenechávajte na stole ani v tlačiarni.</li><li>Firemné údaje neposielajte na súkromný e-mail a nevkladajte do neschválených nástrojov vrátane verejných AI služieb.</li></ul>'],
-            ['Únik údajov a práva ľudí', '<h2>Porušenie ochrany údajov</h2><p>Je to napríklad e-mail so zoznamom klientov poslaný zlému príjemcovi, stratený notebook alebo neoprávnený prístup. Prevádzkovateľ ho musí oznámiť úradu <strong>do 72 hodín</strong> od zistenia, ak nie je nepravdepodobné, že povedie k riziku pre ľudí. Pri vysokom riziku informuje aj dotknuté osoby.</p><p><strong>Preto incident ohláste zodpovednej osobe ihneď</strong> – lehota začína bežať, keď sa o ňom firma dozvie.</p><h2>Práva ľudí</h2><p>Prístup k údajom, oprava, vymazanie, obmedzenie, prenosnosť a námietka. Žiadosť odovzdajte zodpovednej osobe, neodkladajte ju.</p><p>Pokuty môžu dosiahnuť až 20 miliónov eur alebo 4 % celosvetového ročného obratu.</p>'],
-        ],
         'questions' => [
             ['multi', 'Ktoré z nasledujúcich sú osobné údaje?', ['*Meno a priezvisko', '*IP adresa', '*Fotografia tváre', 'Cena kancelárskeho papiera'], 'Rozhoduje, či sa podľa údaja dá identifikovať človek.'],
             ['single', 'Ktorý údaj patrí do osobitnej kategórie?', ['Telefónne číslo', '*Informácia o zdravotnom stave', 'Pracovná pozícia', 'Poštové smerovacie číslo'], 'Zdravotné údaje majú prísnejšiu ochranu.'],
@@ -142,11 +117,6 @@ $courses = [
         'topic' => 'malver-a-podvodne-aplikacie',
         'description' => 'Ako sa škodlivý program dostane do firmy, ako mu predísť a čo robiť, keď sa to stane.',
         'sources' => ['ransom', 'skcert', 'devices'],
-        'chapters' => [
-            ['Čo je malvér', '<p>Malvér je každý škodlivý program.</p><ul><li><strong>Ransomvér</strong> zašifruje súbory a žiada výkupné, často údaje aj ukradne.</li><li><strong>Trójsky kôň</strong> sa tvári ako užitočný program.</li><li><strong>Spyware</strong> a keylogger tajne sledujú, čo robíte.</li><li><strong>Červ</strong> sa sám šíri sieťou.</li></ul><h2>Ako sa dostane dnu</h2><p>Prílohou e-mailu, dokumentom s makrami, programom z neznámej stránky, falošnou aktualizáciou v prehliadači, USB kľúčom alebo cez neaktualizovaný systém.</p>'],
-            ['Ako sa chrániť', '<ul><li>Inštalujte len softvér schválený firmou a z oficiálnych zdrojov.</li><li>Aktualizácie neodkladajte – opravujú známe diery.</li><li>Nepovoľujte makrá v dokumente, ktorý ste nečakali.</li><li>Pozor na dvojité prípony, napríklad „faktura.pdf.exe“.</li><li>Antivírus nevypínajte.</li></ul><h2>Zálohy</h2><p>Dobré pravidlo 3-2-1: <strong>tri</strong> kópie údajov, na <strong>dvoch</strong> rôznych nosičoch, <strong>jedna</strong> mimo firmy alebo odpojená od siete. Pracovné súbory ukladajte tam, kde ich firma zálohuje.</p>'],
-            ['Keď je počítač napadnutý', '<h2>Príznaky</h2><p>Súbory sa nedajú otvoriť alebo majú čudné prípony, objaví sa žiadosť o platbu, počítač sa správa nezvyčajne, spustili sa neznáme programy.</p><h2>Postup</h2><ul><li>Okamžite odpojte sieťový kábel a vypnite Wi-Fi.</li><li>Zavolajte IT. Zariadenie sami nečistite ani nepreinštalujte.</li><li>Odfoťte hlásenie a zapíšte, čo ste robili pred ním.</li><li>Výkupné neplaťte na vlastnú päsť – platba nezaručuje obnovu.</li></ul><p>Na stránke No More Ransom sú bezplatné dešifrovacie nástroje pre niektoré druhy ransomvéru.</p>'],
-        ],
         'questions' => [
             ['single', 'Čo robí ransomvér?', ['Zrýchľuje počítač', '*Zašifruje súbory a žiada výkupné', 'Aktualizuje systém', 'Zálohuje údaje'], 'Často údaje pred zašifrovaním aj ukradne.'],
             ['single', 'Ktorý súbor je najpodozrivejší?', ['zmluva.pdf', 'fotka.jpg', '*faktura.pdf.exe', 'poznamky.txt'], 'Koncovka .exe znamená spustiteľný program.'],
@@ -164,11 +134,6 @@ $courses = [
         'topic' => 'bezpecnost-zariadeni-a-sieti',
         'description' => 'Notebook, telefón, domáca a verejná sieť: ako pracovať bezpečne kdekoľvek.',
         'sources' => ['devices', 'tips', 'skcert'],
-        'chapters' => [
-            ['Základná ochrana zariadenia', '<ul><li>Obrazovku zamykajte pri každom odchode (Windows + L).</li><li>Telefón chráňte PIN kódom alebo biometriou.</li><li>Zapnuté šifrovanie disku chráni údaje pri krádeži.</li><li>Aktualizácie inštalujte čo najskôr.</li><li>Nepožičiavajte pracovné zariadenie rodine.</li></ul><p>Stratu alebo krádež <strong>ohláste okamžite</strong>, aj v noci. IT vie zariadenie zablokovať alebo vymazať.</p>'],
-            ['Siete doma a na cestách', '<h2>Verejná Wi-Fi</h2><p>V kaviarni či vo vlaku neviete, kto sieť prevádzkuje. Útočník môže vytvoriť sieť s dôveryhodným názvom. Na pracovné veci použite mobilné dáta alebo firemnú VPN.</p><h2>Domáca sieť</h2><ul><li>Zmeňte predvolené heslo routera.</li><li>Používajte šifrovanie WPA2 alebo WPA3.</li><li>Router aktualizujte.</li><li>Pre hostí a inteligentné spotrebiče vytvorte oddelenú sieť.</li></ul>'],
-            ['Práca na verejnosti a zdieľanie súborov', '<ul><li>Sledujte, kto vám pozerá cez plece; pomáha privátny filter.</li><li>Citlivé hovory neveďte nahlas vo vlaku.</li><li>Zariadenie nenechávajte v aute ani na stole bez dozoru.</li><li>Nepoužívajte neznáme nabíjačky a cudzie USB kľúče.</li><li>Súbory zdieľajte len cez firemné úložisko, odkazom s obmedzeným prístupom a platnosťou.</li></ul>'],
-        ],
         'questions' => [
             ['single', 'Odchádzate od stola na 5 minút. Čo urobíte?', ['Nič, je to krátko', '*Zamknem obrazovku', 'Vypnem monitor', 'Otvorím prázdny dokument'], 'Na odoslanie e-mailu vo vašom mene stačí minúta.'],
             ['single', 'Potrebujete poslať firemné údaje z kaviarne. Najbezpečnejšie je:', ['Verejná Wi-Fi bez hesla', '*Mobilné dáta alebo firemná VPN', 'Sieť s názvom podniku, ktorú nepoznáte', 'Počítač v internetovej kaviarni'], 'Neznáma sieť môže byť podvrhnutá.'],
@@ -186,11 +151,6 @@ $courses = [
         'topic' => 'kybersikana',
         'description' => 'Ako rozpoznať online obťažovanie medzi kolegami aj od cudzích ľudí a ako sa brániť.',
         'sources' => ['nip', 'police', 'uoou'],
-        'chapters' => [
-            ['Ako vyzerá', '<p>Ide o opakované alebo závažné zosmiešňovanie, urážanie, zastrašovanie či vylučovanie pomocou technológií.</p><ul><li>posmešné správy alebo upravené fotky v skupinovom chate,</li><li>urážlivé e-maily a správy mimo pracovného času,</li><li>zverejnenie súkromných informácií,</li><li>zámerné vylúčenie z pracovnej komunikácie,</li><li>vydávanie sa za kolegu.</li></ul><p>Žart končí tam, kde druhému ubližuje a nemôže sa brániť alebo odmietnuť.</p>'],
-            ['Čo robiť, keď sa vás to týka', '<ul><li>Neodpovedajte v afekte.</li><li>Jasne a pokojne povedzte, že si to neželáte, ak je to bezpečné.</li><li><strong>Uchovajte dôkazy:</strong> snímky obrazovky s dátumom, e-maily, mená svedkov.</li><li>Obráťte sa na nadriadeného, personálne oddelenie alebo určenú osobu.</li><li>Pri vyhrážkach a vydieraní kontaktujte políciu (158).</li></ul><p>Zamestnávateľ je povinný obťažovanie riešiť a sťažovateľ nesmie byť za oznámenie postihovaný.</p>'],
-            ['Ako pomôcť kolegovi', '<p>Mlčiace publikum šikanu posilňuje.</p><ul><li>Nezdieľajte a „nelajkujte“ urážlivý obsah.</li><li>Dajte kolegovi najavo, že nie je sám.</li><li>Ponúknite sa ako svedok a pomôžte uchovať dôkazy.</li><li>Upozornite zodpovednú osobu.</li></ul>'],
-        ],
         'questions' => [
             ['single', 'Kolegovia v skupinovom chate opakovane zosmiešňujú jedného človeka. Čo urobíte?', ['Pridám sa', '*Nezapojím sa, podporím ho a upozorním zodpovednú osobu', 'Iba sa prizerám', 'Prepošlem to ďalej'], 'Mlčanie publika šikanu posilňuje.'],
             ['multi', 'Čo sú užitočné dôkazy?', ['*Snímky obrazovky s dátumom', '*Uložené e-maily', '*Mená svedkov', 'Zmazaná konverzácia'], 'Správy nemažte.'],
@@ -211,10 +171,6 @@ $programme = [
     'topic' => null,
     'description' => 'Vstupný test ukáže, čo už viete. Po prejdení ostatných kurzov výstupný test zmeria váš pokrok.',
     'sources' => ['skcert', 'nbu', 'zakon', 'nis2'],
-    'chapters' => [
-        ['Ako školenie prebieha', '<p>Útoky na firmy väčšinou nezačínajú prelomením techniky, ale správou alebo telefonátom, na ktorý niekto zareaguje. Preto je každý zamestnanec súčasťou obrany.</p><h2>Postup</h2><ul><li><strong>1. Vstupný test</strong> – urobte ho hneď, bez prípravy. Nejde o známku.</li><li><strong>2. Kurzy</strong> – prejdite si lekcie a záverečné testy.</li><li><strong>3. Výstupný test</strong> – ukáže, o koľko ste sa zlepšili.</li></ul>'],
-        ['Kam nahlásiť incident', '<p>Vo firme incident hláste <strong>ihneď</strong> IT alebo zodpovednej osobe. Zapíšte si ich kontakt tak, aby ste ho našli aj bez počítača.</p><ul><li>Polícia: <strong>158</strong>, tiesňová linka 112.</li><li>SK-CERT prijíma hlásenia o kybernetických incidentoch.</li><li>Pri podvodnej platbe volajte okamžite banku.</li></ul><p>Niektoré organizácie majú podľa zákona o kybernetickej bezpečnosti povinnosť závažné incidenty hlásiť a zamestnancov vzdelávať. Či sa to týka vašej firmy, vám povie zodpovedná osoba.</p>'],
-    ],
     'questions' => [],
 ];
 

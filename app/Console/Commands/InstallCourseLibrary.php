@@ -8,7 +8,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Signature('app:install-library {organization : ID organizácie}')]
+#[Signature('app:install-library {organization : ID organizácie} {--refresh : Prepísať texty lekcií už nahratých kurzov najnovšími}')]
 #[Description('Nahrá do firmy hotové kurzy s testami')]
 class InstallCourseLibrary extends Command
 {
@@ -24,6 +24,10 @@ class InstallCourseLibrary extends Command
         }
 
         $this->info('Pridané kurzy: '.$library->install($organization, $author));
+
+        if ($this->option('refresh')) {
+            $this->info('Aktualizované lekcie: '.$library->refresh($organization));
+        }
 
         return self::SUCCESS;
     }

@@ -19,6 +19,8 @@ use App\Models\Topic;
 use App\Models\User;
 use App\Services\Questions\QuestionService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Copies the ready-made courses (library.php) into a company. Each company gets its own copy,
@@ -111,19 +113,21 @@ class CourseLibrary
 
         $module = $course->modules()->create(['title' => 'Lekcie', 'position' => 0]);
 
-        foreach ($data['chapters'] as $position => [$title, $content]) {
-            $isLast = $position === array_key_last($data['chapters']);
+        $this->addCover($course);
+        $lessons = $this->lessons($data['slug']);
+
+        foreach ($lessons as $position => [$title, $content]) {
+            $isLast = $position === array_key_last($lessons);
 
             if ($isLast) {
-                $links = array_map(fn (string $key): string => '<li><a href="'.$sources[$key][1].'">'.e($sources[$key][0]).'</a></li>', $data['sources']);
-                $content .= '<h2>Zdroje a ďalšie čítanie</h2><ul>'.implode('', $links).'</ul>';
+                $content .= $this->sourceList($data['sources'], $sources);
             }
 
             $chapter = $module->chapters()->make([
                 'title' => $title,
                 'content' => $content,
                 'position' => $position,
-                'estimated_minutes' => 7,
+                'estimated_minutes' => $this->readingMinutes($content),
                 'requires_previous' => true,
                 'is_published' => true,
             ]);
@@ -144,6 +148,98 @@ class CourseLibrary
         }
 
         return $course;
+    }
+
+    /**
+     * Brings the texts and covers of already installed library courses up to date.
+     * Overwrites the company's own edits of those lessons, so it runs only on request.
+     *
+     * @return int number of lessons rewritten
+     */
+    public function refresh(Organization $organization): int
+    {
+        $library = require __DIR__.'/library.php';
+        $updated = 0;
+
+        foreach ([$library['programme'], ...$library['courses']] as $data) {
+            $course = Course::where('organization_id', $organization->id)->where('slug', $data['slug'])->first();
+
+            if (! $course) {
+                continue;
+            }
+
+            if ($course->cover_path === null) {
+                $this->addCover($course);
+            }
+
+            $lessons = $this->lessons($data['slug']);
+            $chapters = $course->chapters()->orderBy('position')->orderBy('id')->get();
+
+            foreach ($chapters as $index => $chapter) {
+                if (! isset($lessons[$index])) {
+                    continue;
+                }
+
+                [$title, $content] = $lessons[$index];
+
+                if ($index === array_key_last($lessons)) {
+                    $content .= $this->sourceList($data['sources'], $library['sources']);
+                }
+
+                $chapter->forceFill(['title' => $title, 'content' => $content, 'estimated_minutes' => $this->readingMinutes($content)])->save();
+                $updated++;
+            }
+        }
+
+        return $updated;
+    }
+
+    /**
+     * Lessons of a course: every "# Title" in its Markdown file starts one.
+     *
+     * @return list<array{string, string}> title and HTML
+     */
+    private function lessons(string $slug): array
+    {
+        $markdown = str_replace("\r\n", "\n", (string) file_get_contents(__DIR__.'/lessons/'.$slug.'.md'));
+        $parts = preg_split('/^# /m', $markdown, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        return array_map(function (string $part): array {
+            [$title, $body] = explode("\n", $part, 2);
+
+            return [trim($title), Str::markdown($body)];
+        }, $parts);
+    }
+
+    /**
+     * @param  list<string>  $keys
+     * @param  array<string, array{string, string}>  $sources
+     */
+    private function sourceList(array $keys, array $sources): string
+    {
+        $links = array_map(fn (string $key): string => '<li><a href="'.$sources[$key][1].'">'.e($sources[$key][0]).'</a></li>', $keys);
+
+        return '<h2>Zdroje a ďalšie čítanie</h2><ul>'.implode('', $links).'</ul>';
+    }
+
+    private function readingMinutes(string $html): int
+    {
+        $words = count(preg_split('/\s+/u', trim(strip_tags($html))) ?: []);
+
+        return max(2, (int) ceil($words / 130));
+    }
+
+    private function addCover(Course $course): void
+    {
+        $file = __DIR__.'/covers/'.$course->slug.'.jpg';
+
+        if (! is_file($file)) {
+            return;
+        }
+
+        $path = "courses/{$course->id}/cover/".Str::uuid().'.jpg';
+        Storage::disk(config('cysa.materials.disk'))->put($path, (string) file_get_contents($file));
+        $course->forceFill(['cover_path' => $path])->save();
     }
 
     /**

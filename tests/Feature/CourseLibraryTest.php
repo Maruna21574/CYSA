@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\Chapter;
 use App\Models\Course;
 use App\Models\Organization;
 use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CourseLibraryTest extends TestCase
@@ -26,6 +28,18 @@ class CourseLibraryTest extends TestCase
         $this->assertSame(10, Quiz::where('organization_id', $admin->organization_id)->count());
         $this->assertSame(80, Question::where('organization_id', $admin->organization_id)->count());
         $this->actingAs($admin)->get(route('trainer.courses.index'))->assertDontSee('Nahrať hotové kurzy');
+    }
+
+    public function test_installed_courses_have_long_lessons_and_a_cover(): void
+    {
+        Storage::fake(config('cysa.materials.disk'));
+        $admin = User::factory()->organizationAdmin()->for(Organization::factory())->create();
+
+        $this->actingAs($admin)->post(route('trainer.library.store'));
+
+        $this->assertSame(26, Chapter::count());
+        Chapter::all()->each(fn (Chapter $chapter) => $this->assertGreaterThan(900, mb_strlen(strip_tags($chapter->content)), $chapter->title));
+        Course::all()->each(fn (Course $course) => Storage::disk(config('cysa.materials.disk'))->assertExists((string) $course->cover_path));
     }
 
     public function test_every_library_question_has_a_correct_and_a_wrong_answer(): void
