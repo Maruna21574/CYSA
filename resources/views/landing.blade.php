@@ -40,7 +40,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ __('CYSA – online vzdelávacia platforma kybernetickej bezpečnosti pre firmy a organizácie. Kurzy, testy a certifikáty pre zamestnancov – phishing, heslá, GDPR a ďalšie základy.') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#dce4f0">
+    <meta name="theme-color" content="#93c5fd">
     <title>{{ config('app.name') }} · {{ __('Kybernetická bezpečnosť pre firmy a organizácie') }}</title>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/hero.js'])
@@ -87,15 +87,15 @@
 
     <main id="obsah">
         {{-- Hero --}}
-        <section class="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-white pt-28 pb-20 text-brand-900">
+        <section class="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden bg-gradient-to-br from-blue-300 via-blue-200 to-blue-100 pt-28 pb-20 text-brand-900">
             <canvas data-hero-canvas class="absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
 
             <div class="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
                 <div class="lg:col-span-6">
                     <h1 class="font-display text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl xl:text-7xl">
                         <span class="rise block [--delay:.1s]">{{ __('Kybernetická') }}</span>
-                        <span class="rise block [--delay:.22s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('bezpečnosť') }}</span> {{ __('pre') }}</span>
-                        <span class="rise block [--delay:.34s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('firmy') }}</span></span>
+                        <span class="rise block [--delay:.22s]"><span class="underline decoration-blue-600 decoration-4 underline-offset-8">{{ __('bezpečnosť') }}</span> {{ __('pre') }}</span>
+                        <span class="rise block [--delay:.34s]"><span class="underline decoration-blue-600 decoration-4 underline-offset-8">{{ __('firmy') }}</span></span>
                     </h1>
                     <p class="rise mt-8 max-w-lg text-lg leading-8 text-slate-700 [--delay:.55s]">
                         <strong class="font-semibold text-brand-900">{{ __('Pre zamestnancov firiem a organizácií.') }}</strong>
