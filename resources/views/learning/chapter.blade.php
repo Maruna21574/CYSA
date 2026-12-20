@@ -14,7 +14,7 @@
     <div class="mx-auto flex max-w-3xl flex-col gap-6">
         @if ($course->cover_path)
             <div class="relative">
-                <x-course-cover :course="$course" class="h-48 w-full rounded-2xl sm:h-64" />
+                <x-course-cover :course="$course" class="aspect-2/1 w-full rounded-2xl" />
                 @if ($chapter->estimated_minutes)
                     <span class="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-brand-900 shadow-lg"><x-icon name="clock" class="size-4 text-rose-600" />{{ __('Čítanie asi :minutes min', ['minutes' => $chapter->estimated_minutes]) }}</span>
                 @endif

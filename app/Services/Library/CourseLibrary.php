@@ -168,9 +168,7 @@ class CourseLibrary
                 continue;
             }
 
-            if ($course->cover_path === null) {
-                $this->addCover($course);
-            }
+            $this->addCover($course);
 
             $lessons = $this->lessons($data['slug']);
             $chapters = $course->chapters()->orderBy('position')->orderBy('id')->get();
@@ -239,7 +237,12 @@ class CourseLibrary
 
         $path = "courses/{$course->id}/cover/".Str::uuid().'.jpg';
         Storage::disk(config('cysa.materials.disk'))->put($path, (string) file_get_contents($file));
+        $previous = $course->cover_path;
         $course->forceFill(['cover_path' => $path])->save();
+
+        if ($previous !== null) {
+            Storage::disk(config('cysa.materials.disk'))->delete($previous);
+        }
     }
 
     /**

@@ -21,7 +21,7 @@
                             $next = $nextChapters[$course->id] ?? null;
                         @endphp
                         <article class="flex flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-lg shadow-brand-900/5">
-                            <x-course-cover :course="$course" class="h-32 w-full" />
+                            <x-course-cover :course="$course" class="aspect-2/1 w-full" />
                             <div class="flex flex-1 flex-col gap-3 p-5">
                                 <div class="flex items-start justify-between gap-2">
                                     <h3 class="font-bold text-brand-900">{{ $course->title }}</h3>
