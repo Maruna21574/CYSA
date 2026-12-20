@@ -9,7 +9,7 @@
             [route('trainer.questions.create'), 'question', __('Nová otázka')],
             [route('trainer.courses.index'), 'upload', __('Nahrať materiál')],
         ] as [$url, $icon, $label])
-            <a href="{{ $url }}" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-brand-600">
+            <a href="{{ $url }}" class="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white p-4 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-brand-600">
                 <span class="rounded-lg bg-brand-50 p-2 text-brand-700"><x-icon :name="$icon" /></span>{{ $label }}
             </a>
         @endforeach

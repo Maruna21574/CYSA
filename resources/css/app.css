@@ -172,3 +172,8 @@ trix-editor {
 html:has(dialog[open]) {
     overflow: hidden;
 }
+
+/* Signed-in screens share the landing page's display face for headings. */
+.app-shell :is(h1, h2) {
+    font-family: 'Bricolage Grotesque', var(--font-sans);
+}

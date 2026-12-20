@@ -13,7 +13,7 @@
 
     <div class="mx-auto flex max-w-3xl flex-col gap-6">
         @if ($chapter->content)
-            <article class="prose-content rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+            <article class="prose-content rounded-2xl border border-brand-100 bg-white p-6 shadow-xs">
                 {{-- Stored HTML is sanitized on write by App\Support\ContentSanitizer. --}}
                 {!! $chapter->content !!}
             </article>

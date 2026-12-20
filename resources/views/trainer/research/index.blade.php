@@ -10,7 +10,7 @@
             <x-link-button :href="route('trainer.quizzes.create')">{{ __('Vytvoriť test') }}</x-link-button>
         </x-empty-state>
     @else
-        <form method="GET" action="{{ route('trainer.research.index') }}" class="mb-6 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-3 sm:items-end">
+        <form method="GET" action="{{ route('trainer.research.index') }}" class="mb-6 grid gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-xs sm:grid-cols-3 sm:items-end">
             <div class="sm:col-span-1">
                 <label for="pair" class="block text-xs font-medium text-slate-600">{{ __('Dvojica testov') }}</label>
                 <select id="pair" name="pair" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm">

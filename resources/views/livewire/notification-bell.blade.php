@@ -8,7 +8,7 @@
         @endif
     </button>
 
-    <div x-show="open" x-transition.origin.top.right x-cloak class="absolute right-0 z-30 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white shadow-lg">
+    <div x-show="open" x-transition.origin.top.right x-cloak class="absolute right-0 z-30 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-brand-100 bg-white shadow-lg">
         <div class="flex items-center justify-between border-b border-slate-100 px-4 py-2">
             <span class="text-sm font-semibold text-slate-900">{{ __('Notifikácie') }}</span>
             @if ($unread > 0)

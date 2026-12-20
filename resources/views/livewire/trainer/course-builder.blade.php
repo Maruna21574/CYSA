@@ -5,7 +5,7 @@
 
     <div wire:sort="sortModule" class="flex flex-col gap-4">
         @forelse ($modules as $module)
-            <section wire:key="module-{{ $module->id }}" wire:sort:item="{{ $module->id }}" class="rounded-xl border border-slate-200 bg-white shadow-xs">
+            <section wire:key="module-{{ $module->id }}" wire:sort:item="{{ $module->id }}" class="rounded-2xl border border-brand-100 bg-white shadow-xs">
                 <header class="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
                     <button type="button" x-sort:handle class="cursor-grab rounded p-1 text-slate-400 hover:text-slate-600" title="{{ __('Presunúť modul') }}">
                         <x-icon name="drag" class="size-5" />

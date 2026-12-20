@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-4">
-    <div class="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-5">
+    <div class="grid gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-5">
         <div>
             <label for="audit-action" class="block text-xs font-medium text-slate-600">{{ __('Udalosť') }}</label>
             <select id="audit-action" wire:model.live="action" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm">

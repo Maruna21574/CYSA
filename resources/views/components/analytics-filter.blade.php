@@ -1,7 +1,7 @@
 @props(['filter', 'action', 'departments' => [], 'courses' => [], 'quizzes' => []])
 
 {{-- GET filter form shared by the analytics pages. --}}
-<form method="GET" action="{{ $action }}" class="mb-6 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
+<form method="GET" action="{{ $action }}" class="mb-6 grid gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
     @foreach ([['department', __('Oddelenie'), $departments, $filter->departmentId], ['course', __('Kurz'), $courses, $filter->courseId], ['quiz', __('Test'), $quizzes, $filter->quizId]] as [$name, $label, $options, $selected])
         @if ($options !== [])
             <div>

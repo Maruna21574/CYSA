@@ -12,7 +12,7 @@
         @else
             <ol wire:sort="sortQuestion" class="flex flex-col gap-2">
                 @foreach ($questions as $question)
-                    <li wire:key="quiz-question-{{ $question->id }}" wire:sort:item="{{ $question->id }}" class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
+                    <li wire:key="quiz-question-{{ $question->id }}" wire:sort:item="{{ $question->id }}" class="flex items-start gap-3 rounded-2xl border border-brand-100 bg-white p-3 shadow-xs">
                         <button type="button" x-sort:handle class="mt-0.5 cursor-grab text-slate-300 hover:text-slate-500">
                             <x-icon name="drag" class="size-5" /><span class="sr-only">{{ __('Presunúť otázku') }}</span>
                         </button>

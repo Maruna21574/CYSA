@@ -1,7 +1,7 @@
 @props(['title', 'description' => null, 'breadcrumbs' => []])
 
 {{-- $breadcrumbs: list of ['label' => ..., 'url' => ...]; the last item is the current page. --}}
-<div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div>
         @if ($breadcrumbs)
             <nav aria-label="{{ __('Navigačná cesta') }}" class="mb-2">
@@ -22,10 +22,11 @@
             </nav>
         @endif
 
-        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">{{ $title }}</h1>
+        <h1 class="text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">{{ $title }}</h1>
+        <span class="mt-3 block h-1 w-12 rounded-full bg-rose-600" aria-hidden="true"></span>
 
         @if ($description)
-            <p class="mt-1 text-sm text-slate-600">{{ $description }}</p>
+            <p class="mt-3 text-base text-slate-600">{{ $description }}</p>
         @endif
     </div>
 

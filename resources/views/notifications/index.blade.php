@@ -11,7 +11,7 @@
     @if ($notifications->isEmpty())
         <x-empty-state icon="bell" :title="__('Žiadne notifikácie')" />
     @else
-        <div class="flex flex-col divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div class="flex flex-col divide-y divide-slate-100 rounded-2xl border border-brand-100 bg-white shadow-xs">
             @foreach ($notifications as $notification)
                 <a href="{{ \App\Livewire\NotificationBell::safeUrl($notification->data['url'] ?? null) }}"
                    @class(['flex gap-3 px-4 py-3 hover:bg-slate-50', 'bg-brand-50/60' => $notification->read_at === null])>

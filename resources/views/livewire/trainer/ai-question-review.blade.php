@@ -19,7 +19,7 @@
         </div>
 
         @if ($generation->warnings)
-            <details class="rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-600">
+            <details class="rounded-2xl border border-brand-100 bg-white p-3 text-sm text-slate-600">
                 <summary class="cursor-pointer font-medium">{{ trans_choice('{1} :count návrh bol vynechaný|[2,4] :count návrhy boli vynechané|[5,*] :count návrhov bolo vynechaných', count($generation->warnings), ['count' => count($generation->warnings)]) }}</summary>
                 <ul class="mt-2 list-disc pl-5">
                     @foreach ($generation->warnings as $warning)
@@ -29,7 +29,7 @@
             </details>
         @endif
 
-        <div class="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div class="flex flex-wrap items-end gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-xs">
             <x-button type="button" variant="secondary" wire:click="approveAll" wire:confirm="{{ __('Naozaj schváliť všetky zostávajúce návrhy bez úprav?') }}">
                 <x-icon name="check" class="size-4" />{{ __('Schváliť všetky') }}
             </x-button>

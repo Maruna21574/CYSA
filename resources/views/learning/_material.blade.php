@@ -5,7 +5,7 @@
     $isPreview ??= false;
 @endphp
 
-<div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+<div class="rounded-2xl border border-brand-100 bg-white p-4 shadow-xs">
     <h3 class="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-900">
         <span class="text-slate-500"><x-icon :name="$type->icon()" class="size-4" /></span>
         {{ $material->title }}

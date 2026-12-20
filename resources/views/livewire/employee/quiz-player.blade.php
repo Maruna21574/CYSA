@@ -1,5 +1,5 @@
 <div class="mx-auto flex max-w-3xl flex-col gap-5">
-    <header class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+    <header class="flex flex-col gap-3 rounded-2xl border border-brand-100 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h1 class="text-lg font-semibold text-slate-900">{{ $attempt->quiz->title }}</h1>
             <p class="text-sm text-slate-600">
@@ -55,7 +55,7 @@
     @if ($question)
         @php $qid = $question['question_id']; $type = $question['type']; @endphp
 
-        <section wire:key="question-{{ $qid }}" class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6" aria-labelledby="question-title-{{ $qid }}">
+        <section wire:key="question-{{ $qid }}" class="rounded-2xl border border-brand-100 bg-white p-5 shadow-xs sm:p-6" aria-labelledby="question-title-{{ $qid }}">
             <div class="mb-4 flex items-start justify-between gap-4">
                 <p class="text-sm font-medium text-slate-500">{{ __('Otázka :n z :total', ['n' => $current + 1, 'total' => $questions->count()]) }} · {{ $type->label() }}</p>
                 <x-badge>{{ trans_choice('{1} :count bod|[2,4] :count body|[0,*] :count bodov', (int) ceil($question['points']), ['count' => rtrim(rtrim(number_format($question['points'], 2, ',', ''), '0'), ',')]) }}</x-badge>
