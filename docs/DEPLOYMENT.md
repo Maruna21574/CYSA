@@ -168,3 +168,13 @@ composer require league/flysystem-aws-s3-v3 "^3.0"
 
 V `.env` nastavte `MATERIALS_DISK=s3` a údaje `AWS_*`. Súbory sa potom servírujú cez dočasné
 podpísané odkazy, autorizácia zostáva v aplikácii.
+
+## 14. Prechod na verziu pre firmy (migrácie z 20. 12. 2026)
+
+Migrácie premenujú tabuľky, stĺpce a roly (škola → organizácia, trieda → oddelenie, učiteľ → školiteľ,
+študent → zamestnanec). Typ organizácie, ročník a školský rok sa odstránia. Ak už máte nasadené dáta:
+
+1. zálohujte databázu,
+2. spracujte frontu (`php artisan queue:work --stop-when-empty`) – staré úlohy by po premenovaní zlyhali,
+3. dočasne vypnite cron a spustite `php artisan down`,
+4. nasaďte (`bash deploy.sh`), potom `php artisan up` a zapnite cron.

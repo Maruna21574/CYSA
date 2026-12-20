@@ -12,12 +12,12 @@
             </select>
         </div>
 
-        @if ($this->schoolOptions && ! $organization)
+        @if ($this->organizationOptions && ! $organization)
             <div class="sm:w-56">
-                <label for="filter-school" class="sr-only">{{ __('Organizácia') }}</label>
-                <select id="filter-school" wire:model.live="schoolId" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+                <label for="filter-organization" class="sr-only">{{ __('Organizácia') }}</label>
+                <select id="filter-organization" wire:model.live="organizationId" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30">
                     <option value="">{{ __('Všetky organizácie') }}</option>
-                    @foreach ($this->schoolOptions as $id => $name)
+                    @foreach ($this->organizationOptions as $id => $name)
                         <option value="{{ $id }}">{{ $name }}</option>
                     @endforeach
                 </select>
@@ -42,7 +42,7 @@
                 <tr>
                     <x-table.th>{{ __('Meno') }}</x-table.th>
                     <x-table.th>{{ __('Rola') }}</x-table.th>
-                    @if ($this->schoolOptions && ! $organization)
+                    @if ($this->organizationOptions && ! $organization)
                         <x-table.th>{{ __('Organizácia') }}</x-table.th>
                     @endif
                     <x-table.th>{{ __('Posledné prihlásenie') }}</x-table.th>
@@ -58,10 +58,10 @@
                             <span class="text-slate-500">{{ $user->email }}</span>
                         </td>
                         <td class="px-4 py-3">
-                            <x-badge :color="$user->role->canTeach() ? 'brand' : 'slate'">{{ $user->role->label($user->school) }}</x-badge>
+                            <x-badge :color="$user->role->canTeach() ? 'brand' : 'slate'">{{ $user->role->label($user->organization) }}</x-badge>
                         </td>
-                        @if ($this->schoolOptions && ! $organization)
-                            <td class="px-4 py-3 text-slate-700">{{ $user->school?->name ?? '—' }}</td>
+                        @if ($this->organizationOptions && ! $organization)
+                            <td class="px-4 py-3 text-slate-700">{{ $user->organization?->name ?? '—' }}</td>
                         @endif
                         <td class="px-4 py-3 whitespace-nowrap text-slate-600">
                             {{ $user->last_login_at?->translatedFormat('j. n. Y H:i') ?? __('nikdy') }}

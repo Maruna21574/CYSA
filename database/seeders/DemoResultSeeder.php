@@ -15,13 +15,13 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
 /**
- * Realistic demo results: every student writes the pre-test, studies the chapters and most of
- * them write the post-test with a better score - data for the teacher analytics and the
+ * Realistic demo results: every employee writes the pre-test, studies the chapters and most of
+ * them write the post-test with a better score - data for the trainer analytics and the
  * research export.
  */
 class DemoResultSeeder extends Seeder
 {
-    /** Probability of a correct answer before / after the course, per demo student. */
+    /** Probability of a correct answer before / after the course, per demo employee. */
     private const SKILL = [
         'zamestnanec1@cysa.test' => [0.45, 0.90],
         'zamestnanec2@cysa.test' => [0.30, 0.75],
@@ -48,39 +48,39 @@ class DemoResultSeeder extends Seeder
         $chapters = $course->orderedChapters(publishedOnly: true);
 
         foreach (self::SKILL as $email => [$before, $after]) {
-            $student = User::where('email', $email)->where('role', UserRole::Student)->first();
+            $employee = User::where('email', $email)->where('role', UserRole::Employee)->first();
 
-            if (! $student) {
+            if (! $employee) {
                 continue;
             }
 
             Carbon::setTestNow(now()->subDays(21)->setTime(9, mt_rand(0, 50)));
-            $this->write($attempts, $pre, $student, $before);
+            $this->write($attempts, $pre, $employee, $before);
 
             $chaptersToFinish = $after === null ? 2 : $chapters->count();
 
             foreach ($chapters->take($chaptersToFinish) as $index => $chapter) {
                 Carbon::setTestNow(now()->addDays(2)->addMinutes(mt_rand(5, 90)));
-                $progress->markStarted($student, $chapter);
-                $progress->markCompleted($student, $chapter);
+                $progress->markStarted($employee, $chapter);
+                $progress->markCompleted($employee, $chapter);
 
                 foreach ($chapterQuizzes->where('chapter_id', $chapter->id) as $quiz) {
-                    $this->write($attempts, $quiz, $student, min(1, ($before + ($after ?? $before)) / 2 + $index * 0.05));
+                    $this->write($attempts, $quiz, $employee, min(1, ($before + ($after ?? $before)) / 2 + $index * 0.05));
                 }
             }
 
             if ($after !== null) {
                 Carbon::setTestNow(now()->addDays(3));
-                $this->write($attempts, $post, $student, $after);
+                $this->write($attempts, $post, $employee, $after);
             }
         }
 
         Carbon::setTestNow();
     }
 
-    private function write(AttemptService $attempts, $quiz, User $student, float $skill): void
+    private function write(AttemptService $attempts, $quiz, User $employee, float $skill): void
     {
-        $attempt = $attempts->start($quiz, $student);
+        $attempt = $attempts->start($quiz, $employee);
 
         foreach ($attempt->answers as $answer) {
             $correct = mt_rand(1, 100) <= (int) round($skill * 100);

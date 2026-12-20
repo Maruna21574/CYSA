@@ -13,7 +13,7 @@ use App\Models\User;
 use Illuminate\Support\Collection;
 
 /**
- * Chapter and course progress of students, including the sequential unlocking of chapters.
+ * Chapter and course progress of employees, including the sequential unlocking of chapters.
  */
 class ProgressService
 {

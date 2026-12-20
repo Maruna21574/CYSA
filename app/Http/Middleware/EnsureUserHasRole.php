@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Coarse, area-level access check (e.g. "role:teacher,school_admin").
+ * Coarse, area-level access check (e.g. "role:trainer,organization_admin").
  * Record-level access is always decided by Policies.
  */
 class EnsureUserHasRole

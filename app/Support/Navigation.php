@@ -26,24 +26,24 @@ class Navigation
                 ['label' => __('Audit log'), 'route' => 'admin.audit-logs.index', 'icon' => 'document', 'active' => 'admin.audit-logs.*', 'color' => 'rose'],
                 ['label' => __('Nastavenia'), 'route' => 'admin.settings.edit', 'icon' => 'adjustments', 'active' => 'admin.settings.*', 'color' => 'slate'],
             ],
-            UserRole::SchoolAdmin => [
-                ['label' => __('Prehľad firmy'), 'route' => 'school.dashboard', 'icon' => 'home', 'active' => 'school.dashboard'],
-                ['label' => __('Zamestnanci'), 'route' => 'users.index', 'icon' => 'users', 'active' => ['users.*', 'school.students.*']],
-                ['label' => __('Oddelenia'), 'route' => 'school.classrooms.index', 'icon' => 'squares', 'active' => 'school.classrooms.*'],
-                ['label' => __('Nastavenia firmy'), 'route' => 'school.settings.edit', 'icon' => 'adjustments', 'active' => 'school.settings.*'],
-                ...self::teacherItems(),
+            UserRole::OrganizationAdmin => [
+                ['label' => __('Prehľad firmy'), 'route' => 'organization.dashboard', 'icon' => 'home', 'active' => 'organization.dashboard'],
+                ['label' => __('Zamestnanci'), 'route' => 'users.index', 'icon' => 'users', 'active' => ['users.*', 'organization.employees.*']],
+                ['label' => __('Oddelenia'), 'route' => 'organization.departments.index', 'icon' => 'squares', 'active' => 'organization.departments.*'],
+                ['label' => __('Nastavenia firmy'), 'route' => 'organization.settings.edit', 'icon' => 'adjustments', 'active' => 'organization.settings.*'],
+                ...self::trainerItems(),
             ],
-            UserRole::Teacher => [
-                ['label' => __('Prehľad'), 'route' => 'teacher.dashboard', 'icon' => 'home', 'active' => 'teacher.dashboard'],
-                ...self::teacherItems(),
+            UserRole::Trainer => [
+                ['label' => __('Prehľad'), 'route' => 'trainer.dashboard', 'icon' => 'home', 'active' => 'trainer.dashboard'],
+                ...self::trainerItems(),
             ],
-            UserRole::Student => [
-                ['label' => __('Prehľad'), 'route' => 'student.dashboard', 'icon' => 'home', 'active' => 'student.dashboard'],
-                ['label' => __('Moje kurzy'), 'route' => 'student.courses.index', 'icon' => 'book', 'active' => 'student.courses.*'],
-                ['label' => __('Moje výsledky'), 'route' => 'student.results.index', 'icon' => 'chart', 'active' => 'student.results.*'],
-                ['label' => __('Certifikáty'), 'route' => 'student.certificates.index', 'icon' => 'badge', 'active' => 'student.certificates.*'],
-                ...($user->school?->gamificationEnabled() ? [
-                    ['label' => __('Moje úspechy'), 'route' => 'student.achievements', 'icon' => 'trophy', 'active' => 'student.achievements'],
+            UserRole::Employee => [
+                ['label' => __('Prehľad'), 'route' => 'employee.dashboard', 'icon' => 'home', 'active' => 'employee.dashboard'],
+                ['label' => __('Moje kurzy'), 'route' => 'employee.courses.index', 'icon' => 'book', 'active' => 'employee.courses.*'],
+                ['label' => __('Moje výsledky'), 'route' => 'employee.results.index', 'icon' => 'chart', 'active' => 'employee.results.*'],
+                ['label' => __('Certifikáty'), 'route' => 'employee.certificates.index', 'icon' => 'badge', 'active' => 'employee.certificates.*'],
+                ...($user->organization?->gamificationEnabled() ? [
+                    ['label' => __('Moje úspechy'), 'route' => 'employee.achievements', 'icon' => 'trophy', 'active' => 'employee.achievements'],
                 ] : []),
             ],
         };
@@ -54,15 +54,15 @@ class Navigation
     /**
      * @return list<array{label: string, route: string, icon: string, active: string|list<string>}>
      */
-    private static function teacherItems(): array
+    private static function trainerItems(): array
     {
         return [
-            ['label' => __('Kurzy'), 'route' => 'teacher.courses.index', 'icon' => 'book', 'active' => 'teacher.courses.*'],
-            ['label' => __('Banka otázok'), 'route' => 'teacher.questions.index', 'icon' => 'question', 'active' => 'teacher.questions.*'],
-            ['label' => __('Testy'), 'route' => 'teacher.quizzes.index', 'icon' => 'shield', 'active' => 'teacher.quizzes.*'],
-            ['label' => __('Analytika'), 'route' => 'teacher.analytics.index', 'icon' => 'chart', 'active' => ['teacher.analytics.*', 'teacher.research.*']],
+            ['label' => __('Kurzy'), 'route' => 'trainer.courses.index', 'icon' => 'book', 'active' => 'trainer.courses.*'],
+            ['label' => __('Banka otázok'), 'route' => 'trainer.questions.index', 'icon' => 'question', 'active' => 'trainer.questions.*'],
+            ['label' => __('Testy'), 'route' => 'trainer.quizzes.index', 'icon' => 'shield', 'active' => 'trainer.quizzes.*'],
+            ['label' => __('Analytika'), 'route' => 'trainer.analytics.index', 'icon' => 'chart', 'active' => ['trainer.analytics.*', 'trainer.research.*']],
             ...(AIQuizGenerationService::isAvailable() ? [
-                ['label' => __('AI návrhy'), 'route' => 'teacher.ai.index', 'icon' => 'sparkles', 'active' => 'teacher.ai.*'],
+                ['label' => __('AI návrhy'), 'route' => 'trainer.ai.index', 'icon' => 'sparkles', 'active' => 'trainer.ai.*'],
             ] : []),
         ];
     }

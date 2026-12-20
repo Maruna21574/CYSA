@@ -47,13 +47,13 @@
                 <tr>
                     <td>
                         <div class="sign">
-                            {{ $certificate->teacher_name }}<br>
+                            {{ $certificate->trainer_name }}<br>
                             <span class="small">{{ __('školiteľ / autor kurzu') }}</span>
                         </div>
                     </td>
                     <td>
                         <div class="sign">
-                            {{ $certificate->school_name }}<br>
+                            {{ $certificate->organization_name }}<br>
                             <span class="small">{{ __('Vydané :date', ['date' => $certificate->issued_at->format('j. n. Y')]) }}</span>
                         </div>
                     </td>

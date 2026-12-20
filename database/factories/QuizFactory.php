@@ -9,7 +9,7 @@ use App\Models\Quiz;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Draft practice quiz belonging to a course; author and school are taken from the course.
+ * Draft practice quiz belonging to a course; author and organization are taken from the course.
  *
  * @extends Factory<Quiz>
  */
@@ -24,7 +24,7 @@ class QuizFactory extends Factory
     {
         return [
             'course_id' => Course::factory(),
-            'school_id' => fn (array $attributes) => Course::find($attributes['course_id'])->school_id,
+            'organization_id' => fn (array $attributes) => Course::find($attributes['course_id'])->organization_id,
             'author_id' => fn (array $attributes) => Course::find($attributes['course_id'])->author_id,
             'title' => 'Test '.fake()->unique()->words(2, true),
             'purpose' => QuizPurpose::Practice,
@@ -37,7 +37,7 @@ class QuizFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'course_id' => $course->id,
-            'school_id' => $course->school_id,
+            'organization_id' => $course->organization_id,
             'author_id' => $course->author_id,
         ]);
     }

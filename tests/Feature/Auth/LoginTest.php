@@ -5,7 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Enums\AuditAction;
 use App\Livewire\Auth\Login;
 use App\Models\AuditLog;
-use App\Models\School;
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -34,7 +34,7 @@ class LoginTest extends TestCase
 
     public function test_user_can_log_in_with_valid_credentials(): void
     {
-        $user = User::factory()->teacher()->create(['email' => 'ucitel@example.com']);
+        $user = User::factory()->trainer()->create(['email' => 'ucitel@example.com']);
 
         Livewire::test(Login::class)
             ->set('email', 'UCITEL@example.com')
@@ -82,9 +82,9 @@ class LoginTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_user_of_deactivated_school_cannot_log_in(): void
+    public function test_user_of_deactivated_organization_cannot_log_in(): void
     {
-        $user = User::factory()->for(School::factory()->inactive())->create();
+        $user = User::factory()->for(Organization::factory()->inactive())->create();
 
         Livewire::test(Login::class)
             ->set('email', $user->email)
@@ -139,7 +139,7 @@ class LoginTest extends TestCase
         $this->actingAs($user);
         $user->update(['is_active' => false]);
 
-        $this->get(route('student.dashboard'))
+        $this->get(route('employee.dashboard'))
             ->assertRedirect(route('login'))
             ->assertSessionHasErrors('email');
 

@@ -14,14 +14,14 @@
         @if ($organization)
             {{-- Only the super admin chooses the organization; everyone else is bound to their own on the server. --}}
             @if (auth()->user()->isSuperAdmin())
-                <input type="hidden" name="school_id" value="{{ $organization->id }}">
+                <input type="hidden" name="organization_id" value="{{ $organization->id }}">
             @endif
             <div>
                 <span class="mb-1 block text-sm font-medium text-slate-700">{{ __('Organizácia') }}</span>
                 <p class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-700">{{ $organization->name }}</p>
             </div>
-        @elseif ($schools)
-            <x-form.select name="school_id" :label="__('Organizácia')" :options="$schools" :selected="$user->school_id" :placeholder="__('— bez organizácie (iba super admin) —')" />
+        @elseif ($organizations)
+            <x-form.select name="organization_id" :label="__('Organizácia')" :options="$organizations" :selected="$user->organization_id" :placeholder="__('— bez organizácie (iba super admin) —')" />
         @endif
     </div>
 </x-card>

@@ -173,7 +173,7 @@ class AnswerGrader
     }
 
     /**
-     * A pair is right when the student put the left item next to its own right counterpart.
+     * A pair is right when the employee put the left item next to its own right counterpart.
      *
      * @param  array<string, mixed>  $snapshot
      * @param  array<string, mixed>  $response

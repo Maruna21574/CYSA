@@ -50,11 +50,11 @@ class Question extends Model
     }
 
     /**
-     * @return BelongsTo<School, $this>
+     * @return BelongsTo<Organization, $this>
      */
-    public function school(): BelongsTo
+    public function organization(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Organization::class);
     }
 
     /**
@@ -137,8 +137,8 @@ class Question extends Model
     {
         match ($user->role) {
             UserRole::SuperAdmin => null,
-            UserRole::SchoolAdmin => $query->where('school_id', $user->school_id),
-            UserRole::Teacher => $query->where('author_id', $user->id),
+            UserRole::OrganizationAdmin => $query->where('organization_id', $user->organization_id),
+            UserRole::Trainer => $query->where('author_id', $user->id),
             default => $query->whereRaw('1 = 0'),
         };
     }

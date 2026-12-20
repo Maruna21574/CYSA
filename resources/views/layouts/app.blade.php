@@ -71,9 +71,9 @@
             </ul>
         </nav>
 
-        @if ($user->school)
+        @if ($user->organization)
             <div class="border-t border-slate-200 px-5 py-4 text-xs text-slate-500">
-                <span class="block font-medium text-slate-700">{{ $user->school->name }}</span>
+                <span class="block font-medium text-slate-700">{{ $user->organization->name }}</span>
                 {{ $user->role->label() }}
             </div>
         @endif
@@ -146,7 +146,7 @@
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2 bg-amber-100 px-4 py-2 text-sm text-amber-950 sm:px-6 lg:px-8" role="status">
                 <span class="flex items-center gap-2">
                     <x-icon name="switch" class="size-4" />
-                    {!! __('Prezeráte aplikáciu ako <strong>:name</strong> (:role).', ['name' => e($user->name), 'role' => e($user->role->label($user->school))]) !!}
+                    {!! __('Prezeráte aplikáciu ako <strong>:name</strong> (:role).', ['name' => e($user->name), 'role' => e($user->role->label($user->organization))]) !!}
                 </span>
                 <form method="POST" action="{{ route('impersonation.stop') }}" class="ml-auto">
                     @csrf

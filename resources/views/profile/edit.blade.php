@@ -7,8 +7,8 @@
                 <dt class="text-slate-500">{{ __('Meno') }}</dt><dd class="font-medium">{{ $user->name }}</dd>
                 <dt class="text-slate-500">{{ __('E-mail') }}</dt><dd class="font-medium">{{ $user->email }}</dd>
                 <dt class="text-slate-500">{{ __('Rola') }}</dt><dd class="font-medium">{{ $user->role->label() }}</dd>
-                @if ($user->school)
-                    <dt class="text-slate-500">{{ __('Organizácia') }}</dt><dd class="font-medium">{{ $user->school->name }}</dd>
+                @if ($user->organization)
+                    <dt class="text-slate-500">{{ __('Organizácia') }}</dt><dd class="font-medium">{{ $user->organization->name }}</dd>
                 @endif
             </dl>
             <p class="mt-3 text-xs text-slate-500">{{ __('Meno a e-mail spravuje administrátor firmy.') }}</p>

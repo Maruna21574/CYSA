@@ -7,7 +7,7 @@ use App\Models\Quiz;
 use App\Models\User;
 
 /**
- * A quiz is managed by its author and the admin of its school; students see published quizzes
+ * A quiz is managed by its author and the admin of its organization; employees see published quizzes
  * of courses available to them.
  */
 class QuizPolicy
@@ -23,12 +23,12 @@ class QuizPolicy
             return true;
         }
 
-        return $user->role === UserRole::Student && Quiz::availableTo($user)->whereKey($quiz->id)->exists();
+        return $user->role === UserRole::Employee && Quiz::availableTo($user)->whereKey($quiz->id)->exists();
     }
 
     public function create(User $user): bool
     {
-        return $user->canTeach() && $user->school_id !== null;
+        return $user->canTeach() && $user->organization_id !== null;
     }
 
     public function update(User $user, Quiz $quiz): bool
@@ -51,11 +51,11 @@ class QuizPolicy
 
     private function manages(User $user, Quiz $quiz): bool
     {
-        if ($quiz->school_id !== $user->school_id) {
+        if ($quiz->organization_id !== $user->organization_id) {
             return false;
         }
 
-        return $user->role === UserRole::SchoolAdmin
-            || ($user->role === UserRole::Teacher && $quiz->author_id === $user->id);
+        return $user->role === UserRole::OrganizationAdmin
+            || ($user->role === UserRole::Trainer && $quiz->author_id === $user->id);
     }
 }

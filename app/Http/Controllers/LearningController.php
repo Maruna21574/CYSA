@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 /**
- * Course and chapter pages as a student sees them. Teachers use the same pages as a preview.
+ * Course and chapter pages as an employee sees them. Trainers use the same pages as a preview.
  */
 class LearningController extends Controller
 {

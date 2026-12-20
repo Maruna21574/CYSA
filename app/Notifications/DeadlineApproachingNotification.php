@@ -23,7 +23,7 @@ class DeadlineApproachingNotification extends CysaNotification
 
     public function url(): string
     {
-        return route('student.quizzes.show', $this->quiz);
+        return route('employee.quizzes.show', $this->quiz);
     }
 
     public function icon(): string

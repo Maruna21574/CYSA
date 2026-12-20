@@ -14,7 +14,7 @@ class MaterialProgressController extends Controller
     public function store(Request $request, Material $material): JsonResponse
     {
         Gate::authorize('view', $material);
-        abort_unless($request->user()->role === UserRole::Student && $material->isPdf(), 403);
+        abort_unless($request->user()->role === UserRole::Employee && $material->isPdf(), 403);
 
         $page = (int) $request->validate([
             'page' => ['required', 'integer', 'min:1', 'max:'.$material->pageCount()],

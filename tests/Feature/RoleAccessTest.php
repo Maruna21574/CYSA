@@ -23,9 +23,9 @@ class RoleAccessTest extends TestCase
     {
         return [
             'super admin' => [UserRole::SuperAdmin, ['admin.dashboard']],
-            'school admin' => [UserRole::SchoolAdmin, ['school.dashboard', 'teacher.dashboard']],
-            'teacher' => [UserRole::Teacher, ['teacher.dashboard']],
-            'student' => [UserRole::Student, ['student.dashboard']],
+            'organization admin' => [UserRole::OrganizationAdmin, ['organization.dashboard', 'trainer.dashboard']],
+            'trainer' => [UserRole::Trainer, ['trainer.dashboard']],
+            'employee' => [UserRole::Employee, ['employee.dashboard']],
         ];
     }
 
@@ -52,7 +52,7 @@ class RoleAccessTest extends TestCase
     public function test_role_can_open_only_its_own_areas(UserRole $role, array $allowedRoutes): void
     {
         $user = $this->userWithRole($role);
-        $allRoutes = ['admin.dashboard', 'school.dashboard', 'teacher.dashboard', 'student.dashboard'];
+        $allRoutes = ['admin.dashboard', 'organization.dashboard', 'trainer.dashboard', 'employee.dashboard'];
 
         foreach ($allRoutes as $route) {
             $response = $this->actingAs($user)->get(route($route));
@@ -91,9 +91,9 @@ class RoleAccessTest extends TestCase
     {
         return match ($role) {
             UserRole::SuperAdmin => User::factory()->superAdmin()->create(),
-            UserRole::SchoolAdmin => User::factory()->schoolAdmin()->create(),
-            UserRole::Teacher => User::factory()->teacher()->create(),
-            UserRole::Student => User::factory()->student()->create(),
+            UserRole::OrganizationAdmin => User::factory()->organizationAdmin()->create(),
+            UserRole::Trainer => User::factory()->trainer()->create(),
+            UserRole::Employee => User::factory()->employee()->create(),
         };
     }
 }

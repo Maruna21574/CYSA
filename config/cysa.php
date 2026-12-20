@@ -21,9 +21,9 @@ return [
     |--------------------------------------------------------------------------
     | AI question generation
     |--------------------------------------------------------------------------
-    | Suggestions are always drafts - a teacher must review and approve them.
+    | Suggestions are always drafts - a trainer must review and approve them.
     | The feature is hidden when no API key is configured. Only the text of study
-    | materials is sent to the provider, never personal data of students.
+    | materials is sent to the provider, never personal data of employees.
     */
     'ai' => [
         'provider' => env('AI_PROVIDER', 'anthropic'),
@@ -33,7 +33,7 @@ return [
         'timeout' => (int) env('AI_TIMEOUT', 300),
         'max_input_chars' => (int) env('AI_MAX_INPUT_CHARS', 120000),
         'max_questions' => 15,
-        'daily_limit_per_teacher' => (int) env('AI_DAILY_LIMIT', 20),
+        'daily_limit_per_trainer' => (int) env('AI_DAILY_LIMIT', 20),
     ],
 
     /*

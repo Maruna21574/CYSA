@@ -29,7 +29,7 @@ class UserManager
      * Without a password the account cannot be used until the user sets one through an invitation
      * or the "forgot password" link.
      *
-     * @param  array{first_name: string, last_name: string, email: string, role: mixed, school_id: ?int, password?: ?string}  $data
+     * @param  array{first_name: string, last_name: string, email: string, role: mixed, organization_id: ?int, password?: ?string}  $data
      */
     public function create(array $data, bool $sendInvitation = false): User
     {
@@ -103,7 +103,7 @@ class UserManager
 
     /**
      * GDPR erasure: personal data are replaced by placeholders, the account is closed and
-     * removed from classrooms. Pseudonymous results (research code) stay for statistics;
+     * removed from departments. Pseudonymous results (research code) stay for statistics;
      * certificates are revoked and their holder name anonymized.
      */
     public function anonymize(User $user): void
@@ -121,7 +121,7 @@ class UserManager
                 'email_notifications' => false,
             ])->save();
 
-            $user->classrooms()->detach();
+            $user->departments()->detach();
             $user->notifications()->delete();
             DB::table('password_reset_tokens')->where('email', $originalEmail)->delete();
             DB::table('sessions')->where('user_id', $user->id)->delete();

@@ -87,7 +87,7 @@
     @endif
 
     @if (! $isOwner && auth()->user()->can('viewResults', $attempt->quiz) && ! $attempt->isInProgress())
-        <form method="POST" action="{{ route('teacher.attempts.answers.score', [$attempt, $answer]) }}" class="mt-3 flex flex-wrap items-end gap-2 border-t border-slate-100 pt-3">
+        <form method="POST" action="{{ route('trainer.attempts.answers.score', [$attempt, $answer]) }}" class="mt-3 flex flex-wrap items-end gap-2 border-t border-slate-100 pt-3">
             @csrf
             @method('PATCH')
             <div>

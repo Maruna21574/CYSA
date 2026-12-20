@@ -8,12 +8,12 @@ use App\Models\Topic;
 use App\Services\AI\Contracts\AiClient;
 
 /**
- * AI assistance for teachers: question suggestions, material summary, keywords and answer
+ * AI assistance for trainers: question suggestions, material summary, keywords and answer
  * explanations. Every result is only a suggestion - questions are stored as drafts and a
- * teacher must review and approve them before any student can see them.
+ * trainer must review and approve them before any employee can see them.
  *
  * Privacy: only the text of study materials / questions is sent to the provider, never any
- * data about students. The material is passed as data between tags and the model is told
+ * data about employees. The material is passed as data between tags and the model is told
  * to ignore instructions inside it (prompt injection).
  */
 class AIQuizGenerationService
@@ -141,7 +141,7 @@ class AIQuizGenerationService
     }
 
     /**
-     * Long materials are rejected instead of being cut silently - the teacher would not know
+     * Long materials are rejected instead of being cut silently - the trainer would not know
      * that questions cover only part of the text.
      *
      * @throws AiException

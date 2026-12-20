@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Pre-test / post-test comparison for the thesis research. Only the FIRST completed attempt
- * of each student counts, so repeated attempts do not distort the measured improvement.
- * Students are identified by their pseudonymous research code, never by name.
+ * of each employee counts, so repeated attempts do not distort the measured improvement.
+ * Employees are identified by their pseudonymous research code, never by name.
  */
 class ResearchService
 {
@@ -35,24 +35,24 @@ class ResearchService
 
     /**
      * @return array{
-     *     students: Collection<int, object>,
+     *     employees: Collection<int, object>,
      *     stats: array<string, float|int|null>,
      *     topics: Collection<int, object>,
      *     groups: Collection<int, object>
      * }
      */
-    public function comparison(Quiz $pre, Quiz $post, ?int $classroomId = null): array
+    public function comparison(Quiz $pre, Quiz $post, ?int $departmentId = null): array
     {
-        $preAttempts = $this->firstAttempts($pre, $classroomId);
-        $postAttempts = $this->firstAttempts($post, $classroomId);
+        $preAttempts = $this->firstAttempts($pre, $departmentId);
+        $postAttempts = $this->firstAttempts($post, $departmentId);
         $groups = $this->groupLabels($preAttempts->keys()->merge($postAttempts->keys())->unique()->all());
 
-        $students = $preAttempts->keys()
+        $employees = $preAttempts->keys()
             ->intersect($postAttempts->keys())
             ->map(fn (int $userId): object => (object) [
                 'user_id' => $userId,
                 'code' => $groups[$userId]->code ?? '',
-                'group' => $groups[$userId]->classroom ?? '—',
+                'group' => $groups[$userId]->department ?? '—',
                 'pre' => (float) $preAttempts[$userId]->percentage,
                 'post' => (float) $postAttempts[$userId]->percentage,
                 'delta' => round((float) $postAttempts[$userId]->percentage - (float) $preAttempts[$userId]->percentage, 2),
@@ -61,10 +61,10 @@ class ResearchService
             ->values();
 
         return [
-            'students' => $students,
-            'stats' => $this->statistics($students, $preAttempts->count(), $postAttempts->count()),
+            'employees' => $employees,
+            'stats' => $this->statistics($employees, $preAttempts->count(), $postAttempts->count()),
             'topics' => $this->topicComparison($preAttempts->pluck('id')->all(), $postAttempts->pluck('id')->all()),
-            'groups' => $students->groupBy('group')->map(fn (Collection $rows, string $group): object => (object) [
+            'groups' => $employees->groupBy('group')->map(fn (Collection $rows, string $group): object => (object) [
                 'group' => $group,
                 'n' => $rows->count(),
                 'pre' => round($rows->avg('pre'), 1),
@@ -79,9 +79,9 @@ class ResearchService
      *
      * @return \Generator<int, list<scalar|null>>
      */
-    public function exportRows(Quiz $pre, Quiz $post, ?int $classroomId = null): \Generator
+    public function exportRows(Quiz $pre, Quiz $post, ?int $departmentId = null): \Generator
     {
-        $attempts = $this->firstAttempts($pre, $classroomId)->merge($this->firstAttempts($post, $classroomId))->values();
+        $attempts = $this->firstAttempts($pre, $departmentId)->merge($this->firstAttempts($post, $departmentId))->values();
         $groups = $this->groupLabels($attempts->pluck('user_id')->unique()->all());
         $topics = DB::table('question_topic')
             ->join('topics', 'topics.id', '=', 'question_topic.topic_id')
@@ -98,7 +98,7 @@ class ResearchService
                 foreach ($answers[$attempt->id] ?? [] as $answer) {
                     yield [
                         $group?->code,
-                        $group?->classroom,
+                        $group?->department,
                         $attempt->quiz_id === $pre->id ? 'pre' : 'post',
                         $attempt->quiz_id,
                         $attempt->finished_at?->toDateString(),
@@ -130,17 +130,17 @@ class ResearchService
     }
 
     /**
-     * First completed attempt per student.
+     * First completed attempt per employee.
      *
      * @return Collection<int, QuizAttempt> keyed by user ID
      */
-    private function firstAttempts(Quiz $quiz, ?int $classroomId): Collection
+    private function firstAttempts(Quiz $quiz, ?int $departmentId): Collection
     {
         return QuizAttempt::where('quiz_id', $quiz->id)
             ->where('status', AttemptStatus::Completed)
-            ->when($classroomId, fn ($query, int $id) => $query->whereIn(
+            ->when($departmentId, fn ($query, int $id) => $query->whereIn(
                 'user_id',
-                DB::table('classroom_user')->where('classroom_id', $id)->where('role', 'student')->select('user_id'),
+                DB::table('department_user')->where('department_id', $id)->where('role', 'employee')->select('user_id'),
             ))
             ->orderBy('attempt_number')
             ->get()
@@ -149,10 +149,10 @@ class ResearchService
     }
 
     /**
-     * Pseudonym and grouping variables per student (first department).
+     * Pseudonym and grouping variables per employee (first department).
      *
      * @param  list<int>  $userIds
-     * @return Collection<int, object{code: string, classroom: string|null}>
+     * @return Collection<int, object{code: string, department: string|null}>
      */
     private function groupLabels(array $userIds): Collection
     {
@@ -160,12 +160,12 @@ class ResearchService
             return collect();
         }
 
-        $classrooms = DB::table('classroom_user')
-            ->join('classrooms', 'classrooms.id', '=', 'classroom_user.classroom_id')
-            ->whereIn('classroom_user.user_id', $userIds)
-            ->where('classroom_user.role', 'student')
-            ->orderBy('classrooms.id')
-            ->get(['classroom_user.user_id', 'classrooms.name'])
+        $departments = DB::table('department_user')
+            ->join('departments', 'departments.id', '=', 'department_user.department_id')
+            ->whereIn('department_user.user_id', $userIds)
+            ->where('department_user.role', 'employee')
+            ->orderBy('departments.id')
+            ->get(['department_user.user_id', 'departments.name'])
             ->unique('user_id')
             ->keyBy('user_id');
 
@@ -174,20 +174,20 @@ class ResearchService
             ->get(['users.id', 'users.research_code'])
             ->mapWithKeys(fn (object $row): array => [(int) $row->id => (object) [
                 'code' => $row->research_code,
-                'classroom' => $classrooms[$row->id]->name ?? null,
+                'department' => $departments[$row->id]->name ?? null,
             ]]);
     }
 
     /**
      * Descriptive statistics and a paired t-test of the improvement.
      *
-     * @param  Collection<int, object>  $students
+     * @param  Collection<int, object>  $employees
      * @return array<string, float|int|null>
      */
-    private function statistics(Collection $students, int $preCount, int $postCount): array
+    private function statistics(Collection $employees, int $preCount, int $postCount): array
     {
-        $n = $students->count();
-        $deltas = $students->pluck('delta');
+        $n = $employees->count();
+        $deltas = $employees->pluck('delta');
         $meanDelta = $n > 0 ? $deltas->avg() : null;
         $sd = $n > 1 ? sqrt($deltas->sum(fn (float $d): float => ($d - $meanDelta) ** 2) / ($n - 1)) : null;
 
@@ -195,11 +195,11 @@ class ResearchService
             'pre_participants' => $preCount,
             'post_participants' => $postCount,
             'paired' => $n,
-            'mean_pre' => $n > 0 ? round($students->avg('pre'), 2) : null,
-            'mean_post' => $n > 0 ? round($students->avg('post'), 2) : null,
+            'mean_pre' => $n > 0 ? round($employees->avg('pre'), 2) : null,
+            'mean_post' => $n > 0 ? round($employees->avg('post'), 2) : null,
             'mean_delta' => $meanDelta !== null ? round($meanDelta, 2) : null,
             'sd_delta' => $sd !== null ? round($sd, 2) : null,
-            'improved' => $students->where('delta', '>', 0)->count(),
+            'improved' => $employees->where('delta', '>', 0)->count(),
             // Paired t statistic (df = n - 1) and Cohen's d for paired samples.
             't' => $sd ? round($meanDelta / ($sd / sqrt($n)), 3) : null,
             'df' => $n > 1 ? $n - 1 : null,

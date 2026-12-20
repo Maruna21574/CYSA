@@ -2,16 +2,16 @@
     @if ($isPreview)
         <div class="mb-4 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800" role="status">
             {{ __('Náhľad kurzu tak, ako ho vidia zamestnanci. Skryté kapitoly a nepublikované testy sú zobrazené iba vám.') }}
-            <a href="{{ route('teacher.courses.show', $course) }}" class="font-semibold underline">{{ __('Späť na úpravu') }}</a>
+            <a href="{{ route('trainer.courses.show', $course) }}" class="font-semibold underline">{{ __('Späť na úpravu') }}</a>
         </div>
     @endif
 
     <div class="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs md:flex">
         <x-course-cover :course="$course" class="h-44 w-full md:h-auto md:w-72" />
         <div class="flex flex-1 flex-col gap-3 p-6">
-            @if (! $isPreview && Route::has('student.courses.index'))
+            @if (! $isPreview && Route::has('employee.courses.index'))
                 <nav aria-label="{{ __('Navigačná cesta') }}" class="text-sm text-slate-500">
-                    <a href="{{ route('student.courses.index') }}" class="hover:underline">{{ __('Moje kurzy') }}</a>
+                    <a href="{{ route('employee.courses.index') }}" class="hover:underline">{{ __('Moje kurzy') }}</a>
                 </nav>
             @endif
             <h1 class="text-2xl font-semibold text-slate-900">{{ $course->title }}</h1>

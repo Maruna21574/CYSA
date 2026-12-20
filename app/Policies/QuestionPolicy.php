@@ -8,8 +8,8 @@ use App\Models\Quiz;
 use App\Models\User;
 
 /**
- * Question bank: a teacher manages own questions, a school admin all questions of the school.
- * Students may only see a question (its image) that is part of a quiz available to them.
+ * Question bank: a trainer manages own questions, an organization admin all questions of the organization.
+ * Employees may only see a question (its image) that is part of a quiz available to them.
  */
 class QuestionPolicy
 {
@@ -24,13 +24,13 @@ class QuestionPolicy
             return true;
         }
 
-        return $user->role === UserRole::Student
+        return $user->role === UserRole::Employee
             && Quiz::availableTo($user)->whereHas('questions', fn ($query) => $query->whereKey($question->id))->exists();
     }
 
     public function create(User $user): bool
     {
-        return $user->canTeach() && $user->school_id !== null;
+        return $user->canTeach() && $user->organization_id !== null;
     }
 
     public function update(User $user, Question $question): bool
@@ -45,11 +45,11 @@ class QuestionPolicy
 
     private function manages(User $user, Question $question): bool
     {
-        if ($question->school_id !== $user->school_id) {
+        if ($question->organization_id !== $user->organization_id) {
             return false;
         }
 
-        return $user->role === UserRole::SchoolAdmin
-            || ($user->role === UserRole::Teacher && $question->author_id === $user->id);
+        return $user->role === UserRole::OrganizationAdmin
+            || ($user->role === UserRole::Trainer && $question->author_id === $user->id);
     }
 }

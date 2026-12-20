@@ -3,14 +3,14 @@
 namespace Database\Factories;
 
 use App\Enums\UserRole;
-use App\Models\School;
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * Defaults to a student of a new school. Use the role states for other roles.
+ * Defaults to an employee of a new organization. Use the role states for other roles.
  *
  * @extends Factory<User>
  */
@@ -29,13 +29,13 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'school_id' => School::factory(),
+            'organization_id' => Organization::factory(),
             'first_name' => fake()->firstName(),
             'last_name' => fake()->lastName(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'role' => UserRole::Student,
+            'role' => UserRole::Employee,
             'is_active' => true,
             'remember_token' => Str::random(10),
         ];
@@ -43,22 +43,22 @@ class UserFactory extends Factory
 
     public function superAdmin(): static
     {
-        return $this->state(fn (array $attributes) => ['role' => UserRole::SuperAdmin, 'school_id' => null]);
+        return $this->state(fn (array $attributes) => ['role' => UserRole::SuperAdmin, 'organization_id' => null]);
     }
 
-    public function schoolAdmin(): static
+    public function organizationAdmin(): static
     {
-        return $this->state(fn (array $attributes) => ['role' => UserRole::SchoolAdmin]);
+        return $this->state(fn (array $attributes) => ['role' => UserRole::OrganizationAdmin]);
     }
 
-    public function teacher(): static
+    public function trainer(): static
     {
-        return $this->state(fn (array $attributes) => ['role' => UserRole::Teacher]);
+        return $this->state(fn (array $attributes) => ['role' => UserRole::Trainer]);
     }
 
-    public function student(): static
+    public function employee(): static
     {
-        return $this->state(fn (array $attributes) => ['role' => UserRole::Student]);
+        return $this->state(fn (array $attributes) => ['role' => UserRole::Employee]);
     }
 
     public function inactive(): static

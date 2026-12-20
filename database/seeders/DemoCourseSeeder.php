@@ -6,8 +6,8 @@ use App\Enums\CourseStatus;
 use App\Enums\Difficulty;
 use App\Enums\MaterialType;
 use App\Models\Category;
-use App\Models\Classroom;
 use App\Models\Course;
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -18,10 +18,10 @@ class DemoCourseSeeder extends Seeder
 {
     public function run(): void
     {
-        $teacher = User::where('email', 'skolitel@cysa.test')->firstOrFail();
-        $classroom = Classroom::where('school_id', $teacher->school_id)->where('name', 'Obchodné oddelenie')->firstOrFail();
+        $trainer = User::where('email', 'skolitel@cysa.test')->firstOrFail();
+        $department = Department::where('organization_id', $trainer->organization_id)->where('name', 'Obchodné oddelenie')->firstOrFail();
 
-        $course = Course::where('school_id', $teacher->school_id)->where('slug', 'zaklady-kybernetickej-bezpecnosti')->first();
+        $course = Course::where('organization_id', $trainer->organization_id)->where('slug', 'zaklady-kybernetickej-bezpecnosti')->first();
 
         if ($course) {
             return;
@@ -31,11 +31,11 @@ class DemoCourseSeeder extends Seeder
             'title' => 'Základy kybernetickej bezpečnosti',
             'description' => 'Praktický kurz o tom, ako sa chrániť na internete: heslá, phishing, sociálne inžinierstvo, sociálne siete a osobné údaje.',
             'difficulty' => Difficulty::Beginner,
-            'category_id' => Category::whereNull('school_id')->where('slug', 'kyberneticka-bezpecnost')->value('id'),
+            'category_id' => Category::whereNull('organization_id')->where('slug', 'kyberneticka-bezpecnost')->value('id'),
             'sequential_chapters' => true,
         ]);
-        $course->school_id = $teacher->school_id;
-        $course->author_id = $teacher->id;
+        $course->organization_id = $trainer->organization_id;
+        $course->author_id = $trainer->id;
         $course->status = CourseStatus::Published;
         $course->certificate_enabled = true;
         $course->certificate_min_percentage = 70;
@@ -79,13 +79,13 @@ class DemoCourseSeeder extends Seeder
                         'title' => str_contains($link, 'nbu') ? 'Národný bezpečnostný úrad – kybernetická bezpečnosť' : 'Úrad na ochranu osobných údajov SR',
                         'url' => $link,
                         'position' => 0,
-                        'uploaded_by' => $teacher->id,
+                        'uploaded_by' => $trainer->id,
                     ]);
                 }
             }
         }
 
-        $course->assignments()->create(['classroom_id' => $classroom->id, 'assigned_by' => $teacher->id, 'due_at' => now()->addMonth()]);
+        $course->assignments()->create(['department_id' => $department->id, 'assigned_by' => $trainer->id, 'due_at' => now()->addMonth()]);
     }
 
     private function passwords(): string

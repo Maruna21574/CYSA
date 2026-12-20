@@ -17,9 +17,9 @@ enum AuditAction: string
     case AccountBlocked = 'auth.account_blocked';
     case PasswordChanged = 'auth.password_changed';
 
-    case SchoolCreated = 'school.created';
-    case SchoolUpdated = 'school.updated';
-    case SchoolDeleted = 'school.deleted';
+    case OrganizationCreated = 'school.created';
+    case OrganizationUpdated = 'school.updated';
+    case OrganizationDeleted = 'school.deleted';
 
     case UserCreated = 'user.created';
     case UserUpdated = 'user.updated';
@@ -30,11 +30,11 @@ enum AuditAction: string
     case UserInvited = 'user.invited';
     case UsersImported = 'user.imported';
 
-    case ClassroomCreated = 'classroom.created';
-    case ClassroomUpdated = 'classroom.updated';
-    case ClassroomDeleted = 'classroom.deleted';
-    case ClassroomMemberAdded = 'classroom.member_added';
-    case ClassroomMemberRemoved = 'classroom.member_removed';
+    case DepartmentCreated = 'classroom.created';
+    case DepartmentUpdated = 'classroom.updated';
+    case DepartmentDeleted = 'classroom.deleted';
+    case DepartmentMemberAdded = 'classroom.member_added';
+    case DepartmentMemberRemoved = 'classroom.member_removed';
 
     case CourseCreated = 'course.created';
     case CourseUpdated = 'course.updated';
@@ -80,9 +80,9 @@ enum AuditAction: string
             self::PasswordReset => __('Obnova hesla'),
             self::AccountBlocked => __('Prístup deaktivovaného účtu'),
             self::PasswordChanged => __('Zmena hesla'),
-            self::SchoolCreated => __('Vytvorenie organizácie'),
-            self::SchoolUpdated => __('Úprava organizácie'),
-            self::SchoolDeleted => __('Odstránenie organizácie'),
+            self::OrganizationCreated => __('Vytvorenie organizácie'),
+            self::OrganizationUpdated => __('Úprava organizácie'),
+            self::OrganizationDeleted => __('Odstránenie organizácie'),
             self::UserCreated => __('Vytvorenie používateľa'),
             self::UserUpdated => __('Úprava používateľa'),
             self::UserRoleChanged => __('Zmena roly'),
@@ -91,11 +91,11 @@ enum AuditAction: string
             self::UserDeleted => __('Odstránenie používateľa'),
             self::UserInvited => __('Odoslanie pozvánky'),
             self::UsersImported => __('Import používateľov'),
-            self::ClassroomCreated => __('Vytvorenie oddelenia'),
-            self::ClassroomUpdated => __('Úprava oddelenia'),
-            self::ClassroomDeleted => __('Odstránenie oddelenia'),
-            self::ClassroomMemberAdded => __('Pridanie člena oddelenia'),
-            self::ClassroomMemberRemoved => __('Odobratie člena oddelenia'),
+            self::DepartmentCreated => __('Vytvorenie oddelenia'),
+            self::DepartmentUpdated => __('Úprava oddelenia'),
+            self::DepartmentDeleted => __('Odstránenie oddelenia'),
+            self::DepartmentMemberAdded => __('Pridanie člena oddelenia'),
+            self::DepartmentMemberRemoved => __('Odobratie člena oddelenia'),
             self::CourseCreated => __('Vytvorenie kurzu'),
             self::CourseUpdated => __('Úprava kurzu'),
             self::CoursePublished => __('Publikovanie kurzu'),

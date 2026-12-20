@@ -5,7 +5,7 @@ namespace App\Services\Quiz;
 use App\Models\QuizAttempt;
 
 /**
- * Whether a student may start (or resume) a quiz right now, and why not.
+ * Whether an employee may start (or resume) a quiz right now, and why not.
  */
 final readonly class QuizAvailability
 {

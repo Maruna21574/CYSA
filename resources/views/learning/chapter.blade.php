@@ -2,7 +2,7 @@
     @if ($isPreview)
         <div class="mb-4 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800" role="status">
             {{ __('Náhľad kapitoly.') }}
-            <a href="{{ route('teacher.courses.chapters.edit', [$course, $chapter]) }}" class="font-semibold underline">{{ __('Upraviť kapitolu') }}</a>
+            <a href="{{ route('trainer.courses.chapters.edit', [$course, $chapter]) }}" class="font-semibold underline">{{ __('Upraviť kapitolu') }}</a>
         </div>
     @endif
 
@@ -52,7 +52,7 @@
                     <x-icon name="eye" class="size-5" />{{ __('Najprv otvor a prejdi všetky PDF materiály v kapitole.') }}
                 </p>
             @else
-                <form method="POST" action="{{ route('student.chapters.complete', [$course, $chapter]) }}" class="flex justify-center">
+                <form method="POST" action="{{ route('employee.chapters.complete', [$course, $chapter]) }}" class="flex justify-center">
                     @csrf
                     <x-button><x-icon name="check" class="size-4" />{{ __('Označiť kapitolu ako dokončenú') }}</x-button>
                 </form>

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['classroom_id', 'user_id', 'assigned_by', 'available_from', 'due_at'])]
+#[Fillable(['department_id', 'user_id', 'assigned_by', 'available_from', 'due_at'])]
 class CourseAssignment extends Model
 {
     /**
@@ -32,11 +32,11 @@ class CourseAssignment extends Model
     }
 
     /**
-     * @return BelongsTo<Classroom, $this>
+     * @return BelongsTo<Department, $this>
      */
-    public function classroom(): BelongsTo
+    public function department(): BelongsTo
     {
-        return $this->belongsTo(Classroom::class);
+        return $this->belongsTo(Department::class);
     }
 
     /**
@@ -48,15 +48,15 @@ class CourseAssignment extends Model
     }
 
     /**
-     * Assignments that currently give the student access (directly or through a classroom).
+     * Assignments that currently give the employee access (directly or through a department).
      *
      * @param  Builder<CourseAssignment>  $query
      */
-    public function scopeActiveFor(Builder $query, User $student): void
+    public function scopeActiveFor(Builder $query, User $employee): void
     {
         $query->where(fn (Builder $query) => $query
-            ->where('user_id', $student->id)
-            ->orWhereIn('classroom_id', $student->classrooms()->select('classrooms.id')))
+            ->where('user_id', $employee->id)
+            ->orWhereIn('department_id', $employee->departments()->select('departments.id')))
             ->where(fn (Builder $query) => $query->whereNull('available_from')->orWhere('available_from', '<=', now()));
     }
 }

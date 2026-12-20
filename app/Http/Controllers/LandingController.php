@@ -32,14 +32,14 @@ class LandingController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255'],
-            'school' => ['nullable', 'string', 'max:150'],
+            'organization' => ['nullable', 'string', 'max:150'],
             'subject' => ['required', Rule::in(array_keys(self::SUBJECTS))],
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'consent' => ['accepted'],
         ], [
             'consent.accepted' => __('Na odoslanie správy potrebujeme váš súhlas so spracovaním údajov.'),
         ], [
-            'name' => __('meno'), 'school' => __('firma / organizácia'), 'subject' => __('téma'), 'message' => __('správa'),
+            'name' => __('meno'), 'organization' => __('firma / organizácia'), 'subject' => __('téma'), 'message' => __('správa'),
         ]);
 
         $recipient = config('cysa.contact_email');
@@ -53,7 +53,7 @@ class LandingController extends Controller
         Mail::to($recipient)->send(new ContactMessage([
             'name' => $data['name'],
             'email' => $data['email'],
-            'school' => $data['school'] ?? null,
+            'organization' => $data['organization'] ?? null,
             'subject' => self::SUBJECTS[$data['subject']],
             'message' => $data['message'],
         ]));

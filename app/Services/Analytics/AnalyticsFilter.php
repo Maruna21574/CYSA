@@ -2,8 +2,8 @@
 
 namespace App\Services\Analytics;
 
-use App\Models\Classroom;
 use App\Models\Course;
+use App\Models\Department;
 use App\Models\Quiz;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -17,7 +17,7 @@ final readonly class AnalyticsFilter
 {
     public function __construct(
         public User $user,
-        public ?int $classroomId = null,
+        public ?int $departmentId = null,
         public ?int $courseId = null,
         public ?int $quizId = null,
         public ?Carbon $from = null,
@@ -28,13 +28,13 @@ final readonly class AnalyticsFilter
     {
         $user = $request->user();
 
-        $classroomId = $request->integer('classroom') ?: null;
+        $departmentId = $request->integer('department') ?: null;
         $courseId = $request->integer('course') ?: null;
         $quizId = $request->integer('quiz') ?: null;
 
         return new self(
             user: $user,
-            classroomId: $classroomId && Classroom::visibleTo($user)->whereKey($classroomId)->exists() ? $classroomId : null,
+            departmentId: $departmentId && Department::visibleTo($user)->whereKey($departmentId)->exists() ? $departmentId : null,
             courseId: $courseId && Course::manageableBy($user)->whereKey($courseId)->exists() ? $courseId : null,
             quizId: $quizId && Quiz::manageableBy($user)->whereKey($quizId)->exists() ? $quizId : null,
             from: self::date($request->query('from')),
@@ -44,7 +44,7 @@ final readonly class AnalyticsFilter
 
     public function withQuiz(int $quizId): self
     {
-        return new self($this->user, $this->classroomId, $this->courseId, $quizId, $this->from, $this->to);
+        return new self($this->user, $this->departmentId, $this->courseId, $quizId, $this->from, $this->to);
     }
 
     /**
@@ -53,7 +53,7 @@ final readonly class AnalyticsFilter
     public function toQuery(): array
     {
         return array_filter([
-            'classroom' => $this->classroomId,
+            'department' => $this->departmentId,
             'course' => $this->courseId,
             'quiz' => $this->quizId,
             'from' => $this->from?->toDateString(),

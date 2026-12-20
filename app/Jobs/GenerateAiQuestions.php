@@ -21,7 +21,7 @@ use Throwable;
 
 /**
  * Generates question suggestions in the background (an AI request can take a minute).
- * Results are stored as DRAFT questions - they cannot be used in a quiz until a teacher
+ * Results are stored as DRAFT questions - they cannot be used in a quiz until a trainer
  * reviews and approves them.
  */
 class GenerateAiQuestions implements ShouldQueue
@@ -67,7 +67,7 @@ class GenerateAiQuestions implements ShouldQueue
         DB::transaction(function () use ($generation, $result, $questions, $topics, $text): void {
             foreach ($result['questions'] as $suggestion) {
                 $question = new Question;
-                $question->school_id = $generation->course->school_id;
+                $question->organization_id = $generation->course->organization_id;
                 $question->author_id = $generation->user_id;
                 $question->status = QuestionStatus::Draft;
                 $question->source = QuestionSource::Ai;

@@ -21,7 +21,7 @@ class BadgeEarnedNotification extends CysaNotification
 
     public function url(): string
     {
-        return route('student.achievements');
+        return route('employee.achievements');
     }
 
     public function icon(): string

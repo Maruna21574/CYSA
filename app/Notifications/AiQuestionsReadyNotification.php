@@ -26,7 +26,7 @@ class AiQuestionsReadyNotification extends CysaNotification
 
     public function url(): string
     {
-        return route('teacher.ai.show', $this->generation);
+        return route('trainer.ai.show', $this->generation);
     }
 
     public function icon(): string

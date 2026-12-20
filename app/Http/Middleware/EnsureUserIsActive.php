@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Terminates the session of a user whose account (or school) was deactivated
+ * Terminates the session of a user whose account (or organization) was deactivated
  * while they were logged in.
  */
 class EnsureUserIsActive

@@ -8,9 +8,9 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Course;
+use App\Models\Organization;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
-use App\Models\School;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -29,8 +29,8 @@ class DashboardController extends Controller
             ->countBy(fn (Carbon $date): string => $date->toDateString());
 
         return view('admin.dashboard', [
-            'organizations' => School::count(),
-            'activeOrganizations' => School::where('is_active', true)->count(),
+            'organizations' => Organization::count(),
+            'activeOrganizations' => Organization::where('is_active', true)->count(),
             'usersByRole' => collect(UserRole::cases())->mapWithKeys(fn (UserRole $role): array => [$role->label() => User::where('role', $role)->count()]),
             'activeUsers' => User::where('last_login_at', '>=', now()->subDays(30))->count(),
             'courses' => Course::count(),

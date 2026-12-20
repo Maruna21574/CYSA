@@ -30,16 +30,16 @@ class PersonalDataExporter
                 'last_name' => $user->last_name,
                 'email' => $user->email,
                 'role' => $user->role->value,
-                'school' => $user->school?->name,
+                'organization' => $user->organization?->name,
                 'is_active' => $user->is_active,
                 'email_notifications' => $user->email_notifications,
                 'research_code' => $user->research_code,
                 'created_at' => $user->created_at?->toIso8601String(),
                 'last_login_at' => $user->last_login_at?->toIso8601String(),
             ],
-            'classrooms' => $user->classrooms()->get()->map(fn ($classroom): array => [
-                'name' => $classroom->name,
-                'role' => $classroom->pivot->role,
+            'departments' => $user->departments()->get()->map(fn ($department): array => [
+                'name' => $department->name,
+                'role' => $department->pivot->role,
             ])->all(),
             'course_progress' => CourseProgress::where('user_id', $user->id)->with('course:id,title')->get()->map(fn ($progress): array => [
                 'course' => $progress->course?->title,

@@ -22,7 +22,7 @@ class CertificateIssuedNotification extends CysaNotification
 
     public function url(): string
     {
-        return route('student.certificates.index');
+        return route('employee.certificates.index');
     }
 
     public function icon(): string

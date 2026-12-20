@@ -11,7 +11,7 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\Validator;
 
 /**
- * Create and update of a user account. A school admin can only work inside their own school
+ * Create and update of a user account. An organization admin can only work inside their own organization
  * and only with the roles UserRole::assignableBy() allows.
  */
 class UserRequest extends FormRequest
@@ -43,8 +43,8 @@ class UserRequest extends FormRequest
             'last_name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->targetUser())],
             'role' => ['required', Rule::enum(UserRole::class)->only($assignable)],
-            'school_id' => $actor->isSuperAdmin()
-                ? [Rule::requiredIf(fn (): bool => $this->input('role') !== UserRole::SuperAdmin->value), 'nullable', 'integer', Rule::exists('schools', 'id')]
+            'organization_id' => $actor->isSuperAdmin()
+                ? [Rule::requiredIf(fn (): bool => $this->input('role') !== UserRole::SuperAdmin->value), 'nullable', 'integer', Rule::exists('organizations', 'id')]
                 : ['prohibited'],
             'password' => ['nullable', 'string', Password::defaults()],
             'send_invitation' => ['boolean'],
@@ -68,7 +68,7 @@ class UserRequest extends FormRequest
     }
 
     /**
-     * Validated attributes ready for the UserManager, with the school decided on the server.
+     * Validated attributes ready for the UserManager, with the organization decided on the server.
      *
      * @return array<string, mixed>
      */
@@ -77,10 +77,10 @@ class UserRequest extends FormRequest
         $data = $this->safe()->only(['first_name', 'last_name', 'email', 'role', 'password']);
         $role = UserRole::from($data['role']);
 
-        $data['school_id'] = match (true) {
+        $data['organization_id'] = match (true) {
             $role === UserRole::SuperAdmin => null,
-            $this->user()->isSuperAdmin() => (int) $this->validated('school_id'),
-            default => $this->user()->school_id,
+            $this->user()->isSuperAdmin() => (int) $this->validated('organization_id'),
+            default => $this->user()->organization_id,
         };
 
         return $data;

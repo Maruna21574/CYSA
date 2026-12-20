@@ -11,7 +11,7 @@ use App\Models\User;
 use App\Services\Certificates\CertificateService;
 
 /**
- * Re-checks the certificate conditions whenever the student's progress or results change.
+ * Re-checks the certificate conditions whenever the employee's progress or results change.
  */
 class IssueCertificates
 {

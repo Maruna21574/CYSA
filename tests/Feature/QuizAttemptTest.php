@@ -3,12 +3,12 @@
 namespace Tests\Feature;
 
 use App\Enums\AttemptStatus;
-use App\Enums\ClassroomRole;
+use App\Enums\DepartmentRole;
 use App\Enums\ResultVisibility;
 use App\Events\QuizAttemptSubmitted;
-use App\Livewire\Student\QuizPlayer;
-use App\Models\Classroom;
+use App\Livewire\Employee\QuizPlayer;
 use App\Models\Course;
+use App\Models\Department;
 use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
@@ -29,7 +29,7 @@ class QuizAttemptTest extends TestCase
 
     private Quiz $quiz;
 
-    private User $student;
+    private User $employee;
 
     /** @var list<Question> */
     private array $questions;
@@ -46,10 +46,10 @@ class QuizAttemptTest extends TestCase
             $this->quiz->questions()->attach($question->id, ['position' => $position]);
         }
 
-        $classroom = Classroom::factory()->for($this->course->school)->create();
-        $this->student = User::factory()->student()->for($this->course->school)->create();
-        $classroom->members()->attach($this->student->id, ['role' => ClassroomRole::Student->value]);
-        $this->course->assignments()->create(['classroom_id' => $classroom->id]);
+        $department = Department::factory()->for($this->course->organization)->create();
+        $this->employee = User::factory()->employee()->for($this->course->organization)->create();
+        $department->members()->attach($this->employee->id, ['role' => DepartmentRole::Employee->value]);
+        $this->course->assignments()->create(['department_id' => $department->id]);
     }
 
     private function correctOptionId(Question $question): int
@@ -62,12 +62,12 @@ class QuizAttemptTest extends TestCase
         return $question->options()->where('is_correct', false)->value('id');
     }
 
-    public function test_student_takes_quiz_and_gets_graded(): void
+    public function test_employee_takes_quiz_and_gets_graded(): void
     {
         Event::fake([QuizAttemptSubmitted::class]);
 
-        $this->actingAs($this->student)
-            ->post(route('student.quizzes.start', $this->quiz))
+        $this->actingAs($this->employee)
+            ->post(route('employee.quizzes.start', $this->quiz))
             ->assertRedirect();
 
         $attempt = QuizAttempt::firstOrFail();
@@ -75,7 +75,7 @@ class QuizAttemptTest extends TestCase
 
         [$first, $second] = $this->questions;
 
-        Livewire::actingAs($this->student)
+        Livewire::actingAs($this->employee)
             ->test(QuizPlayer::class, ['attempt' => $attempt])
             ->set("responses.{$first->id}.selected.0", (string) $this->correctOptionId($first))
             ->set("responses.{$second->id}.selected.0", (string) $this->wrongOptionId($second))
@@ -98,8 +98,8 @@ class QuizAttemptTest extends TestCase
     {
         $service = app(AttemptService::class);
 
-        $first = $service->start($this->quiz, $this->student);
-        $second = $service->start($this->quiz, $this->student);
+        $first = $service->start($this->quiz, $this->employee);
+        $second = $service->start($this->quiz, $this->employee);
 
         $this->assertTrue($first->is($second));
         $this->assertSame(1, QuizAttempt::count());
@@ -107,9 +107,9 @@ class QuizAttemptTest extends TestCase
 
     public function test_quiz_page_does_not_leak_correct_answers(): void
     {
-        $attempt = app(AttemptService::class)->start($this->quiz, $this->student);
+        $attempt = app(AttemptService::class)->start($this->quiz, $this->employee);
 
-        $html = Livewire::actingAs($this->student)->test(QuizPlayer::class, ['attempt' => $attempt])->html();
+        $html = Livewire::actingAs($this->employee)->test(QuizPlayer::class, ['attempt' => $attempt])->html();
 
         $this->assertStringNotContainsString('is_correct', $html);
         $this->assertStringNotContainsString('question_snapshot', $html);
@@ -119,14 +119,14 @@ class QuizAttemptTest extends TestCase
     public function test_submitted_attempt_cannot_be_changed(): void
     {
         $service = app(AttemptService::class);
-        $attempt = $service->start($this->quiz, $this->student);
+        $attempt = $service->start($this->quiz, $this->employee);
         [$first] = $this->questions;
 
         $service->saveAnswer($attempt, $first->id, ['selected' => [$this->wrongOptionId($first)]]);
         $service->submit($attempt);
         $score = $attempt->fresh()->score;
 
-        Livewire::actingAs($this->student)
+        Livewire::actingAs($this->employee)
             ->test(QuizPlayer::class, ['attempt' => $attempt])
             ->assertRedirect(route('attempts.show', $attempt));
 
@@ -140,7 +140,7 @@ class QuizAttemptTest extends TestCase
     {
         Event::fake([QuizAttemptSubmitted::class]);
         $service = app(AttemptService::class);
-        $attempt = $service->start($this->quiz, $this->student);
+        $attempt = $service->start($this->quiz, $this->employee);
 
         $service->submit($attempt);
         $service->submit($attempt);
@@ -151,11 +151,11 @@ class QuizAttemptTest extends TestCase
     public function test_grading_uses_the_snapshot_not_later_edits(): void
     {
         $service = app(AttemptService::class);
-        $attempt = $service->start($this->quiz, $this->student);
+        $attempt = $service->start($this->quiz, $this->employee);
         [$first] = $this->questions;
         $originallyCorrect = $this->correctOptionId($first);
 
-        // Teacher changes the correct answer while the student is writing the test.
+        // Trainer changes the correct answer while the employee is writing the test.
         $first->options()->update(['is_correct' => false]);
         $first->options()->whereKeyNot($originallyCorrect)->limit(1)->update(['is_correct' => true]);
 
@@ -169,7 +169,7 @@ class QuizAttemptTest extends TestCase
     {
         $this->quiz->update(['time_limit_minutes' => 10]);
         $service = app(AttemptService::class);
-        $attempt = $service->start($this->quiz, $this->student);
+        $attempt = $service->start($this->quiz, $this->employee);
         [$first] = $this->questions;
 
         $this->travel(11)->minutes();
@@ -194,48 +194,48 @@ class QuizAttemptTest extends TestCase
         $service = app(AttemptService::class);
         $this->quiz->update(['max_attempts' => 1]);
 
-        $service->submit($service->start($this->quiz, $this->student));
+        $service->submit($service->start($this->quiz, $this->employee));
 
-        $this->actingAs($this->student)
-            ->post(route('student.quizzes.start', $this->quiz))
+        $this->actingAs($this->employee)
+            ->post(route('employee.quizzes.start', $this->quiz))
             ->assertSessionHas('error');
         $this->assertSame(1, QuizAttempt::count());
 
         $this->quiz->update(['max_attempts' => null, 'due_at' => now()->subDay()]);
-        $this->assertFalse($service->availability($this->quiz, $this->student)->canStart);
+        $this->assertFalse($service->availability($this->quiz, $this->employee)->canStart);
 
         $this->quiz->update(['due_at' => null, 'available_from' => now()->addDay()]);
-        $this->assertFalse($service->availability($this->quiz, $this->student)->canStart);
+        $this->assertFalse($service->availability($this->quiz, $this->employee)->canStart);
     }
 
-    public function test_unassigned_student_and_draft_quiz_are_refused(): void
+    public function test_unassigned_employee_and_draft_quiz_are_refused(): void
     {
-        $stranger = User::factory()->student()->for($this->course->school)->create();
+        $stranger = User::factory()->employee()->for($this->course->organization)->create();
 
-        $this->actingAs($stranger)->get(route('student.quizzes.show', $this->quiz))->assertForbidden();
-        $this->actingAs($stranger)->post(route('student.quizzes.start', $this->quiz))->assertForbidden();
+        $this->actingAs($stranger)->get(route('employee.quizzes.show', $this->quiz))->assertForbidden();
+        $this->actingAs($stranger)->post(route('employee.quizzes.start', $this->quiz))->assertForbidden();
 
         $this->quiz->forceFill(['status' => 'draft'])->save();
-        $this->actingAs($this->student)->post(route('student.quizzes.start', $this->quiz))->assertForbidden();
+        $this->actingAs($this->employee)->post(route('employee.quizzes.start', $this->quiz))->assertForbidden();
     }
 
-    public function test_other_student_cannot_see_or_take_attempt(): void
+    public function test_other_employee_cannot_see_or_take_attempt(): void
     {
-        $attempt = app(AttemptService::class)->start($this->quiz, $this->student);
-        $classmate = User::factory()->student()->for($this->course->school)->create();
+        $attempt = app(AttemptService::class)->start($this->quiz, $this->employee);
+        $classmate = User::factory()->employee()->for($this->course->organization)->create();
         $this->course->assignments()->create(['user_id' => $classmate->id]);
 
         $this->actingAs($classmate)->get(route('attempts.show', $attempt))->assertForbidden();
         Livewire::actingAs($classmate)->test(QuizPlayer::class, ['attempt' => $attempt])->assertForbidden();
     }
 
-    public function test_hidden_result_is_not_shown_to_student_but_to_teacher(): void
+    public function test_hidden_result_is_not_shown_to_employee_but_to_trainer(): void
     {
         $this->quiz->update(['show_result' => ResultVisibility::Never, 'show_correct_answers' => ResultVisibility::Never]);
         $service = app(AttemptService::class);
-        $attempt = $service->submit($service->start($this->quiz, $this->student));
+        $attempt = $service->submit($service->start($this->quiz, $this->employee));
 
-        $this->actingAs($this->student)
+        $this->actingAs($this->employee)
             ->get(route('attempts.show', $attempt))
             ->assertOk()
             ->assertSee(__('Výsledok ti oznámi školiteľ.'))
@@ -247,18 +247,18 @@ class QuizAttemptTest extends TestCase
             ->assertSee(__('Prehľad odpovedí'));
     }
 
-    public function test_student_pages_render(): void
+    public function test_employee_pages_render(): void
     {
         $service = app(AttemptService::class);
-        $attempt = $service->submit($service->start($this->quiz, $this->student));
+        $attempt = $service->submit($service->start($this->quiz, $this->employee));
 
         foreach ([
             route('courses.show', $this->course),
-            route('student.quizzes.show', $this->quiz),
+            route('employee.quizzes.show', $this->quiz),
             route('attempts.show', $attempt),
-            route('student.results.index'),
+            route('employee.results.index'),
         ] as $url) {
-            $this->actingAs($this->student)->get($url)->assertOk();
+            $this->actingAs($this->employee)->get($url)->assertOk();
         }
     }
 }

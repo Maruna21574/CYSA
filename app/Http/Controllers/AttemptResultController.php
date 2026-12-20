@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 /**
- * Result of one attempt. Students see only what the quiz settings allow; teachers see everything.
+ * Result of one attempt. Employees see only what the quiz settings allow; trainers see everything.
  */
 class AttemptResultController extends Controller
 {
@@ -25,7 +25,7 @@ class AttemptResultController extends Controller
                 $attempts->submit($attempt, timedOut: true);
                 $attempt->refresh();
             } elseif ($isOwner) {
-                return redirect()->route('student.attempts.play', $attempt);
+                return redirect()->route('employee.attempts.play', $attempt);
             }
         }
 

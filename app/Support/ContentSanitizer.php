@@ -6,7 +6,7 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 
 /**
- * Whitelist-based HTML cleaning for rich text written by teachers (chapter content).
+ * Whitelist-based HTML cleaning for rich text written by trainers (chapter content).
  * Only formatting elements and http(s)/mailto links survive; scripts, styles, event
  * handlers, iframes and images are removed.
  */

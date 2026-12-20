@@ -3,11 +3,11 @@
 namespace Tests\Feature;
 
 use App\Enums\AuditAction;
-use App\Enums\ClassroomRole;
+use App\Enums\DepartmentRole;
 use App\Enums\QuizPurpose;
 use App\Models\AuditLog;
-use App\Models\Classroom;
 use App\Models\Course;
+use App\Models\Department;
 use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
@@ -26,18 +26,18 @@ class AnalyticsTest extends TestCase
 
     private Course $course;
 
-    private User $teacher;
+    private User $trainer;
 
-    private Classroom $classroom;
+    private Department $department;
 
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->course = Course::factory()->published()->create();
-        $this->teacher = $this->course->author;
-        $this->classroom = Classroom::factory()->for($this->course->school)->create(['name' => '4.A']);
-        $this->course->assignments()->create(['classroom_id' => $this->classroom->id]);
+        $this->trainer = $this->course->author;
+        $this->department = Department::factory()->for($this->course->organization)->create(['name' => '4.A']);
+        $this->course->assignments()->create(['department_id' => $this->department->id]);
     }
 
     /**
@@ -54,21 +54,21 @@ class AnalyticsTest extends TestCase
         return $quiz;
     }
 
-    private function student(string $lastName = 'Kováč'): User
+    private function employee(string $lastName = 'Kováč'): User
     {
-        $student = User::factory()->student()->for($this->course->school)->create(['last_name' => $lastName]);
-        $this->classroom->members()->attach($student->id, ['role' => ClassroomRole::Student->value]);
+        $employee = User::factory()->employee()->for($this->course->organization)->create(['last_name' => $lastName]);
+        $this->department->members()->attach($employee->id, ['role' => DepartmentRole::Employee->value]);
 
-        return $student;
+        return $employee;
     }
 
     /**
      * @param  list<bool>  $correct  one flag per question, in quiz order
      */
-    private function take(Quiz $quiz, User $student, array $correct): QuizAttempt
+    private function take(Quiz $quiz, User $employee, array $correct): QuizAttempt
     {
         $service = app(AttemptService::class);
-        $attempt = $service->start($quiz, $student);
+        $attempt = $service->start($quiz, $employee);
 
         foreach ($quiz->questions as $index => $question) {
             $option = $question->options()->where('is_correct', $correct[$index])->first();
@@ -80,18 +80,18 @@ class AnalyticsTest extends TestCase
 
     public function test_summary_question_and_wrong_answer_statistics(): void
     {
-        $questions = Question::factory()->count(2)->by($this->teacher)->create()->all();
+        $questions = Question::factory()->count(2)->by($this->trainer)->create()->all();
         $quiz = $this->quiz($questions);
 
-        $this->take($quiz, $this->student(), [true, true]);
-        $this->take($quiz, $this->student(), [true, false]);
-        $this->take($quiz, $this->student(), [false, false]);
+        $this->take($quiz, $this->employee(), [true, true]);
+        $this->take($quiz, $this->employee(), [true, false]);
+        $this->take($quiz, $this->employee(), [false, false]);
 
         $analytics = app(QuizAnalytics::class);
-        $filter = new AnalyticsFilter($this->teacher);
+        $filter = new AnalyticsFilter($this->trainer);
 
         $summary = $analytics->summary($filter);
-        $this->assertSame(3, $summary['students']);
+        $this->assertSame(3, $summary['employees']);
         $this->assertEqualsWithDelta(50.0, $summary['average'], 0.01);
         $this->assertEqualsWithDelta(66.7, $summary['pass_rate'], 0.1);
 
@@ -102,41 +102,41 @@ class AnalyticsTest extends TestCase
         $wrong = $analytics->commonWrongAnswers($filter);
         $this->assertSame(3, $wrong->sum('picks'));
 
-        $students = $analytics->studentStats($filter);
-        $this->assertTrue($students->first()->struggling);
+        $employees = $analytics->employeeStats($filter);
+        $this->assertTrue($employees->first()->struggling);
     }
 
-    public function test_analytics_never_include_other_teachers_quizzes(): void
+    public function test_analytics_never_include_other_trainers_quizzes(): void
     {
         $foreignCourse = Course::factory()->published()->create();
         $foreignQuiz = Quiz::factory()->forCourse($foreignCourse)->published()->create();
         $foreignQuestion = Question::factory()->by($foreignCourse->author)->create();
         $foreignQuiz->questions()->attach($foreignQuestion->id, ['position' => 0]);
-        $foreignStudent = User::factory()->student()->for($foreignCourse->school)->create();
-        $foreignCourse->assignments()->create(['user_id' => $foreignStudent->id]);
-        app(AttemptService::class)->submit(app(AttemptService::class)->start($foreignQuiz, $foreignStudent));
+        $foreignEmployee = User::factory()->employee()->for($foreignCourse->organization)->create();
+        $foreignCourse->assignments()->create(['user_id' => $foreignEmployee->id]);
+        app(AttemptService::class)->submit(app(AttemptService::class)->start($foreignQuiz, $foreignEmployee));
 
-        $summary = app(QuizAnalytics::class)->summary(new AnalyticsFilter($this->teacher));
+        $summary = app(QuizAnalytics::class)->summary(new AnalyticsFilter($this->trainer));
 
         $this->assertSame(0, $summary['attempts']);
     }
 
     public function test_foreign_quiz_results_and_exports_are_forbidden(): void
     {
-        $quiz = $this->quiz(Question::factory()->count(1)->by($this->teacher)->create()->all());
-        $colleague = User::factory()->teacher()->for($this->course->school)->create();
+        $quiz = $this->quiz(Question::factory()->count(1)->by($this->trainer)->create()->all());
+        $colleague = User::factory()->trainer()->for($this->course->organization)->create();
 
-        $this->actingAs($colleague)->get(route('teacher.quizzes.results', $quiz))->assertForbidden();
-        $this->actingAs($colleague)->get(route('teacher.quizzes.results.export', $quiz))->assertForbidden();
-        $this->actingAs($colleague)->get(route('teacher.research.export', $quiz))->assertForbidden();
+        $this->actingAs($colleague)->get(route('trainer.quizzes.results', $quiz))->assertForbidden();
+        $this->actingAs($colleague)->get(route('trainer.quizzes.results.export', $quiz))->assertForbidden();
+        $this->actingAs($colleague)->get(route('trainer.research.export', $quiz))->assertForbidden();
     }
 
     public function test_results_export_is_csv_and_audited(): void
     {
-        $quiz = $this->quiz(Question::factory()->count(1)->by($this->teacher)->create()->all());
-        $this->take($quiz, $this->student('=HYPERLINK("http://evil")'), [true]);
+        $quiz = $this->quiz(Question::factory()->count(1)->by($this->trainer)->create()->all());
+        $this->take($quiz, $this->employee('=HYPERLINK("http://evil")'), [true]);
 
-        $response = $this->actingAs($this->teacher)->get(route('teacher.quizzes.results.export', $quiz));
+        $response = $this->actingAs($this->trainer)->get(route('trainer.quizzes.results.export', $quiz));
 
         $response->assertOk()->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
         $csv = $response->streamedContent();
@@ -157,14 +157,14 @@ class AnalyticsTest extends TestCase
 
     public function test_pre_post_comparison_uses_first_attempts_and_pseudonyms(): void
     {
-        $questions = Question::factory()->count(2)->by($this->teacher)->create()->all();
+        $questions = Question::factory()->count(2)->by($this->trainer)->create()->all();
         $pre = $this->quiz($questions, QuizPurpose::PreTest);
         $post = $this->quiz($questions, QuizPurpose::PostTest);
         $pre->forceFill(['paired_quiz_id' => $post->id])->save();
         $post->forceFill(['paired_quiz_id' => $pre->id])->save();
 
-        $a = $this->student('Alfa');
-        $b = $this->student('Beta');
+        $a = $this->employee('Alfa');
+        $b = $this->employee('Beta');
 
         $this->take($pre, $a, [false, false]);  // 0 %
         $this->take($pre, $a, [true, true]);    // second attempt must be ignored
@@ -182,61 +182,61 @@ class AnalyticsTest extends TestCase
         $this->assertNotNull($result['stats']['t']);
         $this->assertSame('4.A', $result['groups']->first()->group);
 
-        $csv = $this->actingAs($this->teacher)->get(route('teacher.research.export', $pre))->assertOk()->streamedContent();
+        $csv = $this->actingAs($this->trainer)->get(route('trainer.research.export', $pre))->assertOk()->streamedContent();
 
         $this->assertStringContainsString($a->research_code, $csv);
         $this->assertStringNotContainsString('Alfa', $csv);
         $this->assertStringNotContainsString($a->email, $csv);
-        // header + (1 pre + 1 post attempt) * 2 questions * 2 students
+        // header + (1 pre + 1 post attempt) * 2 questions * 2 employees
         $this->assertSame(1 + 8, count(array_filter(explode("\n", trim($csv)))));
     }
 
-    public function test_teacher_can_override_points_and_it_is_audited(): void
+    public function test_trainer_can_override_points_and_it_is_audited(): void
     {
-        $quiz = $this->quiz(Question::factory()->count(2)->by($this->teacher)->create()->all());
-        $attempt = $this->take($quiz, $this->student(), [true, false]);
+        $quiz = $this->quiz(Question::factory()->count(2)->by($this->trainer)->create()->all());
+        $attempt = $this->take($quiz, $this->employee(), [true, false]);
         $answer = $attempt->answers()->where('is_correct', false)->first();
 
-        $this->actingAs($this->teacher)
-            ->patch(route('teacher.attempts.answers.score', [$attempt, $answer]), ['points' => 1])
+        $this->actingAs($this->trainer)
+            ->patch(route('trainer.attempts.answers.score', [$attempt, $answer]), ['points' => 1])
             ->assertSessionHas('success');
 
         $attempt->refresh();
         $this->assertEquals(100, $attempt->percentage);
         $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::AttemptScoreChanged->value, 'auditable_id' => $attempt->id]);
 
-        $this->actingAs($this->teacher)
-            ->patch(route('teacher.attempts.answers.score', [$attempt, $answer]), ['points' => 5])
+        $this->actingAs($this->trainer)
+            ->patch(route('trainer.attempts.answers.score', [$attempt, $answer]), ['points' => 5])
             ->assertSessionHasErrors('points');
     }
 
-    public function test_student_cannot_override_points(): void
+    public function test_employee_cannot_override_points(): void
     {
-        $quiz = $this->quiz(Question::factory()->count(1)->by($this->teacher)->create()->all());
-        $student = $this->student();
-        $attempt = $this->take($quiz, $student, [false]);
+        $quiz = $this->quiz(Question::factory()->count(1)->by($this->trainer)->create()->all());
+        $employee = $this->employee();
+        $attempt = $this->take($quiz, $employee, [false]);
 
-        $this->actingAs($student)
-            ->patch(route('teacher.attempts.answers.score', [$attempt, $attempt->answers()->first()]), ['points' => 1])
+        $this->actingAs($employee)
+            ->patch(route('trainer.attempts.answers.score', [$attempt, $attempt->answers()->first()]), ['points' => 1])
             ->assertForbidden();
     }
 
     public function test_analytics_pages_and_dashboards_render(): void
     {
-        $questions = Question::factory()->count(1)->by($this->teacher)->create()->all();
+        $questions = Question::factory()->count(1)->by($this->trainer)->create()->all();
         $pre = $this->quiz($questions, QuizPurpose::PreTest);
         $post = $this->quiz($questions, QuizPurpose::PostTest);
         $pre->forceFill(['paired_quiz_id' => $post->id])->save();
-        $student = $this->student();
-        $attempt = $this->take($pre, $student, [true]);
-        $this->take($post, $student, [true]);
+        $employee = $this->employee();
+        $attempt = $this->take($pre, $employee, [true]);
+        $this->take($post, $employee, [true]);
 
-        foreach ([route('teacher.dashboard'), route('teacher.analytics.index'), route('teacher.research.index'), route('teacher.quizzes.results', $pre), route('attempts.show', $attempt)] as $url) {
-            $this->actingAs($this->teacher)->get($url)->assertOk();
+        foreach ([route('trainer.dashboard'), route('trainer.analytics.index'), route('trainer.research.index'), route('trainer.quizzes.results', $pre), route('attempts.show', $attempt)] as $url) {
+            $this->actingAs($this->trainer)->get($url)->assertOk();
         }
 
-        $this->actingAs($student)->get(route('student.dashboard'))->assertOk()->assertSee($this->course->title);
-        $this->actingAs(User::factory()->schoolAdmin()->for($this->course->school)->create())->get(route('school.dashboard'))->assertOk();
+        $this->actingAs($employee)->get(route('employee.dashboard'))->assertOk()->assertSee($this->course->title);
+        $this->actingAs(User::factory()->organizationAdmin()->for($this->course->organization)->create())->get(route('organization.dashboard'))->assertOk();
         $this->actingAs(User::factory()->superAdmin()->create())->get(route('admin.dashboard'))->assertOk();
     }
 }

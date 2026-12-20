@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * A teacher's request for AI question suggestions. Written only by the controller and
+ * A trainer's request for AI question suggestions. Written only by the controller and
  * App\Jobs\GenerateAiQuestions - nothing is mass assignable.
  */
 class AiGeneration extends Model

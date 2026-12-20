@@ -36,7 +36,7 @@ enum QuestionType: string
     }
 
     /**
-     * Types whose options are choices the student clicks on (used by answer statistics).
+     * Types whose options are choices the employee clicks on (used by answer statistics).
      */
     public function isChoice(): bool
     {

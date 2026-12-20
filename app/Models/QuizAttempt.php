@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * One try of a student at a quiz. Nothing is mass assignable: attempts are created and
+ * One try of an employee at a quiz. Nothing is mass assignable: attempts are created and
  * finished only by App\Services\Quiz\AttemptService.
  */
 class QuizAttempt extends Model
@@ -76,7 +76,7 @@ class QuizAttempt extends Model
     }
 
     /**
-     * May the student see the score of this attempt now?
+     * May the employee see the score of this attempt now?
      */
     public function scoreIsVisible(): bool
     {
@@ -84,7 +84,7 @@ class QuizAttempt extends Model
     }
 
     /**
-     * May the student see which answers were correct (and the explanations) now?
+     * May the employee see which answers were correct (and the explanations) now?
      */
     public function correctAnswersAreVisible(): bool
     {

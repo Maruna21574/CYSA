@@ -310,7 +310,7 @@
 
                             <x-form.input name="name" :label="__('Meno a priezvisko')" required maxlength="100" autocomplete="name" />
                             <x-form.input name="email" type="email" :label="__('E-mail')" required maxlength="255" autocomplete="email" />
-                            <x-form.input name="school" :label="__('Firma / organizácia (nepovinné)')" maxlength="150" autocomplete="organization" />
+                            <x-form.input name="organization" :label="__('Firma / organizácia (nepovinné)')" maxlength="150" autocomplete="organization" />
                             <x-form.select name="subject" :label="__('Téma')" :options="collect($subjects)->map(fn ($label) => __($label))->all()" required />
                             <div class="sm:col-span-2">
                                 <x-form.textarea name="message" :label="__('Správa')" rows="5" required maxlength="3000" />

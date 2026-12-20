@@ -5,17 +5,17 @@ namespace App\Enums;
 enum UserRole: string
 {
     case SuperAdmin = 'super_admin';
-    case SchoolAdmin = 'school_admin';
-    case Teacher = 'teacher';
-    case Student = 'student';
+    case OrganizationAdmin = 'organization_admin';
+    case Trainer = 'trainer';
+    case Employee = 'employee';
 
     public function label(): string
     {
         return match ($this) {
             self::SuperAdmin => __('Super administrátor'),
-            self::SchoolAdmin => __('Administrátor firmy'),
-            self::Teacher => __('Školiteľ'),
-            self::Student => __('Zamestnanec'),
+            self::OrganizationAdmin => __('Administrátor firmy'),
+            self::Trainer => __('Školiteľ'),
+            self::Employee => __('Zamestnanec'),
         };
     }
 
@@ -26,18 +26,18 @@ enum UserRole: string
     {
         return match ($this) {
             self::SuperAdmin => 'admin.dashboard',
-            self::SchoolAdmin => 'school.dashboard',
-            self::Teacher => 'teacher.dashboard',
-            self::Student => 'student.dashboard',
+            self::OrganizationAdmin => 'organization.dashboard',
+            self::Trainer => 'trainer.dashboard',
+            self::Employee => 'employee.dashboard',
         };
     }
 
     /**
-     * School admins also teach, so they get every teacher ability.
+     * Organization admins also teach, so they get every trainer ability.
      */
     public function canTeach(): bool
     {
-        return in_array($this, [self::Teacher, self::SchoolAdmin], true);
+        return in_array($this, [self::Trainer, self::OrganizationAdmin], true);
     }
 
     /**
@@ -49,15 +49,15 @@ enum UserRole: string
     {
         return match ($actor) {
             self::SuperAdmin => self::cases(),
-            self::SchoolAdmin => [self::Teacher, self::Student],
+            self::OrganizationAdmin => [self::Trainer, self::Employee],
             default => [],
         };
     }
 
     /**
-     * Every role except the super admin must belong to a school.
+     * Every role except the super admin must belong to an organization.
      */
-    public function requiresSchool(): bool
+    public function requiresOrganization(): bool
     {
         return $this !== self::SuperAdmin;
     }

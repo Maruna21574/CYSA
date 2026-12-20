@@ -31,8 +31,8 @@ class GamificationService
     public function enabledFor(?User $user): bool
     {
         return $user !== null
-            && $user->role === UserRole::Student
-            && ($user->school?->gamificationEnabled() ?? false);
+            && $user->role === UserRole::Employee
+            && ($user->organization?->gamificationEnabled() ?? false);
     }
 
     /**

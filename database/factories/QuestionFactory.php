@@ -4,8 +4,8 @@ namespace Database\Factories;
 
 use App\Enums\QuestionType;
 use App\Enums\UserRole;
+use App\Models\Organization;
 use App\Models\Question;
-use App\Models\School;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -24,10 +24,10 @@ class QuestionFactory extends Factory
     public function definition(): array
     {
         return [
-            'school_id' => School::factory(),
+            'organization_id' => Organization::factory(),
             'author_id' => fn (array $attributes) => User::factory()->create([
-                'school_id' => $attributes['school_id'],
-                'role' => UserRole::Teacher,
+                'organization_id' => $attributes['organization_id'],
+                'role' => UserRole::Trainer,
             ])->id,
             'type' => QuestionType::SingleChoice,
             'body' => fake()->sentence().'?',
@@ -37,7 +37,7 @@ class QuestionFactory extends Factory
 
     public function by(User $author): static
     {
-        return $this->state(fn (array $attributes) => ['school_id' => $author->school_id, 'author_id' => $author->id]);
+        return $this->state(fn (array $attributes) => ['organization_id' => $author->organization_id, 'author_id' => $author->id]);
     }
 
     public function configure(): static

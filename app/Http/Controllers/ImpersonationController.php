@@ -27,10 +27,10 @@ class ImpersonationController extends Controller
         $term = mb_substr(trim((string) $request->query('q')), 0, 100);
 
         $users = Impersonation::candidatesFor($realUser)
-            ->with('school')
+            ->with('organization')
             ->when($role, fn ($query) => $query->where('role', $role->value))
             ->search($term)
-            ->orderByRaw("case role when 'school_admin' then 1 when 'teacher' then 2 else 3 end")
+            ->orderByRaw("case role when 'organization_admin' then 1 when 'trainer' then 2 else 3 end")
             ->orderBy('last_name')
             ->orderBy('first_name')
             ->paginate(20)
@@ -50,7 +50,7 @@ class ImpersonationController extends Controller
         $this->impersonation->start($user);
 
         return redirect()->route($user->role->dashboardRoute())
-            ->with('success', __('Teraz ste prihlásený ako :name (:role).', ['name' => $user->name, 'role' => $user->role->label($user->school)]));
+            ->with('success', __('Teraz ste prihlásený ako :name (:role).', ['name' => $user->name, 'role' => $user->role->label($user->organization)]));
     }
 
     public function stop(Request $request): RedirectResponse

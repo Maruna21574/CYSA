@@ -71,7 +71,7 @@ class AiQuestionParserTest extends TestCase
         $this->assertCount(4, $result['warnings']);
     }
 
-    public function test_types_not_requested_by_teacher_are_rejected(): void
+    public function test_types_not_requested_by_trainer_are_rejected(): void
     {
         $data = ['questions' => [$this->question('true_false', 'Tvrdenie', [['Pravda', true], ['Nepravda', false]])]];
 

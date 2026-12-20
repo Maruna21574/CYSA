@@ -3,13 +3,13 @@
 namespace Tests\Feature;
 
 use App\Enums\AuditAction;
-use App\Enums\ClassroomRole;
+use App\Enums\DepartmentRole;
 use App\Livewire\Admin\AuditLogTable;
 use App\Livewire\Auth\Login;
 use App\Models\AuditLog;
 use App\Models\Certificate;
-use App\Models\Classroom;
 use App\Models\Course;
+use App\Models\Department;
 use App\Models\SystemSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -32,7 +32,7 @@ class HardeningTest extends TestCase
         Livewire::actingAs($admin)->test(AuditLogTable::class)->assertSee('10.1.2.3');
         Livewire::actingAs($admin)->test(AuditLogTable::class)->set('search', '99.99')->assertDontSee('10.1.2.3');
 
-        $this->actingAs(User::factory()->schoolAdmin()->create())->get(route('admin.audit-logs.index'))->assertForbidden();
+        $this->actingAs(User::factory()->organizationAdmin()->create())->get(route('admin.audit-logs.index'))->assertForbidden();
     }
 
     public function test_system_banner_is_shown_to_everyone(): void
@@ -44,7 +44,7 @@ class HardeningTest extends TestCase
         ])->assertSessionHas('success');
 
         $this->assertTrue(SystemSetting::get('banner_enabled'));
-        $this->actingAs(User::factory()->student()->create())->get(route('student.dashboard'))->assertSee('Sobotná údržba 8:00 – 10:00');
+        $this->actingAs(User::factory()->employee()->create())->get(route('employee.dashboard'))->assertSee('Sobotná údržba 8:00 – 10:00');
         $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::SystemSettingsChanged->value]);
     }
 
@@ -52,10 +52,10 @@ class HardeningTest extends TestCase
     {
         $course = Course::factory()->published()->create(['title' => 'Phishing pre začiatočníkov']);
         $hidden = Course::factory()->published()->create(['title' => 'Phishing pokročilý']);
-        $student = User::factory()->student()->for($course->school)->create();
-        $course->assignments()->create(['user_id' => $student->id]);
+        $employee = User::factory()->employee()->for($course->organization)->create();
+        $course->assignments()->create(['user_id' => $employee->id]);
 
-        $this->actingAs($student)->get(route('search', ['q' => 'phishing']))
+        $this->actingAs($employee)->get(route('search', ['q' => 'phishing']))
             ->assertOk()
             ->assertSee('Phishing pre začiatočníkov')
             ->assertDontSee('Phishing pokročilý');
@@ -64,45 +64,45 @@ class HardeningTest extends TestCase
             ->assertSee('Phishing pre začiatočníkov')
             ->assertDontSee('Phishing pokročilý');
 
-        $foreignStudent = User::factory()->student()->create(['last_name' => 'Cudziaková']);
-        $schoolAdmin = User::factory()->schoolAdmin()->for($course->school)->create();
-        $this->actingAs($schoolAdmin)->get(route('search', ['q' => 'Cudziaková']))->assertDontSee(route('users.edit', $foreignStudent));
+        $foreignEmployee = User::factory()->employee()->create(['last_name' => 'Cudziaková']);
+        $organizationAdmin = User::factory()->organizationAdmin()->for($course->organization)->create();
+        $this->actingAs($organizationAdmin)->get(route('search', ['q' => 'Cudziaková']))->assertDontSee(route('users.edit', $foreignEmployee));
         $this->assertNotNull($hidden);
     }
 
     public function test_personal_data_export_contains_only_own_data(): void
     {
-        $student = User::factory()->student()->create(['first_name' => 'Jana']);
-        $classmate = User::factory()->student()->for($student->school)->create(['first_name' => 'Iný']);
+        $employee = User::factory()->employee()->create(['first_name' => 'Jana']);
+        $classmate = User::factory()->employee()->for($employee->organization)->create(['first_name' => 'Iný']);
 
-        $response = $this->actingAs($student)->get(route('profile.export'));
+        $response = $this->actingAs($employee)->get(route('profile.export'));
 
         $response->assertOk()->assertHeader('Content-Disposition');
         $data = $response->json();
         $this->assertSame('Jana', $data['account']['first_name']);
         $this->assertStringNotContainsString($classmate->email, $response->getContent());
-        $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::DataExported->value, 'user_id' => $student->id]);
+        $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::DataExported->value, 'user_id' => $employee->id]);
     }
 
     public function test_anonymization_erases_personal_data(): void
     {
-        $schoolAdmin = User::factory()->schoolAdmin()->create();
-        $student = User::factory()->student()->for($schoolAdmin->school)->create(['email' => 'jana@example.com']);
-        $classroom = Classroom::factory()->for($schoolAdmin->school)->create();
-        $classroom->members()->attach($student->id, ['role' => ClassroomRole::Student->value]);
+        $organizationAdmin = User::factory()->organizationAdmin()->create();
+        $employee = User::factory()->employee()->for($organizationAdmin->organization)->create(['email' => 'jana@example.com']);
+        $department = Department::factory()->for($organizationAdmin->organization)->create();
+        $department->members()->attach($employee->id, ['role' => DepartmentRole::Employee->value]);
         $course = Course::factory()->create();
         $certificate = new Certificate;
-        $certificate->forceFill(['code' => 'CYSA-AAAA-BBBB-CCCC', 'user_id' => $student->id, 'course_id' => $course->id, 'holder_name' => 'Jana Nová', 'course_title' => 'X', 'issued_at' => now()])->save();
-        $researchCode = $student->research_code;
+        $certificate->forceFill(['code' => 'CYSA-AAAA-BBBB-CCCC', 'user_id' => $employee->id, 'course_id' => $course->id, 'holder_name' => 'Jana Nová', 'course_title' => 'X', 'issued_at' => now()])->save();
+        $researchCode = $employee->research_code;
 
-        $this->actingAs($schoolAdmin)->post(route('users.anonymize', $student), ['confirmation' => 'zle'])->assertSessionHasErrors('confirmation');
-        $this->actingAs($schoolAdmin)->post(route('users.anonymize', $student), ['confirmation' => 'ANONYMIZOVAŤ'])->assertRedirect(route('users.index'));
+        $this->actingAs($organizationAdmin)->post(route('users.anonymize', $employee), ['confirmation' => 'zle'])->assertSessionHasErrors('confirmation');
+        $this->actingAs($organizationAdmin)->post(route('users.anonymize', $employee), ['confirmation' => 'ANONYMIZOVAŤ'])->assertRedirect(route('users.index'));
 
-        $student = User::withTrashed()->find($student->id);
-        $this->assertSame("anonymized-{$student->id}@deleted.invalid", $student->email);
-        $this->assertSame($researchCode, $student->research_code);
-        $this->assertTrue($student->trashed());
-        $this->assertSame(0, $classroom->members()->count());
+        $employee = User::withTrashed()->find($employee->id);
+        $this->assertSame("anonymized-{$employee->id}@deleted.invalid", $employee->email);
+        $this->assertSame($researchCode, $employee->research_code);
+        $this->assertTrue($employee->trashed());
+        $this->assertSame(0, $department->members()->count());
         $this->assertNotNull($certificate->fresh()->revoked_at);
         $this->assertNotSame('Jana Nová', $certificate->fresh()->holder_name);
 
@@ -125,7 +125,7 @@ class HardeningTest extends TestCase
 
     public function test_error_pages_are_in_slovak(): void
     {
-        $this->actingAs(User::factory()->student()->create())
+        $this->actingAs(User::factory()->employee()->create())
             ->get('/neexistujuca-stranka')
             ->assertNotFound()
             ->assertSee('Stránka neexistuje');

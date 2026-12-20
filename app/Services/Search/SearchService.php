@@ -3,11 +3,11 @@
 namespace App\Services\Search;
 
 use App\Enums\UserRole;
-use App\Models\Classroom;
 use App\Models\Course;
+use App\Models\Department;
 use App\Models\Material;
+use App\Models\Organization;
 use App\Models\Question;
-use App\Models\School;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -39,25 +39,25 @@ class SearchService
 
         if ($user->canTeach()) {
             $sections[__('Otázky')] = Question::manageableBy($user)->where('body', 'like', $like)->limit(self::LIMIT)->get()
-                ->map(fn (Question $question): array => ['title' => Str::limit($question->body, 100), 'subtitle' => $question->type->label(), 'url' => route('teacher.questions.edit', $question)]);
+                ->map(fn (Question $question): array => ['title' => Str::limit($question->body, 100), 'subtitle' => $question->type->label(), 'url' => route('trainer.questions.edit', $question)]);
         }
 
-        if ($user->role === UserRole::SchoolAdmin || $user->isSuperAdmin()) {
+        if ($user->role === UserRole::OrganizationAdmin || $user->isSuperAdmin()) {
             $sections[__('Používatelia')] = User::manageableBy($user)->search($term)->limit(self::LIMIT)->get()
                 ->map(fn (User $found): array => ['title' => $found->name, 'subtitle' => $found->role->label().' · '.$found->email, 'url' => route('users.edit', $found)]);
         }
 
-        if ($user->role === UserRole::SchoolAdmin) {
-            $sections[__('Oddelenia')] = Classroom::visibleTo($user)->where('name', 'like', $like)->limit(self::LIMIT)->get()
-                ->map(fn (Classroom $classroom): array => ['title' => $classroom->name, 'subtitle' => null, 'url' => route('school.classrooms.show', $classroom)]);
+        if ($user->role === UserRole::OrganizationAdmin) {
+            $sections[__('Oddelenia')] = Department::visibleTo($user)->where('name', 'like', $like)->limit(self::LIMIT)->get()
+                ->map(fn (Department $department): array => ['title' => $department->name, 'subtitle' => null, 'url' => route('organization.departments.show', $department)]);
         }
 
         if ($user->isSuperAdmin()) {
-            $sections[__('Organizácie')] = School::where('name', 'like', $like)->orWhere('city', 'like', $like)->limit(self::LIMIT)->get()
-                ->map(fn (School $school): array => [
-                    'title' => $school->name,
-                    'subtitle' => $school->city,
-                    'url' => route('admin.organizations.edit', $school),
+            $sections[__('Organizácie')] = Organization::where('name', 'like', $like)->orWhere('city', 'like', $like)->limit(self::LIMIT)->get()
+                ->map(fn (Organization $organization): array => [
+                    'title' => $organization->name,
+                    'subtitle' => $organization->city,
+                    'url' => route('admin.organizations.edit', $organization),
                 ]);
         }
 
@@ -69,7 +69,7 @@ class SearchService
      */
     private function courses(User $user, string $like): Collection
     {
-        $query = $user->role === UserRole::Student ? Course::availableTo($user) : Course::manageableBy($user);
+        $query = $user->role === UserRole::Employee ? Course::availableTo($user) : Course::manageableBy($user);
 
         return $query->where(fn ($query) => $query->where('title', 'like', $like)->orWhere('description', 'like', $like))
             ->limit(self::LIMIT)
@@ -77,7 +77,7 @@ class SearchService
             ->map(fn (Course $course): array => [
                 'title' => $course->title,
                 'subtitle' => $course->status->label(),
-                'url' => $user->can('update', $course) ? route('teacher.courses.show', $course) : route('courses.show', $course),
+                'url' => $user->can('update', $course) ? route('trainer.courses.show', $course) : route('courses.show', $course),
             ]);
     }
 
@@ -86,12 +86,12 @@ class SearchService
      */
     private function materials(User $user, string $like): Collection
     {
-        $courses = $user->role === UserRole::Student ? Course::availableTo($user) : Course::manageableBy($user);
+        $courses = $user->role === UserRole::Employee ? Course::availableTo($user) : Course::manageableBy($user);
 
         return Material::query()
             ->whereHas('chapter', fn ($query) => $query
                 ->whereIn('course_id', $courses->select('id'))
-                ->when($user->role === UserRole::Student, fn ($query) => $query->where('is_published', true)))
+                ->when($user->role === UserRole::Employee, fn ($query) => $query->where('is_published', true)))
             ->where(fn ($query) => $query->where('title', 'like', $like)->orWhere('original_name', 'like', $like))
             ->with('chapter:id,course_id,title')
             ->limit(self::LIMIT)

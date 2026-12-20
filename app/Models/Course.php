@@ -30,7 +30,7 @@ class Course extends Model
     protected static function booted(): void
     {
         static::creating(function (Course $course): void {
-            $course->slug ??= static::uniqueSlug($course->title, $course->school_id);
+            $course->slug ??= static::uniqueSlug($course->title, $course->organization_id);
         });
     }
 
@@ -53,11 +53,11 @@ class Course extends Model
     }
 
     /**
-     * @return BelongsTo<School, $this>
+     * @return BelongsTo<Organization, $this>
      */
-    public function school(): BelongsTo
+    public function organization(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Organization::class);
     }
 
     /**
@@ -152,8 +152,8 @@ class Course extends Model
     }
 
     /**
-     * Courses the user manages: all for a super admin, the school's courses for a school admin,
-     * own courses for a teacher.
+     * Courses the user manages: all for a super admin, the organization's courses for an organization admin,
+     * own courses for a trainer.
      *
      * @param  Builder<Course>  $query
      */
@@ -161,32 +161,32 @@ class Course extends Model
     {
         match ($user->role) {
             UserRole::SuperAdmin => null,
-            UserRole::SchoolAdmin => $query->where('school_id', $user->school_id),
-            UserRole::Teacher => $query->where('author_id', $user->id),
+            UserRole::OrganizationAdmin => $query->where('organization_id', $user->organization_id),
+            UserRole::Trainer => $query->where('author_id', $user->id),
             default => $query->whereRaw('1 = 0'),
         };
     }
 
     /**
-     * Published courses assigned to the student directly or through one of their classrooms.
+     * Published courses assigned to the employee directly or through one of their departments.
      *
      * @param  Builder<Course>  $query
      */
-    public function scopeAvailableTo(Builder $query, User $student): void
+    public function scopeAvailableTo(Builder $query, User $employee): void
     {
         $query->where('status', CourseStatus::Published)
-            ->where('school_id', $student->school_id)
-            ->whereHas('assignments', fn (Builder $query) => $query->activeFor($student));
+            ->where('organization_id', $employee->organization_id)
+            ->whereHas('assignments', fn (Builder $query) => $query->activeFor($employee));
     }
 
-    public static function uniqueSlug(string $title, ?int $schoolId, ?int $ignoreId = null): string
+    public static function uniqueSlug(string $title, ?int $organizationId, ?int $ignoreId = null): string
     {
         $base = Str::slug($title) ?: 'kurz';
         $slug = $base;
         $counter = 2;
 
         while (static::withTrashed()
-            ->where('school_id', $schoolId)
+            ->where('organization_id', $organizationId)
             ->where('slug', $slug)
             ->when($ignoreId, fn ($query) => $query->whereKeyNot($ignoreId))
             ->exists()) {

@@ -39,7 +39,7 @@ class AuditLogger
 
         return AuditLog::create([
             'user_id' => $user?->getKey(),
-            'school_id' => $user?->school_id,
+            'organization_id' => $user?->organization_id,
             'action' => $action->value,
             'auditable_type' => $auditable?->getMorphClass(),
             'auditable_id' => $auditable?->getKey(),

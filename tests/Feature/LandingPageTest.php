@@ -21,7 +21,7 @@ class LandingPageTest extends TestCase
         return [
             'name' => 'Jana Nováková',
             'email' => 'jana@skola.sk',
-            'school' => 'ZŠ Hlavná',
+            'organization' => 'ZŠ Hlavná',
             'subject' => 'demo',
             'message' => 'Máme záujem o ukážku platformy pre naše oddelenie.',
             'consent' => '1',
@@ -42,7 +42,7 @@ class LandingPageTest extends TestCase
 
     public function test_signed_in_user_gets_link_to_the_app(): void
     {
-        $this->actingAs(User::factory()->student()->create())
+        $this->actingAs(User::factory()->employee()->create())
             ->get(route('home'))
             ->assertOk()
             ->assertSee(__('Do aplikácie'));

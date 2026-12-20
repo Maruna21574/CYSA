@@ -28,13 +28,13 @@ class AccountInvitation extends Notification implements ShouldQueue
     public function toMail(User $notifiable): MailMessage
     {
         $url = route('invitation.accept', ['token' => $this->token, 'email' => $notifiable->email]);
-        $school = $notifiable->school?->name;
+        $organization = $notifiable->organization?->name;
 
         return (new MailMessage)
             ->subject(__('Pozvánka do platformy :app', ['app' => config('app.name')]))
             ->greeting(__('Dobrý deň, :name,', ['name' => $notifiable->first_name]))
-            ->line($school
-                ? __('Firma :school vám vytvorila účet vo vzdelávacej platforme :app.', ['school' => $school, 'app' => config('app.name')])
+            ->line($organization
+                ? __('Firma :organization vám vytvorila účet vo vzdelávacej platforme :app.', ['organization' => $organization, 'app' => config('app.name')])
                 : __('Bol vám vytvorený účet vo vzdelávacej platforme :app.', ['app' => config('app.name')]))
             ->line(__('Na aktiváciu účtu si nastavte heslo:'))
             ->action(__('Nastaviť heslo'), $url)

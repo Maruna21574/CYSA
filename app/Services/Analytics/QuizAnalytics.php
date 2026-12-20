@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
  */
 class QuizAnalytics
 {
-    /** Average success below this share marks a student / question as problematic. */
+    /** Average success below this share marks an employee / question as problematic. */
     public const STRUGGLING_THRESHOLD = 50;
 
     /**
@@ -29,21 +29,21 @@ class QuizAnalytics
         return QuizAttempt::query()
             ->where('quiz_attempts.status', AttemptStatus::Completed)
             ->whereIn('quiz_attempts.quiz_id', $this->quizIds($filter))
-            ->when($filter->classroomId, fn (Builder $query, int $classroomId) => $query->whereIn(
+            ->when($filter->departmentId, fn (Builder $query, int $departmentId) => $query->whereIn(
                 'quiz_attempts.user_id',
-                DB::table('classroom_user')->where('classroom_id', $classroomId)->where('role', 'student')->select('user_id'),
+                DB::table('department_user')->where('department_id', $departmentId)->where('role', 'employee')->select('user_id'),
             ))
             ->when($filter->from, fn (Builder $query, $from) => $query->where('quiz_attempts.finished_at', '>=', $from))
             ->when($filter->to, fn (Builder $query, $to) => $query->where('quiz_attempts.finished_at', '<=', $to));
     }
 
     /**
-     * @return array{students: int, attempts: int, average: float|null, pass_rate: float|null, average_seconds: float|null}
+     * @return array{employees: int, attempts: int, average: float|null, pass_rate: float|null, average_seconds: float|null}
      */
     public function summary(AnalyticsFilter $filter): array
     {
         $row = $this->attempts($filter)
-            ->selectRaw('COUNT(DISTINCT quiz_attempts.user_id) AS students')
+            ->selectRaw('COUNT(DISTINCT quiz_attempts.user_id) AS employees')
             ->selectRaw('COUNT(*) AS attempts')
             ->selectRaw('AVG(quiz_attempts.percentage) AS average')
             ->selectRaw('AVG(CASE WHEN quiz_attempts.passed = 1 THEN 100.0 ELSE 0 END) AS pass_rate')
@@ -52,7 +52,7 @@ class QuizAnalytics
             ->first();
 
         return [
-            'students' => (int) $row->students,
+            'employees' => (int) $row->employees,
             'attempts' => (int) $row->attempts,
             'average' => $row->average !== null ? round((float) $row->average, 1) : null,
             'pass_rate' => $row->pass_rate !== null ? round((float) $row->pass_rate, 1) : null,
@@ -89,7 +89,7 @@ class QuizAnalytics
     }
 
     /**
-     * Wrong options students picked most often (choice questions).
+     * Wrong options employees picked most often (choice questions).
      *
      * @return Collection<int, object{question_id: int, question: string, option: string, picks: int}>
      */
@@ -115,7 +115,7 @@ class QuizAnalytics
     }
 
     /**
-     * Success rate per cyber security topic - shows where students struggle most.
+     * Success rate per cyber security topic - shows where employees struggle most.
      *
      * @return Collection<int, object{topic: string, answers: int, success: float}>
      */
@@ -138,11 +138,11 @@ class QuizAnalytics
     }
 
     /**
-     * Per-student overview, weakest first.
+     * Per-employee overview, weakest first.
      *
      * @return Collection<int, object{user_id: int, name: string, attempts: int, average: float, passed: int, last_at: string|null, struggling: bool}>
      */
-    public function studentStats(AnalyticsFilter $filter, ?int $limit = null): Collection
+    public function employeeStats(AnalyticsFilter $filter, ?int $limit = null): Collection
     {
         return $this->attempts($filter)
             ->join('users', 'users.id', '=', 'quiz_attempts.user_id')

@@ -8,7 +8,7 @@ use App\Models\User;
 class QuizAttemptPolicy
 {
     /**
-     * The student sees own attempts; the teacher / school admin sees attempts of their quizzes.
+     * The employee sees own attempts; the trainer / organization admin sees attempts of their quizzes.
      */
     public function view(User $user, QuizAttempt $attempt): bool
     {

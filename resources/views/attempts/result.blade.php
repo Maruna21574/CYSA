@@ -1,7 +1,7 @@
 <x-layouts::app :title="__('Výsledok testu')">
     <x-page-header :title="$attempt->quiz->title" :description="$isOwner ? __('Pokus č. :n', ['n' => $attempt->attempt_number]) : __(':name · pokus č. :n', ['name' => $attempt->user->name, 'n' => $attempt->attempt_number])" :breadcrumbs="$isOwner
-        ? [['label' => $attempt->quiz->course->title, 'url' => route('courses.show', $attempt->quiz->course)], ['label' => $attempt->quiz->title, 'url' => route('student.quizzes.show', $attempt->quiz)], ['label' => __('Výsledok')]]
-        : [['label' => __('Testy'), 'url' => route('teacher.quizzes.index')], ['label' => $attempt->quiz->title, 'url' => route('teacher.quizzes.show', $attempt->quiz)], ['label' => __('Výsledok')]]" />
+        ? [['label' => $attempt->quiz->course->title, 'url' => route('courses.show', $attempt->quiz->course)], ['label' => $attempt->quiz->title, 'url' => route('employee.quizzes.show', $attempt->quiz)], ['label' => __('Výsledok')]]
+        : [['label' => __('Testy'), 'url' => route('trainer.quizzes.index')], ['label' => $attempt->quiz->title, 'url' => route('trainer.quizzes.show', $attempt->quiz)], ['label' => __('Výsledok')]]" />
 
     <div class="mx-auto flex max-w-3xl flex-col gap-6">
         @if ($showScore)

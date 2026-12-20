@@ -28,7 +28,7 @@ class GamificationTest extends TestCase
 
     private Question $question;
 
-    private User $student;
+    private User $employee;
 
     protected function setUp(): void
     {
@@ -38,14 +38,14 @@ class GamificationTest extends TestCase
         $this->quiz = Quiz::factory()->forCourse($this->course)->published()->create(['pass_percentage' => 50]);
         $this->question = Question::factory()->by($this->course->author)->create();
         $this->quiz->questions()->attach($this->question->id, ['position' => 0]);
-        $this->student = User::factory()->student()->for($this->course->school)->create();
-        $this->course->assignments()->create(['user_id' => $this->student->id]);
+        $this->employee = User::factory()->employee()->for($this->course->organization)->create();
+        $this->course->assignments()->create(['user_id' => $this->employee->id]);
     }
 
     private function takeQuiz(bool $correct): void
     {
         $service = app(AttemptService::class);
-        $attempt = $service->start($this->quiz, $this->student);
+        $attempt = $service->start($this->quiz, $this->employee);
         $service->saveAnswer($attempt, $this->question->id, ['selected' => [$this->question->options()->where('is_correct', $correct)->value('id')]]);
         $service->submit($attempt);
     }
@@ -54,7 +54,7 @@ class GamificationTest extends TestCase
     {
         return DB::table('user_badges')
             ->join('badges', 'badges.id', '=', 'user_badges.badge_id')
-            ->where('user_badges.user_id', $this->student->id)
+            ->where('user_badges.user_id', $this->employee->id)
             ->where('badges.key', $key)
             ->exists();
     }
@@ -75,16 +75,16 @@ class GamificationTest extends TestCase
         $this->takeQuiz(true);
         $this->takeQuiz(true);
 
-        $quizXp = XpTransaction::where('user_id', $this->student->id)->where('reason', 'quiz_passed')->get();
+        $quizXp = XpTransaction::where('user_id', $this->employee->id)->where('reason', 'quiz_passed')->get();
         $this->assertCount(1, $quizXp);
         $this->assertSame(GamificationService::XP_QUIZ_PASSED + 10, $quizXp->first()->amount);
 
         $this->assertTrue($this->hasBadge('first_pass'));
         $this->assertTrue($this->hasBadge('perfect_score'));
-        Notification::assertSentTo($this->student, BadgeEarnedNotification::class);
+        Notification::assertSentTo($this->employee, BadgeEarnedNotification::class);
 
-        $stats = UserStat::find($this->student->id);
-        $this->assertSame((int) XpTransaction::where('user_id', $this->student->id)->sum('amount'), $stats->xp_total);
+        $stats = UserStat::find($this->employee->id);
+        $this->assertSame((int) XpTransaction::where('user_id', $this->employee->id)->sum('amount'), $stats->xp_total);
         $this->assertSame(GamificationService::levelFor($stats->xp_total), $stats->level);
     }
 
@@ -94,7 +94,7 @@ class GamificationTest extends TestCase
 
         $this->assertSame(0, XpTransaction::where('reason', 'quiz_passed')->count());
         $this->assertFalse($this->hasBadge('first_pass'));
-        $this->assertSame(1, UserStat::find($this->student->id)->current_streak);
+        $this->assertSame(1, UserStat::find($this->employee->id)->current_streak);
     }
 
     public function test_chapter_xp_is_idempotent(): void
@@ -102,8 +102,8 @@ class GamificationTest extends TestCase
         $chapter = Chapter::factory()->forCourse($this->course)->create();
         $progress = app(ProgressService::class);
 
-        $progress->markCompleted($this->student, $chapter);
-        app(GamificationService::class)->award($this->student, GamificationService::XP_CHAPTER, 'chapter_completed', $chapter);
+        $progress->markCompleted($this->employee, $chapter);
+        app(GamificationService::class)->award($this->employee, GamificationService::XP_CHAPTER, 'chapter_completed', $chapter);
 
         $this->assertSame(1, XpTransaction::where('reason', 'chapter_completed')->count());
     }
@@ -113,51 +113,51 @@ class GamificationTest extends TestCase
         $gamification = app(GamificationService::class);
 
         foreach (range(1, 7) as $day) {
-            $gamification->recordActivity($this->student);
+            $gamification->recordActivity($this->employee);
             $this->travel(1)->days();
         }
 
-        $this->assertSame(7, UserStat::find($this->student->id)->current_streak);
-        $gamification->checkBadges($this->student);
+        $this->assertSame(7, UserStat::find($this->employee->id)->current_streak);
+        $gamification->checkBadges($this->employee);
         $this->assertTrue($this->hasBadge('streak_7'));
 
         $this->travel(3)->days();
-        $gamification->recordActivity($this->student);
+        $gamification->recordActivity($this->employee);
 
-        $stats = UserStat::find($this->student->id);
+        $stats = UserStat::find($this->employee->id);
         $this->assertSame(1, $stats->current_streak);
         $this->assertSame(7, $stats->longest_streak);
     }
 
-    public function test_disabled_school_gets_no_gamification(): void
+    public function test_disabled_organization_gets_no_gamification(): void
     {
-        $school = $this->student->school;
-        $school->settings = ['gamification' => false];
-        $school->save();
+        $organization = $this->employee->organization;
+        $organization->settings = ['gamification' => false];
+        $organization->save();
 
         $this->takeQuiz(true);
 
         $this->assertSame(0, XpTransaction::count());
-        $this->actingAs($this->student->fresh())->get(route('student.achievements'))->assertNotFound();
+        $this->actingAs($this->employee->fresh())->get(route('employee.achievements'))->assertNotFound();
     }
 
-    public function test_teachers_do_not_collect_xp(): void
+    public function test_trainers_do_not_collect_xp(): void
     {
         $this->assertFalse(app(GamificationService::class)->enabledFor($this->course->author));
     }
 
-    public function test_school_admin_toggles_gamification_and_pages_render(): void
+    public function test_organization_admin_toggles_gamification_and_pages_render(): void
     {
-        $admin = User::factory()->schoolAdmin()->for($this->student->school)->create();
+        $admin = User::factory()->organizationAdmin()->for($this->employee->organization)->create();
 
-        $this->actingAs($admin)->get(route('school.settings.edit'))->assertOk();
-        $this->actingAs($admin)->put(route('school.settings.update'), ['gamification' => '0'])->assertSessionHas('success');
-        $this->assertFalse($this->student->school->fresh()->gamificationEnabled());
+        $this->actingAs($admin)->get(route('organization.settings.edit'))->assertOk();
+        $this->actingAs($admin)->put(route('organization.settings.update'), ['gamification' => '0'])->assertSessionHas('success');
+        $this->assertFalse($this->employee->organization->fresh()->gamificationEnabled());
 
-        $this->actingAs($admin)->put(route('school.settings.update'), ['gamification' => '1']);
+        $this->actingAs($admin)->put(route('organization.settings.update'), ['gamification' => '1']);
         $this->takeQuiz(true);
 
-        $this->actingAs($this->student)->get(route('student.achievements'))->assertOk()->assertSee('Prvý úspešný test');
-        $this->actingAs($this->student)->get(route('student.dashboard'))->assertOk()->assertSee('XP');
+        $this->actingAs($this->employee)->get(route('employee.achievements'))->assertOk()->assertSee('Prvý úspešný test');
+        $this->actingAs($this->employee)->get(route('employee.dashboard'))->assertOk()->assertSee('XP');
     }
 }

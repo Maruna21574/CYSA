@@ -3,7 +3,7 @@
 namespace App\Services\Certificates;
 
 /**
- * Decides whether a student meets the certificate conditions of a course. Pure logic:
+ * Decides whether an employee meets the certificate conditions of a course. Pure logic:
  * all data is passed in, so the rules are easy to unit test.
  *
  * Conditions (all must hold):

@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 class CertificateController extends Controller
 {
     /**
-     * The student's certificates and the state of the conditions in courses still in progress.
+     * The employee's certificates and the state of the conditions in courses still in progress.
      */
     public function index(Request $request, CertificateService $certificates): View
     {

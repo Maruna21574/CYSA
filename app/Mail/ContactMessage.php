@@ -18,7 +18,7 @@ class ContactMessage extends Mailable implements ShouldQueue
     use Queueable, SerializesModels;
 
     /**
-     * @param  array{name: string, email: string, school: string|null, subject: string, message: string}  $data
+     * @param  array{name: string, email: string, organization: string|null, subject: string, message: string}  $data
      */
     public function __construct(public array $data) {}
 

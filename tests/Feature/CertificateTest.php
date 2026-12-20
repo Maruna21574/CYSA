@@ -30,7 +30,7 @@ class CertificateTest extends TestCase
 
     private Question $question;
 
-    private User $student;
+    private User $employee;
 
     protected function setUp(): void
     {
@@ -42,14 +42,14 @@ class CertificateTest extends TestCase
         $this->quiz = Quiz::factory()->forCourse($this->course)->published()->create(['purpose' => QuizPurpose::Graded, 'pass_percentage' => 60]);
         $this->question = Question::factory()->by($this->course->author)->create();
         $this->quiz->questions()->attach($this->question->id, ['position' => 0]);
-        $this->student = User::factory()->student()->for($this->course->school)->create(['first_name' => 'Jana', 'last_name' => 'Kováčová']);
-        $this->course->assignments()->create(['user_id' => $this->student->id]);
+        $this->employee = User::factory()->employee()->for($this->course->organization)->create(['first_name' => 'Jana', 'last_name' => 'Kováčová']);
+        $this->course->assignments()->create(['user_id' => $this->employee->id]);
     }
 
     private function passQuiz(bool $correct = true): void
     {
         $service = app(AttemptService::class);
-        $attempt = $service->start($this->quiz, $this->student);
+        $attempt = $service->start($this->quiz, $this->employee);
         $option = $this->question->options()->where('is_correct', $correct)->first();
         $service->saveAnswer($attempt, $this->question->id, ['selected' => [$option->id]]);
         $service->submit($attempt);
@@ -59,7 +59,7 @@ class CertificateTest extends TestCase
     {
         Event::fake([CertificateIssued::class]);
 
-        app(ProgressService::class)->markCompleted($this->student, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
         $this->assertSame(0, Certificate::count());
 
         $this->passQuiz();
@@ -67,7 +67,7 @@ class CertificateTest extends TestCase
         $certificate = Certificate::firstOrFail();
         $this->assertSame('Jana Kováčová', $certificate->holder_name);
         $this->assertSame('Kybernetická bezpečnosť', $certificate->course_title);
-        $this->assertSame($this->course->school->name, $certificate->school_name);
+        $this->assertSame($this->course->organization->name, $certificate->organization_name);
         $this->assertMatchesRegularExpression('/^CYSA-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/', $certificate->code);
         $this->assertEquals(100, $certificate->final_percentage);
         $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::CertificateIssued->value]);
@@ -80,7 +80,7 @@ class CertificateTest extends TestCase
 
     public function test_no_certificate_when_quiz_failed(): void
     {
-        app(ProgressService::class)->markCompleted($this->student, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
         $this->passQuiz(correct: false);
 
         $this->assertSame(0, Certificate::count());
@@ -88,34 +88,34 @@ class CertificateTest extends TestCase
 
     public function test_holder_name_snapshot_does_not_change(): void
     {
-        app(ProgressService::class)->markCompleted($this->student, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
         $this->passQuiz();
 
-        $this->student->update(['last_name' => 'Nová']);
+        $this->employee->update(['last_name' => 'Nová']);
 
         $this->assertSame('Jana Kováčová', Certificate::first()->holder_name);
     }
 
     public function test_pdf_download_only_for_holder_and_course_managers(): void
     {
-        app(ProgressService::class)->markCompleted($this->student, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
         $this->passQuiz();
         $certificate = Certificate::firstOrFail();
 
-        $this->actingAs($this->student)
+        $this->actingAs($this->employee)
             ->get(route('certificates.download', $certificate))
             ->assertOk()
             ->assertHeader('Content-Type', 'application/pdf');
 
         $this->actingAs($this->course->author)->get(route('certificates.download', $certificate))->assertOk();
 
-        $classmate = User::factory()->student()->for($this->course->school)->create();
+        $classmate = User::factory()->employee()->for($this->course->organization)->create();
         $this->actingAs($classmate)->get(route('certificates.download', $certificate))->assertForbidden();
     }
 
     public function test_public_verification_shows_minimal_data(): void
     {
-        app(ProgressService::class)->markCompleted($this->student, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
         $this->passQuiz();
         $certificate = Certificate::firstOrFail();
 
@@ -124,26 +124,26 @@ class CertificateTest extends TestCase
             ->assertSee(__('Certifikát je platný'))
             ->assertSee('Jana Kováčová')
             ->assertSee('Kybernetická bezpečnosť')
-            ->assertDontSee($this->student->email);
+            ->assertDontSee($this->employee->email);
 
         $this->get(route('certificates.verify', 'CYSA-AAAA-BBBB-CCCC'))->assertOk()->assertSee(__('Certifikát s týmto kódom neexistuje.'));
         $this->get(route('certificates.verify').'?code='.urlencode(' cysa-aaaa-bbbb-cccc '))->assertRedirect(route('certificates.verify', 'CYSA-AAAA-BBBB-CCCC'));
     }
 
-    public function test_teacher_can_revoke_certificate(): void
+    public function test_trainer_can_revoke_certificate(): void
     {
-        app(ProgressService::class)->markCompleted($this->student, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
         $this->passQuiz();
         $certificate = Certificate::firstOrFail();
 
-        $this->actingAs($this->student)->post(route('teacher.certificates.revoke', $certificate), ['reason' => 'x'])->assertForbidden();
+        $this->actingAs($this->employee)->post(route('trainer.certificates.revoke', $certificate), ['reason' => 'x'])->assertForbidden();
 
         $this->actingAs($this->course->author)
-            ->post(route('teacher.certificates.revoke', $certificate), ['reason' => 'Podvod pri teste'])
+            ->post(route('trainer.certificates.revoke', $certificate), ['reason' => 'Podvod pri teste'])
             ->assertSessionHas('success');
 
         $this->get(route('certificates.verify', $certificate->code))->assertSee(__('Certifikát bol zrušený a nie je platný.'));
-        $this->actingAs($this->student)->get(route('certificates.download', $certificate))->assertStatus(410);
+        $this->actingAs($this->employee)->get(route('certificates.download', $certificate))->assertStatus(410);
         $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::CertificateRevoked->value]);
     }
 
@@ -153,7 +153,7 @@ class CertificateTest extends TestCase
         $foreignChapter = Chapter::factory()->create();
 
         $this->actingAs($this->course->author)
-            ->put(route('teacher.courses.certificate.update', $this->course), [
+            ->put(route('trainer.courses.certificate.update', $this->course), [
                 'certificate_enabled' => '1',
                 'certificate_min_percentage' => 50,
                 'chapters' => [$foreignChapter->id],
@@ -161,7 +161,7 @@ class CertificateTest extends TestCase
             ->assertSessionHasErrors('chapters.0');
 
         $this->actingAs($this->course->author)
-            ->put(route('teacher.courses.certificate.update', $this->course), [
+            ->put(route('trainer.courses.certificate.update', $this->course), [
                 'certificate_enabled' => '1',
                 'certificate_min_percentage' => 50,
                 'chapters' => [$this->chapter->id],
@@ -170,7 +170,7 @@ class CertificateTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Only the required chapter is needed - the extra one may stay unfinished.
-        app(ProgressService::class)->markCompleted($this->student, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
         $this->passQuiz();
 
         $this->assertSame(1, Certificate::count());
@@ -179,8 +179,8 @@ class CertificateTest extends TestCase
 
     public function test_certificate_pages_render(): void
     {
-        $this->actingAs($this->student)->get(route('student.certificates.index'))->assertOk()->assertSee(__('Čo ti chýba k certifikátu'));
-        $this->actingAs($this->course->author)->get(route('teacher.courses.certificate.edit', $this->course))->assertOk();
+        $this->actingAs($this->employee)->get(route('employee.certificates.index'))->assertOk()->assertSee(__('Čo ti chýba k certifikátu'));
+        $this->actingAs($this->course->author)->get(route('trainer.courses.certificate.edit', $this->course))->assertOk();
         $this->get(route('certificates.verify'))->assertOk();
     }
 }

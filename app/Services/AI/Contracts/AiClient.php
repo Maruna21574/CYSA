@@ -15,7 +15,7 @@ interface AiClient
     /**
      * @param  array<string, mixed>  $schema  JSON schema the answer must follow
      *
-     * @throws AiException with a message that can be shown to the teacher
+     * @throws AiException with a message that can be shown to the trainer
      */
     public function structured(string $system, string $prompt, array $schema, int $maxTokens = 16000): AiResult;
 

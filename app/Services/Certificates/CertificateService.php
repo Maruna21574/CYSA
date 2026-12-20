@@ -57,7 +57,7 @@ class CertificateService
     }
 
     /**
-     * Issues the certificate when the student is eligible and does not have one yet.
+     * Issues the certificate when the employee is eligible and does not have one yet.
      */
     public function issueIfEligible(User $user, Course $course): ?Certificate
     {
@@ -80,8 +80,8 @@ class CertificateService
                     'course_id' => $course->id,
                     'holder_name' => $user->name,
                     'course_title' => $course->title,
-                    'school_name' => $course->school?->name,
-                    'teacher_name' => $course->author?->name,
+                    'organization_name' => $course->organization?->name,
+                    'trainer_name' => $course->author?->name,
                     'final_percentage' => $result->finalPercentage,
                     'issued_at' => now(),
                 ])->save();

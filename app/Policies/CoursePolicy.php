@@ -7,7 +7,7 @@ use App\Models\Course;
 use App\Models\User;
 
 /**
- * A course is managed by its author and by the admin of its school. Students may view
+ * A course is managed by its author and by the admin of its organization. Employees may view
  * a course only while it is published and assigned to them.
  */
 class CoursePolicy
@@ -23,13 +23,13 @@ class CoursePolicy
             return true;
         }
 
-        return $user->role === UserRole::Student
+        return $user->role === UserRole::Employee
             && Course::availableTo($user)->whereKey($course->id)->exists();
     }
 
     public function create(User $user): bool
     {
-        return $user->canTeach() && $user->school_id !== null;
+        return $user->canTeach() && $user->organization_id !== null;
     }
 
     public function update(User $user, Course $course): bool
@@ -43,7 +43,7 @@ class CoursePolicy
     }
 
     /**
-     * Assigning the course to classrooms / students.
+     * Assigning the course to departments / employees.
      */
     public function assign(User $user, Course $course): bool
     {
@@ -52,11 +52,11 @@ class CoursePolicy
 
     private function manages(User $user, Course $course): bool
     {
-        if ($course->school_id !== $user->school_id) {
+        if ($course->organization_id !== $user->organization_id) {
             return false;
         }
 
-        return $user->role === UserRole::SchoolAdmin
-            || ($user->role === UserRole::Teacher && $course->author_id === $user->id);
+        return $user->role === UserRole::OrganizationAdmin
+            || ($user->role === UserRole::Trainer && $course->author_id === $user->id);
     }
 }

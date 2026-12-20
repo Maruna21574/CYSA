@@ -33,10 +33,10 @@ class SendDeadlineReminders extends Command
 
             $finished = QuizAttempt::where('quiz_id', $quiz->id)->where('status', AttemptStatus::Completed)->pluck('user_id');
 
-            $notifier->students($quiz->course)->whereNotIn('id', $finished)->each(function ($student) use ($quiz, &$sent): void {
-                // Once per student and quiz, even though the command runs every hour.
-                if (Cache::add("deadline-reminder:{$quiz->id}:{$student->id}", true, now()->addDays(3))) {
-                    $student->notify(new DeadlineApproachingNotification($quiz));
+            $notifier->employees($quiz->course)->whereNotIn('id', $finished)->each(function ($employee) use ($quiz, &$sent): void {
+                // Once per employee and quiz, even though the command runs every hour.
+                if (Cache::add("deadline-reminder:{$quiz->id}:{$employee->id}", true, now()->addDays(3))) {
+                    $employee->notify(new DeadlineApproachingNotification($quiz));
                     $sent++;
                 }
             });

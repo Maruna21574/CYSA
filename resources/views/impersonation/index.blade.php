@@ -42,9 +42,9 @@
                             <span class="text-slate-500">{{ $user->email }}</span>
                         </td>
                         <td class="px-4 py-3">
-                            <x-badge :color="$user->role->canTeach() ? 'brand' : 'slate'">{{ $user->role->label($user->school) }}</x-badge>
+                            <x-badge :color="$user->role->canTeach() ? 'brand' : 'slate'">{{ $user->role->label($user->organization) }}</x-badge>
                         </td>
-                        <td class="px-4 py-3 text-slate-700">{{ $user->school?->name ?? '—' }}</td>
+                        <td class="px-4 py-3 text-slate-700">{{ $user->organization?->name ?? '—' }}</td>
                         <td class="px-4 py-3 text-right">
                             @if ($user->is(auth()->user()))
                                 <span class="text-sm text-slate-500">{{ __('Práve prihlásený') }}</span>

@@ -3,7 +3,7 @@
 namespace App\Enums;
 
 /**
- * AI-generated questions start as drafts and must be approved by a teacher before use.
+ * AI-generated questions start as drafts and must be approved by a trainer before use.
  */
 enum QuestionStatus: string
 {

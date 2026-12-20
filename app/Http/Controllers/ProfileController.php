@@ -14,13 +14,13 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 /**
- * The user's own settings. Name, e-mail and role are managed by the school, not by the user.
+ * The user's own settings. Name, e-mail and role are managed by the organization, not by the user.
  */
 class ProfileController extends Controller
 {
     public function edit(Request $request): View
     {
-        return view('profile.edit', ['user' => $request->user()->load('school')]);
+        return view('profile.edit', ['user' => $request->user()->load('organization')]);
     }
 
     /**

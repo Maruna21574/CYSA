@@ -110,7 +110,7 @@ class AnthropicClient implements AiClient
 
     private function fail(string $message, \Throwable $previous): AiException
     {
-        // Log the technical reason for the administrator; the teacher sees only the message.
+        // Log the technical reason for the administrator; the trainer sees only the message.
         Log::warning('AI request failed', ['provider' => 'anthropic', 'exception' => $previous::class, 'message' => $previous->getMessage()]);
 
         return new AiException($message, previous: $previous);

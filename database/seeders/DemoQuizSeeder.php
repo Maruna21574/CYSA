@@ -34,7 +34,7 @@ class DemoQuizSeeder extends Seeder
 
         foreach ($this->questions() as $key => [$type, $topic, $chapter, $body, $options, $explanation]) {
             $question = new Question;
-            $question->school_id = $course->school_id;
+            $question->organization_id = $course->organization_id;
             $question->author_id = $course->author_id;
 
             $questions[$key] = $service->save($question, [
@@ -79,7 +79,7 @@ class DemoQuizSeeder extends Seeder
             'pass_percentage' => 60,
             ...$settings,
         ]);
-        $quiz->school_id = $course->school_id;
+        $quiz->organization_id = $course->organization_id;
         $quiz->author_id = $course->author_id;
         $quiz->status = QuizStatus::Published;
         $quiz->published_at = now();

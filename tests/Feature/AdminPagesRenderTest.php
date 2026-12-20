@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Classroom;
-use App\Models\School;
+use App\Models\Department;
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -18,13 +18,13 @@ class AdminPagesRenderTest extends TestCase
     public function test_super_admin_pages_render(): void
     {
         $admin = User::factory()->superAdmin()->create();
-        $school = School::factory()->create();
-        $user = User::factory()->for($school)->create();
+        $organization = Organization::factory()->create();
+        $user = User::factory()->for($organization)->create();
 
         foreach ([
             route('admin.organizations.index'),
             route('admin.organizations.create'),
-            route('admin.organizations.edit', $school),
+            route('admin.organizations.edit', $organization),
             route('users.index'),
             route('users.create'),
             route('users.edit', $user),
@@ -33,23 +33,23 @@ class AdminPagesRenderTest extends TestCase
         }
     }
 
-    public function test_school_admin_pages_render(): void
+    public function test_organization_admin_pages_render(): void
     {
-        $schoolAdmin = User::factory()->schoolAdmin()->create();
-        $classroom = Classroom::factory()->for($schoolAdmin->school)->create();
-        $student = User::factory()->student()->for($schoolAdmin->school)->create();
+        $organizationAdmin = User::factory()->organizationAdmin()->create();
+        $department = Department::factory()->for($organizationAdmin->organization)->create();
+        $employee = User::factory()->employee()->for($organizationAdmin->organization)->create();
 
         foreach ([
             route('users.index'),
             route('users.create'),
-            route('users.edit', $student),
-            route('school.classrooms.index'),
-            route('school.classrooms.create'),
-            route('school.classrooms.show', $classroom),
-            route('school.classrooms.edit', $classroom),
-            route('school.students.import'),
+            route('users.edit', $employee),
+            route('organization.departments.index'),
+            route('organization.departments.create'),
+            route('organization.departments.show', $department),
+            route('organization.departments.edit', $department),
+            route('organization.employees.import'),
         ] as $url) {
-            $this->actingAs($schoolAdmin)->get($url)->assertOk();
+            $this->actingAs($organizationAdmin)->get($url)->assertOk();
         }
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Services\Users;
 
 use App\Enums\AuditAction;
-use App\Enums\ClassroomRole;
+use App\Enums\DepartmentRole;
 use App\Enums\UserRole;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 /**
  * "Switch to account": a higher role signs in as a concrete account of a lower role and
  * can always return. Permissions are always evaluated for the original (real) user, so
- * switching never grants more than that user already has - a student can never switch.
+ * switching never grants more than that user already has - an employee can never switch.
  */
 class Impersonation
 {
@@ -38,8 +38,8 @@ class Impersonation
 
     /**
      * Accounts the given (real) user may switch to.
-     * Super admin: everybody else; school admin: teachers and students of the own school;
-     * teacher: students of the classrooms they teach; student: nobody.
+     * Super admin: everybody else; organization admin: trainers and employees of the own organization;
+     * trainer: employees of the departments they teach; employee: nobody.
      *
      * @return Builder<User>
      */
@@ -49,25 +49,25 @@ class Impersonation
             ->where('is_active', true)
             ->whereKeyNot($actor->getKey())
             ->where('role', '!=', UserRole::SuperAdmin->value)
-            ->where(fn (Builder $query) => $query->whereNull('school_id')->orWhereHas('school', fn (Builder $school) => $school->where('is_active', true)));
+            ->where(fn (Builder $query) => $query->whereNull('organization_id')->orWhereHas('organization', fn (Builder $organization) => $organization->where('is_active', true)));
 
         return match ($actor->role) {
             UserRole::SuperAdmin => $query,
-            UserRole::SchoolAdmin => $query
-                ->where('school_id', $actor->school_id)
-                ->whereIn('role', [UserRole::Teacher->value, UserRole::Student->value]),
-            UserRole::Teacher => $query
-                ->where('role', UserRole::Student->value)
-                ->where('school_id', $actor->school_id)
-                ->whereHas('classrooms', fn (Builder $classroom) => $classroom
-                    ->whereIn('classrooms.id', $actor->classrooms()->wherePivot('role', ClassroomRole::Teacher->value)->pluck('classrooms.id'))),
-            UserRole::Student => $query->whereRaw('1 = 0'),
+            UserRole::OrganizationAdmin => $query
+                ->where('organization_id', $actor->organization_id)
+                ->whereIn('role', [UserRole::Trainer->value, UserRole::Employee->value]),
+            UserRole::Trainer => $query
+                ->where('role', UserRole::Employee->value)
+                ->where('organization_id', $actor->organization_id)
+                ->whereHas('departments', fn (Builder $department) => $department
+                    ->whereIn('departments.id', $actor->departments()->wherePivot('role', DepartmentRole::Trainer->value)->pluck('departments.id'))),
+            UserRole::Employee => $query->whereRaw('1 = 0'),
         };
     }
 
     public function canSwitch(User $actor): bool
     {
-        return $actor->role !== UserRole::Student;
+        return $actor->role !== UserRole::Employee;
     }
 
     public function canSwitchTo(User $actor, User $target): bool

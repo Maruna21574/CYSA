@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['school_id', 'name', 'slug'])]
+#[Fillable(['organization_id', 'name', 'slug'])]
 class Category extends Model
 {
     /**
@@ -19,13 +19,13 @@ class Category extends Model
     }
 
     /**
-     * Global categories plus those of the user's school.
+     * Global categories plus those of the user's organization.
      *
      * @param  Builder<Category>  $query
      */
     public function scopeAvailableFor(Builder $query, User $user): void
     {
-        $query->where(fn (Builder $query) => $query->whereNull('school_id')->orWhere('school_id', $user->school_id));
+        $query->where(fn (Builder $query) => $query->whereNull('organization_id')->orWhere('organization_id', $user->organization_id));
     }
 
     /**

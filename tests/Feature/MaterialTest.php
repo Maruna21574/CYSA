@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\MaterialType;
-use App\Livewire\Teacher\ChapterMaterials;
+use App\Livewire\Trainer\ChapterMaterials;
 use App\Models\Chapter;
 use App\Models\Course;
 use App\Models\Material;
@@ -22,7 +22,7 @@ class MaterialTest extends TestCase
 
     private Chapter $chapter;
 
-    private User $teacher;
+    private User $trainer;
 
     protected function setUp(): void
     {
@@ -30,15 +30,15 @@ class MaterialTest extends TestCase
 
         Storage::fake('materials');
         $this->course = Course::factory()->published()->create();
-        $this->teacher = $this->course->author;
+        $this->trainer = $this->course->author;
         $this->chapter = Chapter::factory()->forCourse($this->course)->create();
     }
 
-    public function test_teacher_uploads_pdf_with_random_file_name(): void
+    public function test_trainer_uploads_pdf_with_random_file_name(): void
     {
         $pdf = UploadedFile::fake()->createWithContent('Phishing ../../evil.pdf', "%PDF-1.4\n%âãÏÓ\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF");
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(ChapterMaterials::class, ['chapter' => $this->chapter])
             ->set('upload', $pdf)
             ->call('saveUpload')
@@ -63,7 +63,7 @@ class MaterialTest extends TestCase
         ];
 
         foreach ($files as $file) {
-            Livewire::actingAs($this->teacher)
+            Livewire::actingAs($this->trainer)
                 ->test(ChapterMaterials::class, ['chapter' => $this->chapter])
                 ->set('upload', $file)
                 ->call('saveUpload')
@@ -75,7 +75,7 @@ class MaterialTest extends TestCase
 
     public function test_youtube_link_is_recognized(): void
     {
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(ChapterMaterials::class, ['chapter' => $this->chapter])
             ->set('linkUrl', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10')
             ->call('saveLink')
@@ -89,7 +89,7 @@ class MaterialTest extends TestCase
 
     public function test_javascript_links_are_rejected(): void
     {
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(ChapterMaterials::class, ['chapter' => $this->chapter])
             ->set('linkUrl', 'javascript:alert(1)')
             ->call('saveLink')
@@ -104,14 +104,14 @@ class MaterialTest extends TestCase
             'path' => 'courses/1/test.pdf', 'mime_type' => 'application/pdf', 'size' => 13, 'original_name' => 'prirucka.pdf',
         ]);
 
-        $assigned = User::factory()->student()->for($this->course->school)->create();
+        $assigned = User::factory()->employee()->for($this->course->organization)->create();
         $this->course->assignments()->create(['user_id' => $assigned->id]);
-        $unassigned = User::factory()->student()->for($this->course->school)->create();
-        $foreignTeacher = User::factory()->teacher()->create();
+        $unassigned = User::factory()->employee()->for($this->course->organization)->create();
+        $foreignTrainer = User::factory()->trainer()->create();
 
         $this->get(route('materials.show', $material))->assertRedirect(route('login'));
         $this->actingAs($unassigned)->get(route('materials.show', $material))->assertForbidden();
-        $this->actingAs($foreignTeacher)->get(route('materials.show', $material))->assertForbidden();
+        $this->actingAs($foreignTrainer)->get(route('materials.show', $material))->assertForbidden();
 
         $this->actingAs($assigned)
             ->get(route('materials.show', [$material, 'download' => 1]))
@@ -120,11 +120,11 @@ class MaterialTest extends TestCase
             ->assertDownload('prirucka.pdf');
     }
 
-    public function test_teacher_of_another_course_cannot_manage_materials(): void
+    public function test_trainer_of_another_course_cannot_manage_materials(): void
     {
-        $otherTeacher = User::factory()->teacher()->for($this->course->school)->create();
+        $otherTrainer = User::factory()->trainer()->for($this->course->organization)->create();
 
-        Livewire::actingAs($otherTeacher)
+        Livewire::actingAs($otherTrainer)
             ->test(ChapterMaterials::class, ['chapter' => $this->chapter])
             ->assertForbidden();
     }

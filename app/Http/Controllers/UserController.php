@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserRole;
 use App\Http\Requests\Users\UserRequest;
-use App\Models\School;
+use App\Models\Organization;
 use App\Models\User;
 use App\Services\Users\UserManager;
 use Illuminate\Http\RedirectResponse;
@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 /**
- * Account management shared by the super admin (all users) and school admins (own school).
+ * Account management shared by the super admin (all users) and organization admins (own organization).
  * The listing itself is the Livewire component Users\UserTable.
  */
 class UserController extends Controller
@@ -31,11 +31,11 @@ class UserController extends Controller
     {
         Gate::authorize('create', User::class);
 
-        $role = UserRole::tryFrom((string) $request->query('role')) ?? UserRole::Student;
+        $role = UserRole::tryFrom((string) $request->query('role')) ?? UserRole::Employee;
         $organization = $this->organizationContext($request);
 
         return view('users.create', [
-            'user' => new User(['role' => $role, 'is_active' => true, 'school_id' => $organization?->id]),
+            'user' => new User(['role' => $role, 'is_active' => true, 'organization_id' => $organization?->id]),
             'organization' => $organization,
             ...$this->formOptions($request->user(), $organization),
         ]);
@@ -58,7 +58,7 @@ class UserController extends Controller
     {
         Gate::authorize('update', $user);
 
-        $organization = $user->school;
+        $organization = $user->organization;
 
         return view('users.edit', ['user' => $user, 'organization' => $organization, ...$this->formOptions($request->user(), $organization)]);
     }
@@ -105,9 +105,9 @@ class UserController extends Controller
     }
 
     /**
-     * @return array{roles: array<string, string>, schools: array<int, string>}
+     * @return array{roles: array<string, string>, organizations: array<int, string>}
      */
-    private function formOptions(User $actor, ?School $organization = null): array
+    private function formOptions(User $actor, ?Organization $organization = null): array
     {
         return [
             'roles' => collect(UserRole::assignableBy($actor->role))
@@ -115,20 +115,20 @@ class UserController extends Controller
                     $role->value => $role->label(),
                 ])
                 ->all(),
-            'schools' => $actor->isSuperAdmin() && ! $organization
-                ? School::orderBy('name')->pluck('name', 'id')->all()
+            'organizations' => $actor->isSuperAdmin() && ! $organization
+                ? Organization::orderBy('name')->pluck('name', 'id')->all()
                 : [],
         ];
     }
 
-    private function organizationContext(Request $request): ?School
+    private function organizationContext(Request $request): ?Organization
     {
         if (! $request->user()->isSuperAdmin()) {
-            return $request->user()->school;
+            return $request->user()->organization;
         }
 
-        $schoolId = (int) $request->query('school');
+        $organizationId = (int) $request->query('organization');
 
-        return $schoolId > 0 ? School::find($schoolId) : null;
+        return $organizationId > 0 ? Organization::find($organizationId) : null;
     }
 }

@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Life cycle of a quiz attempt: start (with question snapshots), saving answers, submitting.
- * All timing is decided on the server; a submitted attempt can never be changed by the student.
+ * All timing is decided on the server; a submitted attempt can never be changed by the employee.
  */
 class AttemptService
 {
@@ -56,7 +56,7 @@ class AttemptService
     public function start(Quiz $quiz, User $user): QuizAttempt
     {
         return DB::transaction(function () use ($quiz, $user): QuizAttempt {
-            // Lock the student's attempts of this quiz: two clicks / two tabs cannot start two attempts.
+            // Lock the employee's attempts of this quiz: two clicks / two tabs cannot start two attempts.
             $existing = QuizAttempt::where('quiz_id', $quiz->id)->where('user_id', $user->id)->lockForUpdate()->get();
 
             if ($inProgress = $existing->first(fn (QuizAttempt $attempt): bool => $attempt->isInProgress())) {
@@ -186,7 +186,7 @@ class AttemptService
     }
 
     /**
-     * Manual correction of one answer by the teacher (e.g. an acceptable short answer the
+     * Manual correction of one answer by the trainer (e.g. an acceptable short answer the
      * automatic grading did not know). Recalculates the attempt totals.
      */
     public function overridePoints(QuizAnswer $answer, float $points): QuizAttempt
@@ -218,7 +218,7 @@ class AttemptService
     }
 
     /**
-     * Auto-submits attempts whose time ran out while the student was away.
+     * Auto-submits attempts whose time ran out while the employee was away.
      */
     public function expireOverdue(): int
     {

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
-#[Fillable(['school_id', 'name', 'slug'])]
+#[Fillable(['organization_id', 'name', 'slug'])]
 class Tag extends Model
 {
     /**
@@ -19,11 +19,11 @@ class Tag extends Model
     }
 
     /**
-     * Turns "heslá, 2FA , heslá" into tag IDs of the school, creating missing tags.
+     * Turns "heslá, 2FA , heslá" into tag IDs of the organization, creating missing tags.
      *
      * @return list<int>
      */
-    public static function idsFromInput(string $input, int $schoolId): array
+    public static function idsFromInput(string $input, int $organizationId): array
     {
         return collect(explode(',', $input))
             ->map(fn (string $name): string => Str::limit(trim(preg_replace('/\s+/', ' ', $name)), 50, ''))
@@ -31,7 +31,7 @@ class Tag extends Model
             ->unique(fn (string $name): string => Str::slug($name))
             ->take(20)
             ->map(fn (string $name): int => static::firstOrCreate(
-                ['school_id' => $schoolId, 'slug' => Str::slug($name)],
+                ['organization_id' => $organizationId, 'slug' => Str::slug($name)],
                 ['name' => $name],
             )->id)
             ->values()

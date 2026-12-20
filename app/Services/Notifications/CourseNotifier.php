@@ -2,7 +2,7 @@
 
 namespace App\Services\Notifications;
 
-use App\Enums\ClassroomRole;
+use App\Enums\DepartmentRole;
 use App\Enums\UserRole;
 use App\Models\Announcement;
 use App\Models\Course;
@@ -20,43 +20,43 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * Sends course related notifications to the students who actually have access to the course.
- * Nothing is sent while the course (or the chapter / quiz) is not visible to students.
+ * Sends course related notifications to the employees who actually have access to the course.
+ * Nothing is sent while the course (or the chapter / quiz) is not visible to employees.
  */
 class CourseNotifier
 {
     /**
-     * Active students of the course: directly assigned or members of an assigned classroom.
+     * Active employees of the course: directly assigned or members of an assigned department.
      *
      * @return Builder<User>
      */
-    public function students(Course $course, ?CourseAssignment $only = null): Builder
+    public function employees(Course $course, ?CourseAssignment $only = null): Builder
     {
         $assignments = $only ? collect([$only]) : $course->assignments()->get();
 
         return User::query()
-            ->where('school_id', $course->school_id)
-            ->where('role', UserRole::Student)
+            ->where('organization_id', $course->organization_id)
+            ->where('role', UserRole::Employee)
             ->active()
             ->where(fn (Builder $query) => $query
                 ->whereIn('id', $assignments->pluck('user_id')->filter())
-                ->orWhereIn('id', DB::table('classroom_user')
-                    ->whereIn('classroom_id', $assignments->pluck('classroom_id')->filter())
-                    ->where('role', ClassroomRole::Student->value)
+                ->orWhereIn('id', DB::table('department_user')
+                    ->whereIn('department_id', $assignments->pluck('department_id')->filter())
+                    ->where('role', DepartmentRole::Employee->value)
                     ->select('user_id')));
     }
 
     public function courseAvailable(Course $course, ?CourseAssignment $only = null): void
     {
         if ($course->isPublished()) {
-            $this->send($this->students($course, $only)->get(), new CourseAssignedNotification($course));
+            $this->send($this->employees($course, $only)->get(), new CourseAssignedNotification($course));
         }
     }
 
     public function quizPublished(Quiz $quiz): void
     {
         if ($quiz->isPublished() && $quiz->course->isPublished()) {
-            $this->send($this->students($quiz->course)->get(), new QuizPublishedNotification($quiz));
+            $this->send($this->employees($quiz->course)->get(), new QuizPublishedNotification($quiz));
         }
     }
 
@@ -65,13 +65,13 @@ class CourseNotifier
         $chapter = $material->chapter;
 
         if ($chapter->is_published && $chapter->course->isPublished()) {
-            $this->send($this->students($chapter->course)->get(), new MaterialAddedNotification($material));
+            $this->send($this->employees($chapter->course)->get(), new MaterialAddedNotification($material));
         }
     }
 
     public function announcement(Announcement $announcement): void
     {
-        $this->send($this->students($announcement->course)->get(), new AnnouncementNotification($announcement));
+        $this->send($this->employees($announcement->course)->get(), new AnnouncementNotification($announcement));
     }
 
     /**

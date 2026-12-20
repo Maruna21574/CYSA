@@ -3,7 +3,7 @@
 namespace App\Enums;
 
 /**
- * When a student sees their score, and (separately) when they see the correct answers.
+ * When an employee sees their score, and (separately) when they see the correct answers.
  */
 enum ResultVisibility: string
 {

@@ -12,7 +12,7 @@ use LogicException;
  * Append-only security log. Records can be created but never changed or deleted by the application.
  */
 #[Fillable([
-    'user_id', 'school_id', 'action', 'auditable_type', 'auditable_id',
+    'user_id', 'organization_id', 'action', 'auditable_type', 'auditable_id',
     'old_values', 'new_values', 'metadata', 'ip_address', 'user_agent',
 ])]
 class AuditLog extends Model

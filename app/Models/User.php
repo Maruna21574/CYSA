@@ -16,7 +16,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
-#[Fillable(['school_id', 'first_name', 'last_name', 'email', 'password', 'role', 'is_active', 'email_notifications'])]
+#[Fillable(['organization_id', 'first_name', 'last_name', 'email', 'password', 'role', 'is_active', 'email_notifications'])]
 #[Hidden(['password', 'remember_token', 'research_code'])]
 class User extends Authenticatable
 {
@@ -53,19 +53,19 @@ class User extends Authenticatable
     }
 
     /**
-     * @return BelongsTo<School, $this>
+     * @return BelongsTo<Organization, $this>
      */
-    public function school(): BelongsTo
+    public function organization(): BelongsTo
     {
-        return $this->belongsTo(School::class);
+        return $this->belongsTo(Organization::class);
     }
 
     /**
-     * @return BelongsToMany<Classroom, $this>
+     * @return BelongsToMany<Department, $this>
      */
-    public function classrooms(): BelongsToMany
+    public function departments(): BelongsToMany
     {
-        return $this->belongsToMany(Classroom::class)->withPivot('role')->withTimestamps();
+        return $this->belongsToMany(Department::class)->withPivot('role')->withTimestamps();
     }
 
     /**
@@ -94,11 +94,11 @@ class User extends Authenticatable
     }
 
     /**
-     * A user may sign in only while both the account and its school are active.
+     * A user may sign in only while both the account and its organization are active.
      */
     public function canSignIn(): bool
     {
-        return $this->is_active && ($this->school === null || $this->school->is_active);
+        return $this->is_active && ($this->organization === null || $this->organization->is_active);
     }
 
     public function hasRole(UserRole ...$roles): bool
@@ -125,8 +125,8 @@ class User extends Authenticatable
     }
 
     /**
-     * Users the given user may manage: everyone for a super admin, teachers and students
-     * of their own school for a school admin, nobody otherwise.
+     * Users the given user may manage: everyone for a super admin, trainers and employees
+     * of their own organization for an organization admin, nobody otherwise.
      *
      * @param  Builder<User>  $query
      */
@@ -136,13 +136,13 @@ class User extends Authenticatable
             return;
         }
 
-        if ($actor->role !== UserRole::SchoolAdmin) {
+        if ($actor->role !== UserRole::OrganizationAdmin) {
             $query->whereRaw('1 = 0');
 
             return;
         }
 
-        $query->where('school_id', $actor->school_id)
+        $query->where('organization_id', $actor->organization_id)
             ->whereIn('role', array_map(fn (UserRole $role): string => $role->value, UserRole::assignableBy($actor->role)));
     }
 

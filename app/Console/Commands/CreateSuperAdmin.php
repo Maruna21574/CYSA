@@ -44,7 +44,7 @@ class CreateSuperAdmin extends Command
             return self::FAILURE;
         }
 
-        $user = User::create([...$validator->validated(), 'role' => UserRole::SuperAdmin, 'school_id' => null]);
+        $user = User::create([...$validator->validated(), 'role' => UserRole::SuperAdmin, 'organization_id' => null]);
         $user->forceFill(['email_verified_at' => now()])->save();
 
         $this->info("Super administrátor {$user->email} bol vytvorený.");

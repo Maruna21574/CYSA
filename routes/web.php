@@ -1,25 +1,25 @@
 <?php
 
 use App\Http\Controllers\Admin;
-use App\Http\Controllers\Admin\SchoolController;
+use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\AttemptResultController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Employee;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\MaterialProgressController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Organization;
+use App\Http\Controllers\Organization\DepartmentController;
+use App\Http\Controllers\Organization\EmployeeImportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestionImageController;
-use App\Http\Controllers\School;
-use App\Http\Controllers\School\ClassroomController;
-use App\Http\Controllers\School\StudentImportController;
 use App\Http\Controllers\SearchController;
-use App\Http\Controllers\Student;
-use App\Http\Controllers\Teacher;
+use App\Http\Controllers\Trainer;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VerifyCertificateController;
 use App\Livewire;
@@ -74,10 +74,10 @@ Route::middleware('auth')->group(function () {
         ->name('profile.password');
 
     /*
-    | Account management - super admin (everyone) and school admin (own school).
+    | Account management - super admin (everyone) and organization admin (own organization).
     | Which records each of them may touch is decided by UserPolicy.
     */
-    Route::middleware('role:super_admin,school_admin')->group(function () {
+    Route::middleware('role:super_admin,organization_admin')->group(function () {
         Route::resource('users', UserController::class)->except('show');
         Route::post('/users/{user}/invitation', [UserController::class, 'sendInvitation'])
             ->middleware('throttle:10,1')
@@ -87,30 +87,30 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('admin')->name('admin.')->middleware('role:super_admin')->group(function () {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
-        Route::resource('organizations', SchoolController::class)->except('show')->parameters(['organizations' => 'school']);
+        Route::resource('organizations', OrganizationController::class)->except('show');
         Route::view('/audit-logs', 'admin.audit-logs')->name('audit-logs.index');
         Route::get('/settings', [Admin\SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [Admin\SettingsController::class, 'update'])->name('settings.update');
     });
 
-    Route::prefix('school')->name('school.')->middleware('role:school_admin')->group(function () {
-        Route::get('/', School\DashboardController::class)->name('dashboard');
-        Route::resource('classrooms', ClassroomController::class);
-        Route::get('/settings', [School\SettingsController::class, 'edit'])->name('settings.edit');
-        Route::put('/settings', [School\SettingsController::class, 'update'])->name('settings.update');
-        Route::get('/students/import', [StudentImportController::class, 'create'])->name('students.import');
-        Route::post('/students/import', [StudentImportController::class, 'store'])
+    Route::prefix('organization')->name('organization.')->middleware('role:organization_admin')->group(function () {
+        Route::get('/', Organization\DashboardController::class)->name('dashboard');
+        Route::resource('departments', DepartmentController::class);
+        Route::get('/settings', [Organization\SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [Organization\SettingsController::class, 'update'])->name('settings.update');
+        Route::get('/employees/import', [EmployeeImportController::class, 'create'])->name('employees.import');
+        Route::post('/employees/import', [EmployeeImportController::class, 'store'])
             ->middleware('throttle:10,1')
-            ->name('students.import.store');
+            ->name('employees.import.store');
     });
 
-    Route::prefix('teacher')->name('teacher.')->middleware('role:teacher,school_admin')->group(function () {
-        Route::get('/', Teacher\DashboardController::class)->name('dashboard');
+    Route::prefix('trainer')->name('trainer.')->middleware('role:trainer,organization_admin')->group(function () {
+        Route::get('/', Trainer\DashboardController::class)->name('dashboard');
 
-        Route::resource('courses', Teacher\CourseController::class);
-        Route::patch('/courses/{course}/status', Teacher\CourseStatusController::class)->name('courses.status');
-        Route::get('/courses/{course}/assignments', [Teacher\CourseController::class, 'assignments'])->name('courses.assignments');
-        Route::controller(Teacher\ChapterController::class)
+        Route::resource('courses', Trainer\CourseController::class);
+        Route::patch('/courses/{course}/status', Trainer\CourseStatusController::class)->name('courses.status');
+        Route::get('/courses/{course}/assignments', [Trainer\CourseController::class, 'assignments'])->name('courses.assignments');
+        Route::controller(Trainer\ChapterController::class)
             ->prefix('/courses/{course}/chapters')
             ->name('courses.chapters.')
             ->scopeBindings()
@@ -122,63 +122,63 @@ Route::middleware('auth')->group(function () {
                 Route::delete('/{chapter}', 'destroy')->name('destroy');
             });
 
-        Route::livewire('/questions', Livewire\Teacher\QuestionBank::class)->name('questions.index');
-        Route::livewire('/questions/create', Livewire\Teacher\QuestionEditor::class)->name('questions.create');
-        Route::livewire('/questions/{question}/edit', Livewire\Teacher\QuestionEditor::class)->name('questions.edit');
+        Route::livewire('/questions', Livewire\Trainer\QuestionBank::class)->name('questions.index');
+        Route::livewire('/questions/create', Livewire\Trainer\QuestionEditor::class)->name('questions.create');
+        Route::livewire('/questions/{question}/edit', Livewire\Trainer\QuestionEditor::class)->name('questions.edit');
 
-        Route::resource('quizzes', Teacher\QuizController::class);
-        Route::patch('/quizzes/{quiz}/status', Teacher\QuizStatusController::class)->name('quizzes.status');
-        Route::get('/quizzes/{quiz}/results', [Teacher\QuizResultController::class, 'show'])->name('quizzes.results');
-        Route::get('/quizzes/{quiz}/results/export', [Teacher\QuizResultController::class, 'export'])
+        Route::resource('quizzes', Trainer\QuizController::class);
+        Route::patch('/quizzes/{quiz}/status', Trainer\QuizStatusController::class)->name('quizzes.status');
+        Route::get('/quizzes/{quiz}/results', [Trainer\QuizResultController::class, 'show'])->name('quizzes.results');
+        Route::get('/quizzes/{quiz}/results/export', [Trainer\QuizResultController::class, 'export'])
             ->middleware('throttle:20,1')
             ->name('quizzes.results.export');
-        Route::patch('/attempts/{attempt}/answers/{answer}/score', Teacher\AnswerScoreController::class)
+        Route::patch('/attempts/{attempt}/answers/{answer}/score', Trainer\AnswerScoreController::class)
             ->scopeBindings()
             ->name('attempts.answers.score');
 
-        Route::get('/courses/{course}/announcements', [Teacher\AnnouncementController::class, 'index'])->name('courses.announcements.index');
-        Route::post('/courses/{course}/announcements', [Teacher\AnnouncementController::class, 'store'])
+        Route::get('/courses/{course}/announcements', [Trainer\AnnouncementController::class, 'index'])->name('courses.announcements.index');
+        Route::post('/courses/{course}/announcements', [Trainer\AnnouncementController::class, 'store'])
             ->middleware('throttle:20,1')
             ->name('courses.announcements.store');
-        Route::delete('/courses/{course}/announcements/{announcement}', [Teacher\AnnouncementController::class, 'destroy'])
+        Route::delete('/courses/{course}/announcements/{announcement}', [Trainer\AnnouncementController::class, 'destroy'])
             ->scopeBindings()
             ->name('courses.announcements.destroy');
 
-        Route::get('/courses/{course}/certificate', [Teacher\CourseCertificateController::class, 'edit'])->name('courses.certificate.edit');
-        Route::put('/courses/{course}/certificate', [Teacher\CourseCertificateController::class, 'update'])->name('courses.certificate.update');
+        Route::get('/courses/{course}/certificate', [Trainer\CourseCertificateController::class, 'edit'])->name('courses.certificate.edit');
+        Route::put('/courses/{course}/certificate', [Trainer\CourseCertificateController::class, 'update'])->name('courses.certificate.update');
         Route::post('/certificates/{certificate}/revoke', [CertificateController::class, 'revoke'])->name('certificates.revoke');
 
-        Route::get('/ai', [Teacher\AiGenerationController::class, 'index'])->name('ai.index');
-        Route::get('/ai/create', [Teacher\AiGenerationController::class, 'create'])->name('ai.create');
-        Route::post('/ai', [Teacher\AiGenerationController::class, 'store'])->middleware('throttle:5,1')->name('ai.store');
-        Route::get('/ai/{generation}', [Teacher\AiGenerationController::class, 'show'])->name('ai.show');
+        Route::get('/ai', [Trainer\AiGenerationController::class, 'index'])->name('ai.index');
+        Route::get('/ai/create', [Trainer\AiGenerationController::class, 'create'])->name('ai.create');
+        Route::post('/ai', [Trainer\AiGenerationController::class, 'store'])->middleware('throttle:5,1')->name('ai.store');
+        Route::get('/ai/{generation}', [Trainer\AiGenerationController::class, 'show'])->name('ai.show');
 
-        Route::get('/analytics', [Teacher\AnalyticsController::class, 'index'])->name('analytics.index');
-        Route::get('/research', [Teacher\ResearchController::class, 'index'])->name('research.index');
-        Route::get('/research/{quiz}/export', [Teacher\ResearchController::class, 'export'])
+        Route::get('/analytics', [Trainer\AnalyticsController::class, 'index'])->name('analytics.index');
+        Route::get('/research', [Trainer\ResearchController::class, 'index'])->name('research.index');
+        Route::get('/research/{quiz}/export', [Trainer\ResearchController::class, 'export'])
             ->middleware('throttle:20,1')
             ->name('research.export');
     });
 
-    Route::prefix('student')->name('student.')->middleware('role:student')->group(function () {
-        Route::get('/', Student\DashboardController::class)->name('dashboard');
-        Route::get('/courses', [Student\CourseController::class, 'index'])->name('courses.index');
-        Route::post('/courses/{course}/chapters/{chapter}/complete', [Student\ChapterProgressController::class, 'store'])
+    Route::prefix('employee')->name('employee.')->middleware('role:employee')->group(function () {
+        Route::get('/', Employee\DashboardController::class)->name('dashboard');
+        Route::get('/courses', [Employee\CourseController::class, 'index'])->name('courses.index');
+        Route::post('/courses/{course}/chapters/{chapter}/complete', [Employee\ChapterProgressController::class, 'store'])
             ->scopeBindings()
             ->name('chapters.complete');
 
-        Route::get('/quizzes/{quiz}', [Student\QuizController::class, 'show'])->name('quizzes.show');
-        Route::post('/quizzes/{quiz}/start', [Student\QuizController::class, 'start'])
+        Route::get('/quizzes/{quiz}', [Employee\QuizController::class, 'show'])->name('quizzes.show');
+        Route::post('/quizzes/{quiz}/start', [Employee\QuizController::class, 'start'])
             ->middleware('throttle:10,1')
             ->name('quizzes.start');
-        Route::livewire('/attempts/{attempt}', Livewire\Student\QuizPlayer::class)->name('attempts.play');
-        Route::get('/results', [Student\ResultController::class, 'index'])->name('results.index');
+        Route::livewire('/attempts/{attempt}', Livewire\Employee\QuizPlayer::class)->name('attempts.play');
+        Route::get('/results', [Employee\ResultController::class, 'index'])->name('results.index');
         Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
-        Route::get('/achievements', Student\AchievementController::class)->name('achievements');
+        Route::get('/achievements', Employee\AchievementController::class)->name('achievements');
     });
 
     /*
-    | Learning pages and private files, shared by students and teachers (preview).
+    | Learning pages and private files, shared by employees and trainers (preview).
     | Access is decided by CoursePolicy / ChapterPolicy / MaterialPolicy.
     */
     Route::get('/courses/{course}', [LearningController::class, 'course'])->name('courses.show');

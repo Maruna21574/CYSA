@@ -6,12 +6,12 @@ use App\Enums\CourseStatus;
 use App\Enums\Difficulty;
 use App\Enums\UserRole;
 use App\Models\Course;
-use App\Models\School;
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Draft course whose author is a teacher of the same school.
+ * Draft course whose author is a trainer of the same organization.
  *
  * @extends Factory<Course>
  */
@@ -25,10 +25,10 @@ class CourseFactory extends Factory
     public function definition(): array
     {
         return [
-            'school_id' => School::factory(),
+            'organization_id' => Organization::factory(),
             'author_id' => fn (array $attributes) => User::factory()->create([
-                'school_id' => $attributes['school_id'],
-                'role' => UserRole::Teacher,
+                'organization_id' => $attributes['organization_id'],
+                'role' => UserRole::Trainer,
             ])->id,
             'title' => 'Kurz '.fake()->unique()->words(3, true),
             'description' => fake()->sentence(),
@@ -45,6 +45,6 @@ class CourseFactory extends Factory
 
     public function by(User $author): static
     {
-        return $this->state(fn (array $attributes) => ['school_id' => $author->school_id, 'author_id' => $author->id]);
+        return $this->state(fn (array $attributes) => ['organization_id' => $author->organization_id, 'author_id' => $author->id]);
     }
 }

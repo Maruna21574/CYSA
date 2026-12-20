@@ -4,7 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Enums\AuditAction;
 use App\Models\AuditLog;
-use App\Models\School;
+use App\Models\Organization;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -23,8 +23,8 @@ class AuditLogTable extends Component
     #[Url(as: 'q', except: '')]
     public string $search = '';
 
-    #[Url(as: 'school', except: '')]
-    public string $schoolId = '';
+    #[Url(as: 'organization', except: '')]
+    public string $organizationId = '';
 
     #[Url(except: '')]
     public string $from = '';
@@ -59,7 +59,7 @@ class AuditLogTable extends Component
         $logs = AuditLog::query()
             ->with(['user:id,first_name,last_name,email'])
             ->when(AuditAction::tryFrom($this->action), fn ($query, AuditAction $action) => $query->where('action', $action->value))
-            ->when($this->schoolId !== '', fn ($query) => $query->where('school_id', (int) $this->schoolId))
+            ->when($this->organizationId !== '', fn ($query) => $query->where('organization_id', (int) $this->organizationId))
             ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
                 ->where('ip_address', 'like', $like)
                 ->orWhereHas('user', fn ($query) => $query->search($search))))
@@ -71,7 +71,7 @@ class AuditLogTable extends Component
         return view('livewire.admin.audit-log-table', [
             'logs' => $logs,
             'actions' => collect(AuditAction::cases())->mapWithKeys(fn (AuditAction $action): array => [$action->value => $action->label()])->sort()->all(),
-            'schools' => School::orderBy('name')->pluck('name', 'id')->all(),
+            'organizations' => Organization::orderBy('name')->pluck('name', 'id')->all(),
         ]);
     }
 }

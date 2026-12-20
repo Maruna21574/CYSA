@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Enums\ClassroomRole;
+use App\Enums\DepartmentRole;
 use App\Enums\UserRole;
-use App\Models\School;
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -16,37 +16,37 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
-        $school = School::updateOrCreate(
+        $organization = Organization::updateOrCreate(
             ['slug' => 'demo-firma'],
             ['name' => 'Demo firma s.r.o.', 'city' => 'Bratislava', 'is_active' => true],
         );
 
         $this->user('admin@cysa.test', 'Systémový', 'Administrátor', UserRole::SuperAdmin, null);
-        $this->user('firma@cysa.test', 'Eva', 'Horváthová', UserRole::SchoolAdmin, $school);
-        $teacher = $this->user('skolitel@cysa.test', 'Peter', 'Novák', UserRole::Teacher, $school);
+        $this->user('firma@cysa.test', 'Eva', 'Horváthová', UserRole::OrganizationAdmin, $organization);
+        $trainer = $this->user('skolitel@cysa.test', 'Peter', 'Novák', UserRole::Trainer, $organization);
 
-        $classroom = $school->classrooms()->firstOrCreate(['name' => 'Obchodné oddelenie']);
-        $classroom->members()->syncWithoutDetaching([$teacher->id => ['role' => ClassroomRole::Teacher->value]]);
+        $department = $organization->departments()->firstOrCreate(['name' => 'Obchodné oddelenie']);
+        $department->members()->syncWithoutDetaching([$trainer->id => ['role' => DepartmentRole::Trainer->value]]);
 
-        $students = [
+        $employees = [
             ['Jakub', 'Kováč'], ['Lucia', 'Vargová'], ['Tomáš', 'Tóth'],
             ['Natália', 'Nagyová'], ['Martin', 'Baláž'], ['Simona', 'Molnárová'],
         ];
 
-        foreach ($students as $index => [$firstName, $lastName]) {
-            $student = $this->user('zamestnanec'.($index + 1).'@cysa.test', $firstName, $lastName, UserRole::Student, $school);
-            $classroom->members()->syncWithoutDetaching([$student->id => ['role' => ClassroomRole::Student->value]]);
+        foreach ($employees as $index => [$firstName, $lastName]) {
+            $employee = $this->user('zamestnanec'.($index + 1).'@cysa.test', $firstName, $lastName, UserRole::Employee, $organization);
+            $department->members()->syncWithoutDetaching([$employee->id => ['role' => DepartmentRole::Employee->value]]);
         }
     }
 
-    private function user(string $email, string $firstName, string $lastName, UserRole $role, ?School $school): User
+    private function user(string $email, string $firstName, string $lastName, UserRole $role, ?Organization $organization): User
     {
         return User::updateOrCreate(['email' => $email], [
             'first_name' => $firstName,
             'last_name' => $lastName,
             'password' => 'password',
             'role' => $role,
-            'school_id' => $school?->id,
+            'organization_id' => $organization?->id,
             'is_active' => true,
             'email_verified_at' => now(),
         ]);

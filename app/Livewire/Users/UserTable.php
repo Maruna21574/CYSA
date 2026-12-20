@@ -3,7 +3,7 @@
 namespace App\Livewire\Users;
 
 use App\Enums\UserRole;
-use App\Models\School;
+use App\Models\Organization;
 use App\Models\User;
 use App\Services\Users\UserManager;
 use Illuminate\Contracts\View\View;
@@ -22,8 +22,8 @@ class UserTable extends Component
     #[Url(except: '')]
     public string $role = '';
 
-    #[Url(as: 'school', except: '')]
-    public string $schoolId = '';
+    #[Url(as: 'organization', except: '')]
+    public string $organizationId = '';
 
     #[Url(except: '')]
     public string $status = '';
@@ -35,14 +35,14 @@ class UserTable extends Component
 
     public function updated(string $property): void
     {
-        if (in_array($property, ['search', 'role', 'schoolId', 'status'], true)) {
+        if (in_array($property, ['search', 'role', 'organizationId', 'status'], true)) {
             $this->resetPage();
         }
     }
 
     /**
      * Activation toggle. The target is loaded through the same scope as the listing and
-     * authorized again, so a forged ID from the browser cannot reach another school.
+     * authorized again, so a forged ID from the browser cannot reach another organization.
      */
     public function toggleActive(int $userId, UserManager $users): void
     {
@@ -75,22 +75,22 @@ class UserTable extends Component
             ->all();
     }
 
-    public function organization(): ?School
+    public function organization(): ?Organization
     {
-        if (! auth()->user()->isSuperAdmin() || $this->schoolId === '') {
-            return auth()->user()->school;
+        if (! auth()->user()->isSuperAdmin() || $this->organizationId === '') {
+            return auth()->user()->organization;
         }
 
-        return School::find((int) $this->schoolId);
+        return Organization::find((int) $this->organizationId);
     }
 
     /**
      * @return array<int, string>
      */
     #[Computed]
-    public function schoolOptions(): array
+    public function organizationOptions(): array
     {
-        return auth()->user()->isSuperAdmin() ? School::orderBy('name')->pluck('name', 'id')->all() : [];
+        return auth()->user()->isSuperAdmin() ? Organization::orderBy('name')->pluck('name', 'id')->all() : [];
     }
 
     public function render(): View
@@ -101,9 +101,9 @@ class UserTable extends Component
             ->manageableBy(auth()->user())
             ->search($this->search)
             ->when(UserRole::tryFrom($this->role), fn ($query, UserRole $role) => $query->where('role', $role))
-            ->when($this->schoolId !== '' && auth()->user()->isSuperAdmin(), fn ($query) => $query->where('school_id', (int) $this->schoolId))
+            ->when($this->organizationId !== '' && auth()->user()->isSuperAdmin(), fn ($query) => $query->where('organization_id', (int) $this->organizationId))
             ->when($this->status !== '', fn ($query) => $query->where('is_active', $this->status === 'active'))
-            ->with('school:id,name')
+            ->with('organization:id,name')
             ->orderBy('last_name')
             ->orderBy('first_name')
             ->paginate(25);

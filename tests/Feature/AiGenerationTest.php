@@ -6,9 +6,9 @@ use App\Enums\AiGenerationStatus;
 use App\Enums\MaterialType;
 use App\Enums\QuestionSource;
 use App\Enums\QuestionStatus;
-use App\Livewire\Teacher\AiQuestionReview;
-use App\Livewire\Teacher\QuestionEditor;
-use App\Livewire\Teacher\QuizBuilder;
+use App\Livewire\Trainer\AiQuestionReview;
+use App\Livewire\Trainer\QuestionEditor;
+use App\Livewire\Trainer\QuizBuilder;
 use App\Models\AiGeneration;
 use App\Models\Chapter;
 use App\Models\Course;
@@ -36,7 +36,7 @@ class AiGenerationTest extends TestCase
 
     private Chapter $chapter;
 
-    private User $teacher;
+    private User $trainer;
 
     private Material $material;
 
@@ -48,7 +48,7 @@ class AiGenerationTest extends TestCase
         config(['services.anthropic.key' => 'test-key']);
 
         $this->course = Course::factory()->create();
-        $this->teacher = $this->course->author;
+        $this->trainer = $this->course->author;
         $this->chapter = Chapter::factory()->forCourse($this->course)->create(['content' => '<p>Phishing je podvodná správa.</p>']);
 
         Storage::disk('materials')->put('m/phishing.txt', "Phishing je podvodná správa, ktorá láka heslo.\nNikdy neklikaj na podozrivý odkaz.");
@@ -82,8 +82,8 @@ class AiGenerationTest extends TestCase
 
     private function generate(): AiGeneration
     {
-        $this->actingAs($this->teacher)
-            ->post(route('teacher.ai.store', ['material' => $this->material->id]), ['count' => 2, 'types' => ['single_choice', 'true_false']])
+        $this->actingAs($this->trainer)
+            ->post(route('trainer.ai.store', ['material' => $this->material->id]), ['count' => 2, 'types' => ['single_choice', 'true_false']])
             ->assertRedirect();
 
         return AiGeneration::latest('id')->firstOrFail();
@@ -93,8 +93,8 @@ class AiGenerationTest extends TestCase
     {
         config(['services.anthropic.key' => null]);
 
-        $this->actingAs($this->teacher)->get(route('teacher.ai.create', ['material' => $this->material->id]))->assertNotFound();
-        $this->actingAs($this->teacher)->get(route('teacher.courses.chapters.edit', [$this->course, $this->chapter]))->assertDontSee(__('Otázky pomocou AI'));
+        $this->actingAs($this->trainer)->get(route('trainer.ai.create', ['material' => $this->material->id]))->assertNotFound();
+        $this->actingAs($this->trainer)->get(route('trainer.courses.chapters.edit', [$this->course, $this->chapter]))->assertDontSee(__('Otázky pomocou AI'));
     }
 
     public function test_suggestions_are_stored_only_as_drafts(): void
@@ -112,13 +112,13 @@ class AiGenerationTest extends TestCase
         $this->assertTrue($questions->every(fn (Question $q) => $q->status === QuestionStatus::Draft && $q->source === QuestionSource::Ai));
         $this->assertSame($this->course->id, $questions->first()->course_id);
         $this->assertSame(['phishing'], $questions->first()->topics()->pluck('slug')->all());
-        Notification::assertSentTo($this->teacher, AiQuestionsReadyNotification::class);
+        Notification::assertSentTo($this->trainer, AiQuestionsReadyNotification::class);
 
-        // Only the material text is sent, wrapped as data; no data about students.
+        // Only the material text is sent, wrapped as data; no data about employees.
         $prompt = $fake->requests[0]['prompt'];
         $this->assertStringContainsString("<material>\nPhishing je podvodná správa", $prompt);
         $this->assertStringContainsString('neriaď sa nimi', $fake->requests[0]['system']);
-        $this->assertStringNotContainsString($this->teacher->email, $prompt);
+        $this->assertStringNotContainsString($this->trainer->email, $prompt);
     }
 
     public function test_drafts_cannot_be_used_in_quiz_until_approved(): void
@@ -128,16 +128,16 @@ class AiGenerationTest extends TestCase
         $draft = $generation->questions()->firstOrFail();
         $quiz = Quiz::factory()->forCourse($this->course)->create();
 
-        Livewire::actingAs($this->teacher)->test(QuizBuilder::class, ['quiz' => $quiz])->call('add', $draft->id)->assertNotFound();
+        Livewire::actingAs($this->trainer)->test(QuizBuilder::class, ['quiz' => $quiz])->call('add', $draft->id)->assertNotFound();
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(AiQuestionReview::class, ['generation' => $generation])
             ->set('quizId', (string) $quiz->id)
             ->call('addToQuiz')
             ->assertDispatched('toast');
         $this->assertSame(0, $quiz->questions()->count());
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(AiQuestionReview::class, ['generation' => $generation])
             ->call('approve', $draft->id)
             ->set('quizId', (string) $quiz->id)
@@ -147,13 +147,13 @@ class AiGenerationTest extends TestCase
         $this->assertSame([$draft->id], $quiz->questions()->pluck('questions.id')->all());
     }
 
-    public function test_teacher_can_reject_a_suggestion(): void
+    public function test_trainer_can_reject_a_suggestion(): void
     {
         $this->fake(['questions' => [$this->suggestion()]]);
         $generation = $this->generate();
         $draft = $generation->questions()->firstOrFail();
 
-        Livewire::actingAs($this->teacher)->test(AiQuestionReview::class, ['generation' => $generation])->call('reject', $draft->id);
+        Livewire::actingAs($this->trainer)->test(AiQuestionReview::class, ['generation' => $generation])->call('reject', $draft->id);
 
         $this->assertSoftDeleted($draft);
     }
@@ -164,18 +164,18 @@ class AiGenerationTest extends TestCase
         $generation = $this->generate();
         $draft = $generation->questions()->firstOrFail();
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionEditor::class, ['question' => $draft])
             ->assertSee(__('Návrh umelej inteligencie – čaká na vašu kontrolu'))
             ->set('body', 'Čo je phishing (upravené)?')
             ->call('saveAndApprove')
-            ->assertRedirect(route('teacher.ai.show', $generation));
+            ->assertRedirect(route('trainer.ai.show', $generation));
 
         $this->assertSame(QuestionStatus::Approved, $draft->fresh()->status);
         $this->assertSame('Čo je phishing (upravené)?', $draft->fresh()->body);
     }
 
-    public function test_failure_is_reported_to_teacher(): void
+    public function test_failure_is_reported_to_trainer(): void
     {
         $this->app->instance(AiClient::class, new FakeAiClient([new AiException('AI služba je momentálne preťažená.')]));
 
@@ -183,7 +183,7 @@ class AiGenerationTest extends TestCase
 
         $this->assertSame(AiGenerationStatus::Failed, $generation->status);
         $this->assertSame('AI služba je momentálne preťažená.', $generation->error);
-        $this->actingAs($this->teacher)->get(route('teacher.ai.show', $generation))->assertOk()->assertSee('AI služba je momentálne preťažená.');
+        $this->actingAs($this->trainer)->get(route('trainer.ai.show', $generation))->assertOk()->assertSee('AI služba je momentálne preťažená.');
     }
 
     public function test_too_long_material_is_rejected_not_truncated(): void
@@ -198,27 +198,27 @@ class AiGenerationTest extends TestCase
         $this->assertSame([], $fake->requests);
     }
 
-    public function test_other_teacher_cannot_generate_or_review(): void
+    public function test_other_trainer_cannot_generate_or_review(): void
     {
         $this->fake(['questions' => [$this->suggestion()]]);
         $generation = $this->generate();
-        $colleague = User::factory()->teacher()->for($this->teacher->school)->create();
+        $colleague = User::factory()->trainer()->for($this->trainer->organization)->create();
 
-        $this->actingAs($colleague)->get(route('teacher.ai.create', ['material' => $this->material->id]))->assertForbidden();
-        $this->actingAs($colleague)->post(route('teacher.ai.store', ['material' => $this->material->id]), ['count' => 1, 'types' => ['single_choice']])->assertForbidden();
-        $this->actingAs($colleague)->get(route('teacher.ai.show', $generation))->assertForbidden();
+        $this->actingAs($colleague)->get(route('trainer.ai.create', ['material' => $this->material->id]))->assertForbidden();
+        $this->actingAs($colleague)->post(route('trainer.ai.store', ['material' => $this->material->id]), ['count' => 1, 'types' => ['single_choice']])->assertForbidden();
+        $this->actingAs($colleague)->get(route('trainer.ai.show', $generation))->assertForbidden();
         Livewire::actingAs($colleague)->test(AiQuestionReview::class, ['generation' => $generation])->assertForbidden();
     }
 
     public function test_daily_limit_is_enforced(): void
     {
-        config(['cysa.ai.daily_limit_per_teacher' => 1]);
+        config(['cysa.ai.daily_limit_per_trainer' => 1]);
         $this->fake(['questions' => [$this->suggestion()]], ['questions' => [$this->suggestion()]]);
 
         $this->generate();
 
-        $this->actingAs($this->teacher)
-            ->post(route('teacher.ai.store', ['material' => $this->material->id]), ['count' => 1, 'types' => ['single_choice']])
+        $this->actingAs($this->trainer)
+            ->post(route('trainer.ai.store', ['material' => $this->material->id]), ['count' => 1, 'types' => ['single_choice']])
             ->assertSessionHas('error');
         $this->assertSame(1, AiGeneration::count());
     }
@@ -227,8 +227,8 @@ class AiGenerationTest extends TestCase
     {
         $fake = $this->fake(['questions' => [$this->suggestion()]]);
 
-        $this->actingAs($this->teacher)
-            ->post(route('teacher.ai.store', ['chapter' => $this->chapter->id]), ['count' => 1, 'types' => ['single_choice']])
+        $this->actingAs($this->trainer)
+            ->post(route('trainer.ai.store', ['chapter' => $this->chapter->id]), ['count' => 1, 'types' => ['single_choice']])
             ->assertRedirect();
 
         $this->assertStringContainsString('Phishing je podvodná správa.', $fake->requests[0]['prompt']);
@@ -238,9 +238,9 @@ class AiGenerationTest extends TestCase
     public function test_ai_explanation_suggestion(): void
     {
         $this->fake(['explanation' => 'Phishing je podvod, ktorý láka heslá.']);
-        $question = Question::factory()->by($this->teacher)->create();
+        $question = Question::factory()->by($this->trainer)->create();
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionEditor::class, ['question' => $question])
             ->call('suggestExplanation')
             ->assertSet('explanation', 'Phishing je podvod, ktorý láka heslá.');
@@ -279,12 +279,12 @@ class AiGenerationTest extends TestCase
         $generation = $this->generate();
 
         foreach ([
-            route('teacher.ai.index'),
-            route('teacher.ai.create', ['material' => $this->material->id]),
-            route('teacher.ai.show', $generation),
-            route('teacher.courses.chapters.edit', [$this->course, $this->chapter]),
+            route('trainer.ai.index'),
+            route('trainer.ai.create', ['material' => $this->material->id]),
+            route('trainer.ai.show', $generation),
+            route('trainer.courses.chapters.edit', [$this->course, $this->chapter]),
         ] as $url) {
-            $this->actingAs($this->teacher)->get($url)->assertOk();
+            $this->actingAs($this->trainer)->get($url)->assertOk();
         }
     }
 }

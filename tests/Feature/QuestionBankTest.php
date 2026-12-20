@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Enums\QuestionType;
-use App\Livewire\Teacher\QuestionBank;
-use App\Livewire\Teacher\QuestionEditor;
+use App\Livewire\Trainer\QuestionBank;
+use App\Livewire\Trainer\QuestionEditor;
 use App\Models\Course;
 use App\Models\Question;
 use App\Models\Quiz;
@@ -18,20 +18,20 @@ class QuestionBankTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $teacher;
+    private User $trainer;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->teacher = User::factory()->teacher()->create();
+        $this->trainer = User::factory()->trainer()->create();
     }
 
-    public function test_teacher_creates_single_choice_question_with_topics_and_tags(): void
+    public function test_trainer_creates_single_choice_question_with_topics_and_tags(): void
     {
         $topic = Topic::where('slug', 'phishing')->firstOrFail();
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionEditor::class)
             ->set('body', 'Ktorý znak najčastejšie prezrádza phishing?')
             ->set('options.0.body', 'Naliehavá výzva a podozrivý odkaz')
@@ -41,11 +41,11 @@ class QuestionBankTest extends TestCase
             ->set('tags', 'e-mail, podvod, E-mail')
             ->call('save')
             ->assertHasNoErrors()
-            ->assertRedirect(route('teacher.questions.index'));
+            ->assertRedirect(route('trainer.questions.index'));
 
         $question = Question::firstOrFail();
 
-        $this->assertSame($this->teacher->id, $question->author_id);
+        $this->assertSame($this->trainer->id, $question->author_id);
         $this->assertSame(2, $question->options()->count());
         $this->assertTrue($question->options()->first()->is_correct);
         $this->assertSame([$topic->id], $question->topics()->pluck('topics.id')->all());
@@ -54,7 +54,7 @@ class QuestionBankTest extends TestCase
 
     public function test_structural_errors_are_reported(): void
     {
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionEditor::class)
             ->set('body', 'Otázka bez správnej odpovede')
             ->set('options.0.body', 'A')
@@ -82,7 +82,7 @@ class QuestionBankTest extends TestCase
         ];
 
         foreach ($cases as $type => $fill) {
-            $component = Livewire::actingAs($this->teacher)->test(QuestionEditor::class)->set('type', $type);
+            $component = Livewire::actingAs($this->trainer)->test(QuestionEditor::class)->set('type', $type);
             $fill($component)->call('save')->assertHasNoErrors();
         }
 
@@ -93,10 +93,10 @@ class QuestionBankTest extends TestCase
 
     public function test_editing_keeps_option_ids(): void
     {
-        $question = Question::factory()->by($this->teacher)->create();
+        $question = Question::factory()->by($this->trainer)->create();
         $ids = $question->options()->pluck('id')->all();
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionEditor::class, ['question' => $question])
             ->set('options.1.body', 'Upravená možnosť')
             ->call('removeOption', 3)
@@ -107,11 +107,11 @@ class QuestionBankTest extends TestCase
         $this->assertSame('Upravená možnosť', $question->options()->find($ids[1])->body);
     }
 
-    public function test_teacher_cannot_edit_question_of_colleague(): void
+    public function test_trainer_cannot_edit_question_of_colleague(): void
     {
         $question = Question::factory()->create();
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionEditor::class, ['question' => $question])
             ->assertForbidden();
     }
@@ -120,7 +120,7 @@ class QuestionBankTest extends TestCase
     {
         $foreignCourse = Course::factory()->create();
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionEditor::class)
             ->set('body', 'Otázka?')
             ->set('options.0.body', 'A')
@@ -133,12 +133,12 @@ class QuestionBankTest extends TestCase
 
     public function test_question_used_in_quiz_cannot_be_deleted(): void
     {
-        $course = Course::factory()->by($this->teacher)->create();
+        $course = Course::factory()->by($this->trainer)->create();
         $quiz = Quiz::factory()->forCourse($course)->create();
-        $question = Question::factory()->by($this->teacher)->create();
+        $question = Question::factory()->by($this->trainer)->create();
         $quiz->questions()->attach($question->id, ['position' => 0]);
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionBank::class)
             ->call('delete', $question->id)
             ->assertDispatched('toast');
@@ -148,18 +148,18 @@ class QuestionBankTest extends TestCase
 
     public function test_new_question_created_from_quiz_is_attached(): void
     {
-        $course = Course::factory()->by($this->teacher)->create();
+        $course = Course::factory()->by($this->trainer)->create();
         $quiz = Quiz::factory()->forCourse($course)->create();
 
         Livewire::withQueryParams(['quiz' => $quiz->id])
-            ->actingAs($this->teacher)
+            ->actingAs($this->trainer)
             ->test(QuestionEditor::class)
             ->set('body', 'Otázka z testu?')
             ->set('options.0.body', 'A')
             ->set('options.1.body', 'B')
             ->call('markCorrect', 0)
             ->call('save')
-            ->assertRedirect(route('teacher.quizzes.show', $quiz));
+            ->assertRedirect(route('trainer.quizzes.show', $quiz));
 
         $this->assertSame(1, $quiz->questions()->count());
         $this->assertSame($course->id, Question::first()->course_id);
@@ -167,10 +167,10 @@ class QuestionBankTest extends TestCase
 
     public function test_bank_lists_only_own_questions(): void
     {
-        Question::factory()->by($this->teacher)->create(['body' => 'Moja otázka?']);
+        Question::factory()->by($this->trainer)->create(['body' => 'Moja otázka?']);
         Question::factory()->create(['body' => 'Cudzia otázka?']);
 
-        Livewire::actingAs($this->teacher)
+        Livewire::actingAs($this->trainer)
             ->test(QuestionBank::class)
             ->assertSee('Moja otázka?')
             ->assertDontSee('Cudzia otázka?');

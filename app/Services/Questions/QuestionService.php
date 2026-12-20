@@ -27,7 +27,7 @@ class QuestionService
 
             $this->syncOptions($question, $options);
             $question->topics()->sync($topicIds);
-            $question->tags()->sync(Tag::idsFromInput($tags, $question->school_id));
+            $question->tags()->sync(Tag::idsFromInput($tags, $question->organization_id));
 
             return $question;
         });

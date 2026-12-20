@@ -41,5 +41,5 @@
         </div>
     @endif
 
-    <a href="{{ route('student.achievements') }}" class="mt-3 inline-block text-sm font-medium text-white underline">{{ __('Všetky odznaky') }}</a>
+    <a href="{{ route('employee.achievements') }}" class="mt-3 inline-block text-sm font-medium text-white underline">{{ __('Všetky odznaky') }}</a>
 </section>
