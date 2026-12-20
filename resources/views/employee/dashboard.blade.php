@@ -66,7 +66,7 @@
                 <x-card :title="__('Posledné výsledky')">
                     @forelse ($recent as $attempt)
                         <a href="{{ route('attempts.show', $attempt) }}" class="flex items-center justify-between gap-2 border-b border-slate-100 py-2 text-sm last:border-0 hover:text-brand-700">
-                            <span class="truncate">{{ $attempt->quiz->title }}</span>
+                            <span class="min-w-0 break-words">{{ $attempt->quiz->title }}</span>
                             @if ($attempt->scoreIsVisible())
                                 <x-score :attempt="$attempt" />
                             @else

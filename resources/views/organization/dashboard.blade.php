@@ -20,7 +20,7 @@
         </div>
     </section>
 
-    <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="stat-grid mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat :label="__('Školitelia')" :value="$trainers"
             :hint="$admins > 0 ? trans_choice('{1} + :count administrátor firmy|[2,*] + :count administrátori firmy', $admins, ['count' => $admins]) : null"
             icon="users" :href="route('users.index', ['role' => 'trainer'])" />
@@ -37,11 +37,11 @@
                         <span class="font-bold text-brand-900">{{ $department->name }}</span>
                         <x-icon name="chevron-right" class="size-5 text-brand-300 transition group-hover:translate-x-1 group-hover:text-rose-600" />
                     </span>
-                    <span class="mt-3 grid grid-cols-3 gap-2 text-center">
+                    <span class="mt-3 grid grid-cols-3 gap-2 text-center max-[379px]:grid-cols-1">
                         @foreach ([[$count, __('zamestnancov')], [$done, __('s dokončeným kurzom')], [Format::percent($average), __('úspešnosť')]] as [$value, $label])
-                            <span class="rounded-xl bg-brand-50 px-2 py-2">
+                            <span class="min-w-0 rounded-xl bg-brand-50 px-1 py-2 sm:px-2">
                                 <span class="font-display block text-xl font-bold tabular-nums text-brand-900">{{ $value }}</span>
-                                <span class="block text-xs text-slate-500">{{ $label }}</span>
+                                <span class="block text-[10px] break-words text-slate-500 sm:text-xs">{{ $label }}</span>
                             </span>
                         @endforeach
                     </span>

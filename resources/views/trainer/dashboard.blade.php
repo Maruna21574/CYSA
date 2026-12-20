@@ -16,7 +16,7 @@
         @endforeach
     </nav>
 
-    <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="stat-grid mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat :label="__('Kurzy')" :value="$coursesCount" :hint="__(':n publikovaných', ['n' => $publishedCourses])" icon="book" />
         <x-stat :label="$oversees ? __('Zamestnanci vo firme') : __('Zamestnanci v mojich oddeleniach')" :value="$employeesCount" :hint="trans_choice('{0} žiadne oddelenie|{1} :count oddelenie|[2,4] :count oddelenia|[5,*] :count oddelení', $departments->count(), ['count' => $departments->count()])" icon="users" />
         <x-stat :label="__('Priemerná úspešnosť')" :value="Format::percent($summary['average'])" :hint="__(':n odovzdaných testov', ['n' => $summary['attempts']])" icon="chart" />

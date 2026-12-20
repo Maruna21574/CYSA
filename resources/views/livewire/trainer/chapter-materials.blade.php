@@ -10,7 +10,7 @@
                     </button>
                     <span class="text-slate-500"><x-icon :name="$material->type->icon()" /></span>
                     <span class="min-w-0 flex-1">
-                        <span class="block truncate text-sm font-medium text-slate-900">{{ $material->title }}</span>
+                        <span class="block text-sm font-medium break-words text-slate-900">{{ $material->title }}</span>
                         <span class="text-xs text-slate-500">
                             {{ $material->type->label() }}
                             @if ($material->humanSize()) · {{ $material->humanSize() }} @endif

@@ -94,7 +94,7 @@
     <a href="#obsah" class="sr-only z-50 bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{{ __('Preskočiť na obsah') }}</a>
 
     <header class="fixed inset-x-0 top-3 z-40 px-4" x-data="{ open: false }" @keydown.escape.window="open = false">
-        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-white px-4 py-3 shadow-[0_14px_40px_-8px_rgb(13_27_50/0.28)] sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-brand-100 bg-white px-3 py-3 sm:gap-4 shadow-[0_14px_40px_-8px_rgb(13_27_50/0.28)] sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
             <a href="{{ route('home') }}" class="text-brand-600"><x-logo class="h-6" /></a>
 
             <ul class="hidden items-center gap-6 text-sm font-semibold text-slate-700 lg:flex">
@@ -128,11 +128,11 @@
     <main id="obsah">
         {{-- Hero --}}
         <section class="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden bg-linear-to-b from-brand-100 via-brand-50 to-white pt-28 pb-20 text-brand-900">
-            <canvas data-hero-canvas class="absolute inset-0 -z-10 size-full [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" aria-hidden="true"></canvas>
+            <canvas data-hero-canvas class="max-sm:opacity-0 absolute inset-0 -z-10 size-full [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" aria-hidden="true"></canvas>
 
             <div class="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
                 <div class="lg:col-span-6">
-                    <h1 class="font-display text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl xl:text-7xl">
+                    <h1 class="font-display text-[clamp(2.25rem,11.5vw,3rem)] leading-[1.1] font-bold tracking-tight sm:text-6xl xl:text-7xl">
                         <span class="rise block [--delay:.1s]">{{ __('Kybernetická') }}</span>
                         <span class="rise block [--delay:.22s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('bezpečnosť') }}</span> {{ __('pre') }}</span>
                         <span class="rise block [--delay:.34s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('firmy') }}</span></span>
@@ -255,7 +255,7 @@
                                 <span class="h-2 w-20 rounded-full bg-brand-100"></span>
                             </div>
                         @else
-                            <span class="absolute -top-6 -right-6 text-brand-100" aria-hidden="true"><x-icon :name="$icon" class="size-40" /></span>
+                            <span class="absolute -top-6 -right-6 text-brand-100 max-sm:hidden" aria-hidden="true"><x-icon :name="$icon" class="size-40" /></span>
                         @endif
                     </article>
                 @endforeach

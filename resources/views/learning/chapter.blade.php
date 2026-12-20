@@ -86,10 +86,10 @@
                 @endif
             @endunless
 
-            <nav class="flex items-center justify-between gap-4 border-t border-slate-200 pt-6" aria-label="{{ __('Navigácia medzi kapitolami') }}">
+            <nav class="flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4" aria-label="{{ __('Navigácia medzi kapitolami') }}">
                 @if ($previous)
                     <x-link-button variant="secondary" :href="route('chapters.show', [$course, $previous])">
-                        <x-icon name="chevron-left" class="size-4" /><span class="max-w-32 truncate sm:max-w-xs">{{ $previous->title }}</span>
+                        <x-icon name="chevron-left" class="size-4" /><span class="min-w-0 text-center sm:max-w-xs sm:truncate">{{ $previous->title }}</span>
                     </x-link-button>
                 @else
                     <span></span>
@@ -97,7 +97,7 @@
 
                 @if ($next)
                     <x-link-button :href="route('chapters.show', [$course, $next])">
-                        <span class="max-w-32 truncate sm:max-w-xs">{{ $next->title }}</span><x-icon name="chevron-right" class="size-4" />
+                        <span class="min-w-0 text-center sm:max-w-xs sm:truncate">{{ $next->title }}</span><x-icon name="chevron-right" class="size-4" />
                     </x-link-button>
                 @else
                     <x-link-button :variant="$isCompleted ? 'primary' : 'secondary'" :href="route('courses.show', $course)">{{ $isCompleted ? __('Pokračovať na test') : __('Späť na prehľad kurzu') }}<x-icon name="chevron-right" class="size-4" /></x-link-button>

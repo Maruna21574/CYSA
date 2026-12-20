@@ -6,7 +6,7 @@
                     <div class="flex min-w-0 items-center gap-3">
                         <x-avatar :name="$trainer->name" />
                         <div class="min-w-0">
-                            <span class="block truncate text-sm font-semibold text-slate-900">{{ $trainer->name }}</span>
+                            <span class="block text-sm font-semibold break-words text-slate-900">{{ $trainer->name }}</span>
                             <span class="block truncate text-xs text-slate-500">{{ $trainer->email }}</span>
                         </div>
                     </div>
@@ -27,7 +27,7 @@
                     <div class="flex min-w-0 items-center gap-3">
                         <x-avatar :name="$employee->name" />
                         <div class="min-w-0">
-                            <span class="block truncate text-sm font-semibold text-slate-900">{{ $employee->name }}</span>
+                            <span class="block text-sm font-semibold break-words text-slate-900">{{ $employee->name }}</span>
                             <span class="block truncate text-xs text-slate-500">{{ $employee->email }}</span>
                         </div>
                     </div>

@@ -19,7 +19,7 @@
                     ] as [$icon, $value, $label])
                         <div class="rounded-2xl bg-white/10 p-4 sm:p-5">
                             <x-icon :name="$icon" class="size-6 text-amber-300" />
-                            <dd class="mt-2 text-3xl font-bold tabular-nums">{{ $value }}</dd>
+                            <dd class="mt-2 text-2xl font-bold whitespace-nowrap tabular-nums sm:text-3xl">{{ $value }}</dd>
                             <dt class="text-xs font-semibold text-brand-200 uppercase">{{ $label }}</dt>
                         </div>
                     @endforeach

@@ -15,7 +15,7 @@
         @endforeach
     </nav>
 
-    <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="stat-grid mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat color="emerald" :label="__('Organizácie')" :value="$organizations" :hint="__(':n aktívnych', ['n' => $activeOrganizations])" icon="building" />
         <x-stat color="violet" :label="__('Používatelia')" :value="$usersByRole->sum()" :hint="__(':n aktívnych za 30 dní', ['n' => $activeUsers])" icon="users" />
         <x-stat color="amber" :label="__('Kurzy / testy')" :value="$courses.' / '.$quizzes" icon="book" />

@@ -8,7 +8,7 @@
         @endif
     </button>
 
-    <div x-show="open" x-transition.origin.top.right x-cloak class="absolute right-0 z-30 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-brand-100 bg-white shadow-lg">
+    <div x-show="open" x-transition.origin.top.right x-cloak class="fixed inset-x-3 top-18 z-30 sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-80 rounded-2xl border border-brand-100 bg-white shadow-lg">
         <div class="flex items-center justify-between border-b border-slate-100 px-4 py-2">
             <span class="text-sm font-semibold text-slate-900">{{ __('Notifikácie') }}</span>
             @if ($unread > 0)
@@ -16,7 +16,7 @@
             @endif
         </div>
 
-        <ul class="max-h-96 overflow-y-auto">
+        <ul class="max-h-[55svh] overflow-y-auto sm:max-h-96">
             @forelse ($latest as $notification)
                 <li wire:key="notification-{{ $notification->id }}">
                     <button type="button" wire:click="open('{{ $notification->id }}')"

@@ -254,15 +254,146 @@ html:has(dialog[open]) {
 
 /* Navy banner of management pages (x-page-header) */
 .page-hero {
-    @apply mb-8 flex flex-col gap-5 rounded-3xl bg-linear-to-br from-brand-900 via-brand-700 to-brand-600 px-6 py-7 shadow-xl shadow-brand-900/20 sm:flex-row sm:items-center sm:justify-between sm:px-8;
+    @apply mb-8 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-linear-to-br from-brand-900 via-brand-700 to-brand-600 px-6 py-7 shadow-xl shadow-brand-900/20 sm:px-8;
     background-image: radial-gradient(28rem 14rem at 92% -20%, rgb(58 153 249 / 0.35), transparent 70%), linear-gradient(to bottom right, var(--color-brand-900), var(--color-brand-700), var(--color-brand-600));
 }
+/* The title keeps a readable width; buttons drop below it when they do not fit. */
+.page-hero > div:first-child {
+    flex: 1 1 18rem;
+}
 .page-hero-actions {
-    @apply flex shrink-0 flex-wrap items-center gap-2;
+    @apply flex max-w-full flex-wrap items-center gap-2;
 }
 .page-hero-actions [data-variant='primary'] {
     @apply bg-rose-600 text-white shadow-rose-950/40 hover:bg-rose-700;
 }
 .page-hero [data-variant]:focus-visible {
     outline-color: #fff;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+/* Grid items may not be wider than their column, otherwise the whole page scrolls sideways. */
+.app-shell main .grid > * {
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    /* iOS zooms the page when a focused field has text smaller than 16px. */
+    input:not([type='checkbox'], [type='radio']), select, textarea {
+        font-size: 16px !important;
+    }
+    input[type='checkbox'], input[type='radio'] {
+        min-width: 1.25rem;
+        min-height: 1.25rem;
+    }
+
+    /* Tables turn into one card per row; app.js copies the column headings into data-label. */
+    .table-cards {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    .table-cards :is(table, tbody, tr, td) {
+        display: block;
+        width: 100%;
+    }
+    .table-cards table, .table-cards tbody > :not(:last-child) {
+        border: 0;
+    }
+    .table-cards thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .table-cards tbody tr {
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--color-brand-100);
+        border-radius: 1rem;
+        background: #fff;
+        padding: 0.5rem 0;
+        box-shadow: 0 8px 20px -12px rgb(13 27 50 / 0.25);
+    }
+    .table-cards tbody td {
+        display: flow-root;
+        padding: 0.375rem 1rem;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .table-cards tbody td[data-label]::before {
+        content: attr(data-label);
+        float: left;
+        margin-right: 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1.25rem;
+        color: var(--color-slate-500);
+    }
+    .table-cards tbody td:first-child, .table-cards tbody td[colspan] {
+        text-align: left;
+    }
+    .table-cards tbody td:not([data-label]) :is(a, button) {
+        min-height: 2.25rem;
+    }
+
+    /* The rich text toolbar wraps instead of squeezing its buttons over each other (trix.css loads later). */
+    trix-toolbar .trix-button-row {
+        flex-wrap: wrap !important;
+        gap: 0.375rem;
+        overflow: visible !important;
+    }
+    trix-toolbar .trix-button-group {
+        margin: 0 !important;
+    }
+    trix-toolbar .trix-button-group-spacer {
+        display: none !important;
+    }
+    trix-toolbar .trix-button--icon {
+        width: 2.25rem !important;
+        height: 2.25rem;
+        max-width: none !important;
+    }
+}
+
+/* The same outside the signed-in screens (landing page). */
+@media (max-width: 639px) {
+    .grid > * {
+        min-width: 0;
+    }
+}
+
+/* The next quiz question rises instead of sliding in from the side, which would widen the page. */
+@media (max-width: 767px) {
+    @keyframes quiz-in {
+        from { opacity: 0; translate: 0 0.75rem; }
+    }
+}
+
+/* Key figures sit two in a row on phones. */
+@media (max-width: 639px) {
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+    .stat-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Narrow laptops and tablets: tighter cells so that wide tables fit without scrolling. */
+@media (min-width: 768px) and (max-width: 1279px) {
+    .table-cards :is(th, td) {
+        padding-inline: 0.5rem;
+        white-space: normal;
+    }
+    .table-cards :is(th, td):first-child {
+        padding-left: 1rem;
+    }
+    .table-cards th {
+        letter-spacing: normal;
+    }
 }

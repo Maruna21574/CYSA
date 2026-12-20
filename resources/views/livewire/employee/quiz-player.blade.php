@@ -167,7 +167,7 @@
                     {{ __('Ďalšia') }}<x-icon name="chevron-right" class="size-4" />
                 </x-button>
             @else
-                <x-button type="button" x-on:click="reviewing = true" class="px-7">
+                <x-button type="button" x-on:click="reviewing = true" class="whitespace-nowrap sm:px-7">
                     <x-icon name="check" class="size-4" />{{ __('Odovzdať test') }}
                 </x-button>
             @endif

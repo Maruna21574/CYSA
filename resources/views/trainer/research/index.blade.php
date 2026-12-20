@@ -38,7 +38,7 @@
 
         @php $stats = $result['stats']; @endphp
 
-        <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="stat-grid mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <x-stat :label="__('Spárovaní zamestnanci')" :value="$stats['paired']" :hint="__('vstupný: :pre, výstupný: :post', ['pre' => $stats['pre_participants'], 'post' => $stats['post_participants']])" icon="users" />
             <x-stat :label="__('Priemer pred')" :value="Format::percent($stats['mean_pre'])" icon="chart" />
             <x-stat :label="__('Priemer po')" :value="Format::percent($stats['mean_post'])" icon="chart" />

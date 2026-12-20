@@ -118,6 +118,7 @@ return [
     'custom' => [],
 
     'attributes' => [
+        'organization_id' => 'organizácia',
         'email' => 'e-mail',
         'password' => 'heslo',
         'password_confirmation' => 'potvrdenie hesla',

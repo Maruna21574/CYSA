@@ -80,8 +80,8 @@
 
             <form method="GET" action="{{ route('search') }}" class="flex-1" role="search">
                 <label for="global-search" class="sr-only">{{ __('Hľadať v aplikácii') }}</label>
-                <input id="global-search" name="q" type="search" maxlength="100" placeholder="{{ __('Hľadať kurzy, materiály…') }}" value="{{ request()->routeIs('search') ? request('q') : '' }}"
-                       class="block w-full max-w-md rounded-full border border-brand-100 bg-brand-50 px-5 py-2.5 text-sm placeholder:text-slate-400 focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30">
+                <input id="global-search" name="q" type="search" maxlength="100" placeholder="{{ __('Hľadať…') }}" value="{{ request()->routeIs('search') ? request('q') : '' }}"
+                       class="block w-full max-w-md rounded-full border border-brand-100 bg-brand-50 px-4 py-2.5 text-sm text-ellipsis placeholder:text-slate-400 sm:px-5 focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30">
             </form>
 
             <livewire:notification-bell />
@@ -135,9 +135,9 @@
 
         @if ($impersonation->isActive())
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2 bg-amber-100 px-4 py-2 text-sm text-amber-950 sm:px-6 lg:px-8" role="status">
-                <span class="flex items-center gap-2">
-                    <x-icon name="switch" class="size-4" />
-                    {!! __('Prezeráte aplikáciu ako <strong>:name</strong> (:role).', ['name' => e($user->name), 'role' => e($user->role->label($user->organization))]) !!}
+                <span class="flex items-start gap-2">
+                    <x-icon name="switch" class="mt-0.5 size-4 shrink-0" />
+                    <span>{!! __('Prezeráte aplikáciu ako <strong>:name</strong> (:role).', ['name' => e($user->name), 'role' => e($user->role->label($user->organization))]) !!}</span>
                 </span>
                 <form method="POST" action="{{ route('impersonation.stop') }}" class="ml-auto">
                     @csrf

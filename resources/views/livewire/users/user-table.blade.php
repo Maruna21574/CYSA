@@ -45,7 +45,7 @@
                     @if ($this->organizationOptions && ! $organization)
                         <x-table.th>{{ __('Organizácia') }}</x-table.th>
                     @endif
-                    <x-table.th>{{ __('Posledné prihlásenie') }}</x-table.th>
+                    <x-table.th class="md:max-xl:hidden">{{ __('Posledné prihlásenie') }}</x-table.th>
                     <x-table.th>{{ __('Stav') }}</x-table.th>
                     <x-table.th><span class="sr-only">{{ __('Akcie') }}</span></x-table.th>
                 </tr>
@@ -58,7 +58,7 @@
                                 <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-600" aria-hidden="true">{{ $user->initials() }}</span>
                                 <div>
                                     <span class="block font-semibold text-brand-900">{{ $user->name }}</span>
-                                    <span class="text-slate-500">{{ $user->email }}</span>
+                                    <span class="text-slate-500 md:max-xl:break-all">{{ $user->email }}</span>
                                 </div>
                             </div>
                         </td>
@@ -68,7 +68,7 @@
                         @if ($this->organizationOptions && ! $organization)
                             <td class="px-4 py-3 text-slate-700">{{ $user->organization?->name ?? '—' }}</td>
                         @endif
-                        <td class="px-4 py-3 whitespace-nowrap text-slate-600">
+                        <td class="px-4 py-3 whitespace-nowrap text-slate-600 md:max-xl:hidden">
                             {{ $user->last_login_at?->translatedFormat('j. n. Y H:i') ?? __('nikdy') }}
                         </td>
                         <td class="px-4 py-3">
