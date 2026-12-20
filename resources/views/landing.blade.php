@@ -164,7 +164,7 @@
             </div>
         </section>
 
-        {{-- Services: an asymmetric grid, each card with a small picture of what it is about --}}
+        {{-- Services: an asymmetric grid; the whole card is clickable through the button's stretched hit area --}}
         <section id="sluzby" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="sluzby-nadpis">
             <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                 <div>
@@ -181,22 +181,23 @@
                         $filled = $loop->first;
                     @endphp
                     <article @class([
-                        'reveal group relative flex flex-col gap-8 overflow-hidden rounded-[2rem] p-8 transition duration-300 hover:-translate-y-1 sm:p-10',
+                        'reveal group relative flex cursor-pointer flex-col gap-8 overflow-hidden rounded-[2rem] border-2 p-8 transition duration-300 sm:p-10',
                         'lg:col-span-7 sm:flex-row sm:items-stretch' => $wide,
                         'lg:col-span-5' => ! $wide,
-                        'bg-brand-600 text-white shadow-2xl shadow-brand-900/25' => $filled,
-                        'bg-brand-50 hover:shadow-xl hover:shadow-brand-900/10' => ! $filled,
+                        'border-brand-600 bg-brand-600 text-white shadow-2xl shadow-brand-900/25 hover:border-rose-600' => $filled,
+                        'border-brand-50 bg-brand-50 hover:border-brand-600 hover:shadow-2xl hover:shadow-brand-900/15' => ! $filled,
                     ])>
-                        <div class="flex flex-1 flex-col">
+                        <div class="flex flex-1 flex-col items-start">
                             <p @class(['text-xs font-bold tracking-widest uppercase', 'text-rose-300' => $filled, 'text-rose-600' => ! $filled])>{{ __($audience) }}</p>
                             <h3 @class(['font-display mt-2 text-3xl font-bold tracking-tight', 'text-brand-900' => ! $filled])>{{ __($title) }}</h3>
-                            <ul @class(['mt-6 flex flex-col gap-3', 'text-brand-100' => $filled, 'text-slate-700' => ! $filled])>
+                            <ul @class(['mt-6 mb-8 flex flex-col gap-3', 'text-brand-100' => $filled, 'text-slate-700' => ! $filled])>
                                 @foreach ($items as $item)
                                     <li class="flex items-start gap-3"><x-icon name="check" @class(['mt-1 size-4', 'text-rose-400' => $filled, 'text-rose-600' => ! $filled]) />{{ __($item) }}</li>
                                 @endforeach
                             </ul>
-                            <a href="#kontakt" @class(['mt-auto inline-flex items-center gap-2 pt-8 font-semibold', 'text-white' => $filled, 'text-brand-600' => ! $filled])>
-                                {{ __('Mám záujem') }}<x-icon name="chevron-right" class="size-4 transition group-hover:translate-x-1.5" />
+                            <a href="#kontakt" aria-label="{{ __('Mám záujem') }}: {{ __($title) }}" class="mt-auto inline-flex items-center gap-3 rounded-full bg-rose-600 py-2 pr-2 pl-6 font-semibold text-white shadow-lg shadow-rose-600/30 transition group-hover:bg-rose-700 after:absolute after:inset-0 after:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                                {{ __('Mám záujem') }}
+                                <span class="flex size-9 items-center justify-center rounded-full bg-white text-rose-600"><x-icon name="chevron-right" class="size-5 transition group-hover:translate-x-0.5" /></span>
                             </a>
                         </div>
 
@@ -221,61 +222,62 @@
             </div>
         </section>
 
-        {{-- About --}}
+        {{-- About: the lead as a large statement, the rest as two cards next to the numbers --}}
         <section id="o-nas" class="scroll-mt-20 bg-brand-50 py-24 lg:py-32" aria-labelledby="o-nas-nadpis">
-            <div class="mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-12">
-                <div class="reveal lg:col-span-6">
-                    <h2 id="o-nas-nadpis" class="font-display text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('O nás') }}</h2>
-                    <p class="mt-8 border-l-4 border-rose-600 pl-6 text-xl leading-9 text-brand-900">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="reveal mx-auto max-w-4xl text-center">
+                    <h2 id="o-nas-nadpis" class="inline-block rounded-full bg-rose-600 px-5 py-1.5 text-sm font-bold tracking-widest text-white uppercase">{{ __('O nás') }}</h2>
+                    <p class="font-display mt-8 text-2xl leading-snug font-bold tracking-tight text-balance text-brand-900 sm:text-4xl sm:leading-snug">
                         {{ __('CYSA pomáha firmám a organizáciám vzdelávať zamestnancov v kybernetickej bezpečnosti. Kurzy sa zameriavajú na situácie, s ktorými sa ľudia stretávajú pri každodennej práci.') }}
-                    </p>
-                    <p class="mt-6 leading-8 text-slate-600">
-                        {{ __('Naším cieľom je, aby sa bezpečné správanie na internete učilo prakticky, na príkladoch z praxe – a aby firma vedela zmerať, čo sa zamestnanci naozaj naučili.') }}
-                    </p>
-                    <p class="mt-4 leading-8 text-slate-600">
-                        {{ __('Rovnaké základy – rozpoznať phishing, chrániť heslá a osobné údaje – dnes potrebuje každý zamestnanec. Preto CYSA ponúka kurzy ako povinné bezpečnostné školenie s dokladom o absolvovaní.') }}
                     </p>
                 </div>
 
-                <dl class="reveal grid grid-cols-2 content-center lg:col-span-6">
-                    @foreach ([['8', 'tém kybernetickej bezpečnosti'], ['6', 'typov otázok v testoch'], ['24/7', 'prístup z počítača aj mobilu'], ['GDPR', 'bezpečné spracovanie údajov']] as [$value, $label])
-                        <div @class(['flex flex-col border-brand-200 p-6 sm:p-10', 'border-r' => $loop->odd, 'border-b' => $loop->index < 2])>
-                            <dt class="mt-3 text-slate-600">{{ __($label) }}</dt>
-                            <dd @class(['font-display order-first text-5xl font-bold tracking-tight sm:text-6xl', 'text-rose-600' => $loop->first || $loop->last, 'text-brand-600' => ! $loop->first && ! $loop->last])>{{ $value }}</dd>
-                        </div>
+                <div class="mt-16 grid gap-5 lg:grid-cols-3">
+                    @foreach ([
+                        ['shield', 'Učenie z praxe', 'Naším cieľom je, aby sa bezpečné správanie na internete učilo prakticky, na príkladoch z praxe – a aby firma vedela zmerať, čo sa zamestnanci naozaj naučili.'],
+                        ['badge', 'Školenie s dokladom', 'Rovnaké základy – rozpoznať phishing, chrániť heslá a osobné údaje – dnes potrebuje každý zamestnanec. Preto CYSA ponúka kurzy ako povinné bezpečnostné školenie s dokladom o absolvovaní.'],
+                    ] as [$icon, $title, $text])
+                        <article class="reveal rounded-[2rem] bg-white p-8 shadow-xl shadow-brand-900/5 sm:p-10">
+                            <span class="flex size-14 items-center justify-center rounded-2xl bg-brand-600 text-white"><x-icon :name="$icon" class="size-7" /></span>
+                            <h3 class="font-display mt-8 text-2xl font-bold tracking-tight text-brand-900">{{ __($title) }}</h3>
+                            <p class="mt-4 leading-8 text-slate-700">{{ __($text) }}</p>
+                        </article>
                     @endforeach
-                </dl>
+
+                    <dl class="reveal grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] bg-white/20">
+                        @foreach ([['8', 'tém kybernetickej bezpečnosti'], ['6', 'typov otázok v testoch'], ['24/7', 'prístup z počítača aj mobilu'], ['GDPR', 'bezpečné spracovanie údajov']] as [$value, $label])
+                            <div class="flex flex-col justify-start bg-brand-600 p-6 text-white">
+                                <dt class="mt-2 text-sm leading-6 text-brand-100">{{ __($label) }}</dt>
+                                <dd class="font-display order-first text-4xl font-bold tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl">{{ $value }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </div>
             </div>
         </section>
 
-        {{-- Course topics --}}
-        <section id="kurzy" class="relative isolate scroll-mt-20 overflow-hidden bg-brand-950 py-24 text-white lg:py-32" aria-labelledby="kurzy-nadpis">
-            <div class="pointer-events-none absolute -top-72 -right-48 -z-10 size-[48rem] rounded-full border-[6rem] border-white/[0.03]" aria-hidden="true"></div>
-
-            <div class="mx-auto max-w-7xl px-5 sm:px-8">
-                <div class="reveal max-w-2xl">
-                    <h2 id="kurzy-nadpis" class="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{{ __('Aké kurzy u nás nájdete') }}</h2>
-                    <p class="mt-6 text-lg leading-8 text-brand-200">{{ __('Každá téma obsahuje výklad, študijné materiály a krátke testy s vysvetlením správnych odpovedí. Firemní školitelia si môžu vytvárať vlastné kurzy.') }}</p>
-                </div>
-
-                <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($topics as [$icon, $title, $text])
-                        <li class="reveal group relative overflow-hidden rounded-3xl bg-white/[0.06] p-7 ring-1 ring-white/10 transition duration-300 ring-inset hover:bg-white hover:text-brand-900">
-                            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-rose-600 transition duration-500 group-hover:scale-x-100" aria-hidden="true"></span>
-                            <div class="flex items-center justify-between">
-                                <span class="flex size-12 items-center justify-center rounded-2xl bg-accent/20 text-accent transition group-hover:bg-rose-600 group-hover:text-white"><x-icon :name="$icon" class="size-6" /></span>
-                                <span class="font-display text-4xl font-bold text-white/10 tabular-nums transition group-hover:text-brand-100" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                            </div>
-                            <h3 class="mt-8 text-lg font-bold">{{ __($title) }}</h3>
-                            <p class="mt-2 text-sm leading-6 text-brand-200 transition group-hover:text-slate-600">{{ __($text) }}</p>
-                        </li>
-                    @endforeach
-                </ul>
+        {{-- Course topics: light background, large dark text --}}
+        <section id="kurzy" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="kurzy-nadpis">
+            <div class="reveal mx-auto max-w-3xl text-center">
+                <h2 id="kurzy-nadpis" class="font-display text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Aké kurzy u nás nájdete') }}</h2>
+                <p class="mt-6 text-lg leading-8 text-slate-700">{{ __('Každá téma obsahuje výklad, študijné materiály a krátke testy s vysvetlením správnych odpovedí. Firemní školitelia si môžu vytvárať vlastné kurzy.') }}</p>
             </div>
+
+            <ul class="mt-14 grid gap-5 md:grid-cols-2">
+                @foreach ($topics as [$icon, $title, $text])
+                    <li class="reveal group flex gap-5 rounded-3xl border-2 border-brand-100 bg-white p-6 transition duration-300 hover:border-brand-600 hover:shadow-xl hover:shadow-brand-900/10 sm:gap-6 sm:p-8">
+                        <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-white transition group-hover:bg-rose-600 sm:size-16"><x-icon :name="$icon" class="size-7 sm:size-8" /></span>
+                        <div>
+                            <h3 class="font-display text-xl font-bold tracking-tight text-brand-900 sm:text-2xl">{{ __($title) }}</h3>
+                            <p class="mt-2 text-base leading-7 text-slate-700">{{ __($text) }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
         </section>
 
         {{-- How it works + features --}}
-        <section id="ako-to-funguje" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="postup-nadpis">
+        <section id="ako-to-funguje" class="mx-auto max-w-7xl scroll-mt-20 border-t border-brand-100 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="postup-nadpis">
             <h2 id="postup-nadpis" class="reveal font-display text-center text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Ako to funguje') }}</h2>
 
             <ol class="relative mt-16 grid gap-10 lg:grid-cols-4 lg:gap-6">
