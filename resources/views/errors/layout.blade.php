@@ -2,6 +2,7 @@
 <html lang="sk" class="h-full bg-slate-50">
 <head>
     <meta charset="utf-8">
+    <x-favicons />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $code }} · {{ config('app.name') }}</title>
     {{-- Self-contained styles: error pages must work even when the asset build is missing. --}}

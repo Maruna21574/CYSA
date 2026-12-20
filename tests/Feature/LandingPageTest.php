@@ -52,7 +52,7 @@ class LandingPageTest extends TestCase
         foreach (SiteContent::topics() as [$icon, $title]) {
             $url = route('site.topic', SiteContent::slug($title));
 
-            $this->get($url)->assertOk()->assertSee($title);
+            $this->get($url)->assertOk()->assertSee($title)->assertSeeInOrder(['Príklad z praxe', 'Varovné znaky', 'Čo urobiť', 'Časté otázky']);
             $sitemap->assertSee($url);
         }
 

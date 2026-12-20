@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ContactMessage;
 use App\Support\SiteContent;
+use App\Support\TopicGuides;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -35,7 +36,9 @@ class LandingController extends Controller
         [$about, $situations, $skills] = SiteContent::details()[$index];
         $others = array_values(array_filter($topics, fn (array $topic): bool => $topic[1] !== $title));
 
-        return view('site.topic', compact('icon', 'title', 'text', 'about', 'situations', 'skills', 'others'));
+        $guide = TopicGuides::for($slug);
+
+        return view('site.topic', compact('guide', 'icon', 'title', 'text', 'about', 'situations', 'skills', 'others'));
     }
 
     public function sitemap(): Response
