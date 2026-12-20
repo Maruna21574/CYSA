@@ -167,3 +167,8 @@ trix-editor {
 @keyframes reveal {
     from { opacity: 0; translate: 0 2.5rem; }
 }
+
+/* Keep the page still behind an open popup. */
+html:has(dialog[open]) {
+    overflow: hidden;
+}

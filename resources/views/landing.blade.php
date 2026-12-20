@@ -12,6 +12,50 @@
         ['bell', 'Kyberšikana', 'Ako ju rozpoznať, ako sa brániť a kde hľadať pomoc.'],
     ];
 
+    // Popup text for each topic, in the order of $topics: what it is, situations at work, what the employee learns.
+    $details = [
+        [
+            'Heslo je najčastejší kľúč k firemným systémom. Slabé alebo opakované heslo umožní útočníkovi prihlásiť sa bez toho, aby čokoľvek prelomil.',
+            ['Rovnaké heslo do e-mailu aj do súkromného e-shopu, z ktorého unikli údaje.', 'Heslo na papieriku pri monitore alebo v zdieľanej tabuľke.', 'Nečakaná výzva na potvrdenie prihlásenia v mobile.'],
+            ['Vytvoriť dlhé a jedinečné heslo.', 'Používať správcu hesiel.', 'Zapnúť viacfaktorové overenie a neschvaľovať cudzie výzvy.'],
+        ],
+        [
+            'Phishing je podvodná správa, ktorá sa tvári dôveryhodne a chce, aby ste klikli, zadali údaje, otvorili prílohu alebo zaplatili.',
+            ['E-mail „od banky“ o zablokovanom účte.', 'Faktúra s prílohou, ktorú nikto neobjednal.', 'SMS o doplatku za zásielku.'],
+            ['Skontrolovať doménu odosielateľa a skutočnú adresu odkazu.', 'Rozpoznať nátlak a nezvyčajné požiadavky.', 'Podozrivú správu nahlásiť, nie iba zmazať.'],
+        ],
+        [
+            'Sociálne inžinierstvo je manipulácia ľudí. Útočník nehľadá chybu v počítači, ale využije dôveru, strach, autoritu alebo ochotu pomôcť.',
+            ['Telefonát „z IT“, ktorý žiada heslo alebo vzdialený prístup.', 'Správa „od riaditeľa“ so žiadosťou o súrnu platbu.', 'Neznámy človek, ktorý sa nechá pustiť do kancelárie.'],
+            ['Overiť si totožnosť iným, známym kanálom.', 'Pokojne odmietnuť žiadosť, ktorá obchádza pravidlá.', 'Vedieť, komu pokus o manipuláciu oznámiť.'],
+        ],
+        [
+            'To, čo o sebe a o firme zverejníme, pomáha útočníkovi pripraviť presvedčivý podvod na mieru.',
+            ['Fotka z kancelárie, na ktorej vidno obrazovku alebo vstupnú kartu.', 'Verejný zoznam kolegov a ich pracovných pozícií.', 'Falošný profil, ktorý sa vydáva za kolegu alebo náborára.'],
+            ['Nastaviť si súkromie profilov.', 'Rozlíšiť, čo o práci nepatrí na internet.', 'Rozpoznať falošný profil a nahlásiť ho.'],
+        ],
+        [
+            'Zamestnanci denne pracujú s údajmi zákazníkov a kolegov. GDPR určuje, ako s nimi zaobchádzať, a chyba môže firmu stáť peniaze aj dôveru.',
+            ['E-mail so zoznamom klientov odoslaný nesprávnemu príjemcovi.', 'Dokumenty s osobnými údajmi voľne na stole alebo v tlačiarni.', 'Stratený notebook či USB kľúč.'],
+            ['Poznať, čo je osobný údaj.', 'Spracúvať len to, čo je na prácu potrebné.', 'Únik údajov bezodkladne ohlásiť zodpovednej osobe.'],
+        ],
+        [
+            'Malvér je škodlivý program. Ransomvér dokáže zašifrovať firemné súbory a zastaviť prevádzku.',
+            ['Príloha, ktorá žiada povoliť makrá.', 'Bezplatný program stiahnutý z neznámej stránky.', 'Vyskakovacie okno o „zavírenom počítači“.'],
+            ['Inštalovať len schválený softvér.', 'Rozpoznať nebezpečnú prílohu.', 'Pri podozrení odpojiť zariadenie od siete a volať IT.'],
+        ],
+        [
+            'Notebook a telefón sú vstupom do firmy aj mimo kancelárie. Treba ich chrániť doma, na cestách aj na verejnej sieti.',
+            ['Práca cez verejnú Wi-Fi v kaviarni alebo vo vlaku.', 'Odkladané aktualizácie.', 'Neuzamknutá obrazovka počas prestávky.'],
+            ['Aktualizovať a zálohovať.', 'Zamykať obrazovku a šifrovať zariadenie.', 'Bezpečne sa pripájať mimo firmy.'],
+        ],
+        [
+            'Obťažovanie, urážky a zastrašovanie cez internet sa týkajú aj pracovných kolektívov a poškodzujú ľudí aj atmosféru vo firme.',
+            ['Zosmiešňujúce správy o kolegovi v skupinovom chate.', 'Výhražné alebo urážlivé e-maily.', 'Zverejnenie fotky bez súhlasu.'],
+            ['Rozpoznať, kde končí žart a začína obťažovanie.', 'Uchovať dôkazy a nereagovať v afekte.', 'Vedieť, na koho sa vo firme obrátiť.'],
+        ],
+    ];
+
     $services = [
         ['building', 'Pre firmy', 'Správa organizácie', ['Oddelenia a zamestnanci na jednom mieste', 'Import zamestnancov z CSV', 'Prehľad výsledkov celej firmy', 'Bezpečné a v súlade s GDPR']],
         ['book', 'Pre školiteľov', 'Kurzy a testy', ['Kurzy, kapitoly a materiály', 'Testy so 6 typmi otázok', 'AI návrhy otázok z materiálov', 'Analytika a export výsledkov']],
@@ -261,12 +305,59 @@
 
             <ul class="mt-14 grid gap-5 md:grid-cols-2">
                 @foreach ($topics as [$icon, $title, $text])
-                    <li class="reveal group flex gap-5 rounded-3xl border-2 border-brand-100 bg-white p-6 transition duration-300 hover:border-brand-600 hover:shadow-xl hover:shadow-brand-900/10 sm:gap-6 sm:p-8">
+                    @php
+                        [$about, $situations, $skills] = $details[$loop->index];
+                    @endphp
+                    <li class="reveal group relative flex cursor-pointer gap-5 rounded-3xl border-2 border-brand-100 bg-white p-6 transition duration-300 hover:border-brand-600 hover:shadow-xl hover:shadow-brand-900/10 sm:gap-6 sm:p-8" x-data>
                         <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-white transition group-hover:bg-rose-600 sm:size-16"><x-icon :name="$icon" class="size-7 sm:size-8" /></span>
                         <div>
                             <h3 class="font-display text-xl font-bold tracking-tight text-brand-900 sm:text-2xl">{{ __($title) }}</h3>
                             <p class="mt-2 text-base leading-7 text-slate-700">{{ __($text) }}</p>
+                            <button type="button" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-rose-600 after:absolute after:inset-0 after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:outline-accent" @click="$refs.popup.showModal()" aria-haspopup="dialog">
+                                {{ __('Zobraziť detail') }}<x-icon name="chevron-right" class="size-4 transition group-hover:translate-x-1" />
+                            </button>
                         </div>
+
+                        <dialog x-ref="popup" class="m-auto max-h-[90dvh] w-[min(44rem,calc(100%-1.5rem))] cursor-auto overflow-y-auto rounded-3xl bg-white p-0 text-left text-slate-700 shadow-2xl backdrop:bg-brand-950/70 backdrop:backdrop-blur-sm"
+                                aria-labelledby="tema-{{ $loop->iteration }}" @click="$event.target === $el && $el.close()">
+                            <div class="sticky top-0 flex items-center justify-between gap-4 bg-linear-to-r from-brand-900 to-brand-600 px-6 py-5 text-white sm:px-8">
+                                <h3 id="tema-{{ $loop->iteration }}" class="font-display flex items-center gap-3 text-xl font-bold sm:text-2xl"><x-icon :name="$icon" class="size-7" />{{ __($title) }}</h3>
+                                <button type="button" class="rounded-full bg-white/15 p-2 transition hover:bg-white/30" @click="$refs.popup.close()">
+                                    <span class="sr-only">{{ __('Zavrieť') }}</span><x-icon name="x" class="size-5" />
+                                </button>
+                            </div>
+
+                            <div class="flex flex-col gap-6 px-6 py-6 sm:px-8">
+                                <p class="text-lg leading-8 text-brand-900">{{ __($about) }}</p>
+
+                                <div>
+                                    <h4 class="text-xs font-bold tracking-widest text-rose-600 uppercase">{{ __('Situácie z práce') }}</h4>
+                                    <ul class="mt-3 flex flex-col gap-2 leading-7">
+                                        @foreach ($situations as $situation)
+                                            <li class="flex items-start gap-3"><x-icon name="alert" class="mt-1.5 size-4 text-rose-600" />{{ __($situation) }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs font-bold tracking-widest text-rose-600 uppercase">{{ __('Čo sa zamestnanec naučí') }}</h4>
+                                    <ul class="mt-3 flex flex-col gap-2 leading-7">
+                                        @foreach ($skills as $skill)
+                                            <li class="flex items-start gap-3"><x-icon name="check" class="mt-1.5 size-4 text-brand-600" />{{ __($skill) }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+
+                                <div class="rounded-2xl bg-brand-50 p-5">
+                                    <h4 class="font-bold text-brand-900">{{ __('Ako sa na to zameriame') }}</h4>
+                                    <p class="mt-1 leading-7">{{ __('Krátky výklad na príkladoch z praxe, test s vysvetlením každej odpovede a porovnanie vstupného a výstupného výsledku, aby bolo vidieť posun.') }}</p>
+                                </div>
+
+                                <a href="#kontakt" @click="$refs.popup.close()" class="inline-flex items-center justify-center gap-2 self-start rounded-full bg-rose-600 px-6 py-3 font-semibold text-white transition hover:bg-rose-700">
+                                    {{ __('Mám záujem o túto tému') }}<x-icon name="chevron-right" class="size-5" />
+                                </a>
+                            </div>
+                        </dialog>
                     </li>
                 @endforeach
             </ul>

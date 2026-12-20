@@ -102,4 +102,12 @@ class LandingPageTest extends TestCase
             ->assertOk()
             ->assertSeeInOrder(['Spoznáte podvod?', 'Nahlásiť ako phishing', 'Ako to funguje', 'Časté otázky', 'Ako pridáme zamestnancov?']);
     }
+
+    public function test_every_course_topic_has_a_detail_popup(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertSame(8, substr_count($html, '<dialog '));
+        $this->assertSame(8, substr_count($html, 'Čo sa zamestnanec naučí'));
+    }
 }
