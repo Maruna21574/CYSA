@@ -40,7 +40,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ __('CYSA – online vzdelávacia platforma kybernetickej bezpečnosti pre firmy a organizácie. Kurzy, testy a certifikáty pre zamestnancov – phishing, heslá, GDPR a ďalšie základy.') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#081120">
+    <meta name="theme-color" content="#dce4f0">
     <title>{{ config('app.name') }} · {{ __('Kybernetická bezpečnosť pre firmy a organizácie') }}</title>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/hero.js'])
@@ -54,29 +54,29 @@
             x-init="scrolled = window.scrollY > 16"
             @scroll.window="scrolled = window.scrollY > 16"
             @keydown.escape.window="open = false"
-            :class="(scrolled || open) && 'bg-brand-950/90 backdrop-blur-md'">
+            :class="(scrolled || open) && 'bg-white/90 shadow-lg shadow-brand-900/5 backdrop-blur-md'">
         <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8" aria-label="{{ __('Hlavná navigácia') }}">
-            <a href="{{ route('home') }}" class="text-white"><x-logo class="h-6" /></a>
+            <a href="{{ route('home') }}" class="text-brand-600"><x-logo class="h-6" /></a>
 
-            <ul class="hidden items-center gap-9 text-sm font-medium text-slate-300 lg:flex">
+            <ul class="hidden items-center gap-9 text-sm font-semibold text-brand-800 lg:flex">
                 @foreach ($nav as $anchor => $label)
-                    <li><a href="#{{ $anchor }}" class="border-b border-transparent py-1 transition hover:border-accent hover:text-white">{{ __($label) }}</a></li>
+                    <li><a href="#{{ $anchor }}" class="border-b border-transparent py-1 transition hover:border-rose-600 hover:text-rose-600">{{ __($label) }}</a></li>
                 @endforeach
             </ul>
 
             <div class="flex items-center gap-3">
-                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="rounded-full bg-white/10 px-6 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition ring-inset hover:bg-white hover:text-brand-900">
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
                     {{ auth()->check() ? __('Do aplikácie') : __('Prihlásenie') }}
                 </a>
-                <button type="button" class="p-2 text-white lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
+                <button type="button" class="p-2 text-brand-900 lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
                     <span class="sr-only">{{ __('Menu') }}</span>
                     <x-icon name="menu" class="size-6" />
                 </button>
             </div>
         </nav>
 
-        <div id="mobile-menu" x-show="open" x-cloak x-transition class="border-t border-white/10 px-5 py-4 lg:hidden" @click="open = false">
-            <ul class="flex flex-col font-medium text-slate-200">
+        <div id="mobile-menu" x-show="open" x-cloak x-transition class="border-t border-brand-100 px-5 py-4 lg:hidden" @click="open = false">
+            <ul class="flex flex-col font-medium text-brand-900">
                 @foreach ($nav as $anchor => $label)
                     <li><a href="#{{ $anchor }}" class="block py-2.5">{{ __($label) }}</a></li>
                 @endforeach
@@ -87,7 +87,7 @@
 
     <main id="obsah">
         {{-- Hero --}}
-        <section class="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden bg-brand-950 pt-28 pb-20 text-white">
+        <section class="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-white pt-28 pb-20 text-brand-900">
             <canvas data-hero-canvas class="absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
 
             <div class="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
@@ -97,16 +97,16 @@
                         <span class="rise block [--delay:.22s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('bezpečnosť') }}</span> {{ __('pre') }}</span>
                         <span class="rise block [--delay:.34s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('firmy') }}</span></span>
                     </h1>
-                    <p class="rise mt-8 max-w-lg text-lg leading-8 text-slate-300 [--delay:.55s]">
-                        <strong class="font-semibold text-white">{{ __('Pre zamestnancov firiem a organizácií.') }}</strong>
+                    <p class="rise mt-8 max-w-lg text-lg leading-8 text-slate-700 [--delay:.55s]">
+                        <strong class="font-semibold text-brand-900">{{ __('Pre zamestnancov firiem a organizácií.') }}</strong>
                         {{ __('Online kurzy kybernetickej bezpečnosti, testy s okamžitým vyhodnotením a certifikáty o absolvovaní.') }}
                     </p>
                     <div class="rise mt-10 flex flex-col gap-3 sm:flex-row sm:items-center [--delay:.7s]">
-                        <a href="#kontakt" class="group inline-flex items-center justify-between gap-5 rounded-full bg-white py-2 pr-2 pl-7 font-semibold text-brand-900 shadow-[0_12px_40px_-8px_rgb(58_153_249/0.6)] transition hover:shadow-[0_16px_50px_-6px_rgb(58_153_249/0.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                        <a href="#kontakt" class="group inline-flex items-center justify-between gap-5 rounded-full bg-brand-600 py-2 pr-2 pl-7 font-semibold text-white shadow-xl shadow-brand-900/25 transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                             {{ __('Chcem ukážku') }}
-                            <span class="flex size-11 items-center justify-center rounded-full bg-accent text-white transition group-hover:translate-x-0.5 group-hover:bg-brand-600"><x-icon name="chevron-right" class="size-5" /></span>
+                            <span class="flex size-11 items-center justify-center rounded-full bg-rose-600 text-white transition group-hover:translate-x-0.5"><x-icon name="chevron-right" class="size-5" /></span>
                         </a>
-                        <a href="#kurzy" class="inline-flex min-h-15 items-center justify-center rounded-full px-7 font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm transition ring-inset hover:bg-white/10 hover:ring-white/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                        <a href="#kurzy" class="inline-flex min-h-15 items-center justify-center rounded-full bg-white px-7 font-semibold text-brand-900 ring-1 ring-brand-200 transition ring-inset hover:ring-2 hover:ring-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
                             {{ __('Pozrieť témy kurzov') }}
                         </a>
                     </div>
@@ -115,10 +115,10 @@
                 {{-- Animated example: the pointer heads for the button, the warning signs surface, the message is judged --}}
                 <div class="rise relative mx-auto w-full max-w-lg lg:col-span-6 [--delay:.4s]" role="img" aria-label="{{ __('Ukážka phishingového e-mailu s vyznačenými varovnými znakmi: podozrivý odosielateľ, nátlak a falošný odkaz.') }}">
                     <div aria-hidden="true">
-                        <div class="absolute inset-x-8 -top-4 h-24 rounded-3xl bg-white/10"></div>
+                        <div class="absolute inset-x-8 -top-4 h-24 rounded-3xl bg-white/70"></div>
                         <div class="absolute -inset-6 rounded-full bg-accent/20 blur-3xl"></div>
 
-                        <div class="relative overflow-hidden rounded-3xl bg-white text-slate-800 shadow-[0_50px_100px_-30px_rgb(0_0_0/0.8)]">
+                        <div class="relative overflow-hidden rounded-3xl bg-white text-slate-800 shadow-[0_40px_90px_-30px_rgb(13_27_50/0.45)] ring-1 ring-brand-100">
                             <div class="scanner pointer-events-none absolute inset-x-0 z-10 h-24 -translate-y-full border-b-2 border-accent bg-gradient-to-t from-accent/20 to-transparent"></div>
 
                             <div class="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-5 py-3">

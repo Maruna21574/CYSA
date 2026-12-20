@@ -45,13 +45,11 @@ if (canvas) {
     };
 
     const drawGrid = () => {
-        context.fillStyle = 'rgba(148, 163, 184, 0.16)';
-
         for (let x = cell; x < width; x += cell) {
             for (let y = cell; y < height; y += cell) {
                 const near = Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 220);
                 const size = 2 + near * 4;
-                context.fillStyle = near > 0 ? `rgba(58, 153, 249, ${0.2 + near * 0.8})` : 'rgba(148, 163, 184, 0.16)';
+                context.fillStyle = near > 0 ? `rgba(58, 153, 249, ${0.3 + near * 0.7})` : 'rgba(54, 90, 142, 0.2)';
                 context.fillRect(x - size / 2, y - size / 2, size, size);
             }
         }
@@ -62,7 +60,7 @@ if (canvas) {
         const y = pulse.horizontal ? pulse.line : pulse.position;
         const tailX = pulse.horizontal ? x - 90 : x;
         const tailY = pulse.horizontal ? y : y - 90;
-        const colour = pulse.threat ? '251, 86, 107' : '58, 153, 249';
+        const colour = pulse.threat ? '225, 29, 72' : '58, 153, 249';
         const fade = pulse.caught > 0 ? Math.max(0, 1 - pulse.caught / 1.6) : 1;
         const gradient = context.createLinearGradient(tailX, tailY, x, y);
 
