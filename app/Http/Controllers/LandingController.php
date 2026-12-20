@@ -59,7 +59,7 @@ class LandingController extends Controller
     public function sitemap(): Response
     {
         $urls = [
-            route('home'), route('site.services'), route('site.about'), route('site.courses'), route('site.how'), route('site.contact'),
+            route('home'), route('site.demo'), route('site.services'), route('site.about'), route('site.courses'), route('site.how'), route('site.contact'),
             ...array_map(fn (array $service): string => route('site.service', SiteContent::slug($service[1])), SiteContent::services()),
             ...array_map(fn (array $topic): string => route('site.topic', SiteContent::slug($topic[1])), SiteContent::topics()),
         ];

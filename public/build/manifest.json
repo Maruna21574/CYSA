@@ -100,7 +100,7 @@
     "src": "_instrument-sans-700-normal-DfAjL1vF.woff"
   },
   "resources/css/app.css": {
-    "file": "assets/app-C51D2Wb6.css",
+    "file": "assets/app-B3zKzcP7.css",
     "name": "app",
     "names": [
       "app.css"
@@ -112,6 +112,12 @@
     "file": "assets/app-JpxvgQR7.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/demo.js": {
+    "file": "assets/demo-B6LftvdQ.js",
+    "name": "demo",
+    "src": "resources/js/demo.js",
     "isEntry": true
   },
   "resources/js/editor.js": {

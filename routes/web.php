@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [LandingController::class, 'show'])->name('home');
 Route::view('/sluzby', 'site.services')->name('site.services');
 Route::get('/sluzby/{slug}', [LandingController::class, 'service'])->name('site.service');
+Route::view('/ukazka', 'site.demo')->name('site.demo');
 Route::view('/o-nas', 'site.about')->name('site.about');
 Route::view('/kurzy', 'site.courses')->name('site.courses');
 Route::get('/kurzy/{slug}', [LandingController::class, 'topic'])->name('site.topic');

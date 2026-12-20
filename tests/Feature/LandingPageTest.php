@@ -76,6 +76,19 @@ class LandingPageTest extends TestCase
         $this->get(route('site.service', 'neexistuje'))->assertNotFound();
     }
 
+    public function test_public_demo_shows_both_views_without_signing_in(): void
+    {
+        $this->get(route('site.demo'))
+            ->assertOk()
+            ->assertSee('Zamestnanec')
+            ->assertSee('Administrátor firmy')
+            ->assertSee('Phishing a podvodné správy', false);
+
+        $this->get(route('home'))->assertSee(route('site.demo'));
+        $this->get(route('sitemap'))->assertSee(route('site.demo'));
+        $this->assertGuest();
+    }
+
     public function test_signed_in_user_gets_link_to_the_app(): void
     {
         $this->actingAs(User::factory()->employee()->create())

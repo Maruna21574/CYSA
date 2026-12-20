@@ -15,8 +15,8 @@
             </p>
             <h1 class="rise font-display mt-5 text-4xl font-bold tracking-tight text-balance text-brand-900 sm:text-5xl lg:text-6xl">{{ $title }}</h1>
             <p class="rise mt-6 text-lg leading-8 text-slate-700 [--delay:.15s]">{{ $lead }}</p>
-            <a href="{{ route('site.contact') }}" class="rise group mt-8 inline-flex items-center gap-4 rounded-full bg-brand-600 py-2 pr-2 pl-7 font-semibold text-white shadow-xl shadow-brand-900/25 transition [--delay:.3s] hover:bg-brand-800">
-                {{ __('Chcem ukážku') }}
+            <a href="{{ route('site.demo') }}" class="rise group mt-8 inline-flex items-center gap-4 rounded-full bg-brand-600 py-2 pr-2 pl-7 font-semibold text-white shadow-xl shadow-brand-900/25 transition [--delay:.3s] hover:bg-brand-800">
+                {{ __('Vyskúšať ukážku') }}
                 <span class="flex size-11 items-center justify-center rounded-full bg-rose-600 transition group-hover:translate-x-0.5"><x-icon name="chevron-right" class="size-5" /></span>
             </a>
         </div>

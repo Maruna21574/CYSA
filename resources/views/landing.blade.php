@@ -18,8 +18,8 @@
                         {{ __('Online kurzy kybernetickej bezpečnosti, testy s okamžitým vyhodnotením a certifikáty o absolvovaní.') }}
                     </p>
                     <div class="rise mt-10 flex flex-col gap-3 sm:flex-row sm:items-center [--delay:.7s]">
-                        <a href="{{ route('site.contact') }}" class="group inline-flex items-center justify-between gap-5 rounded-full bg-brand-600 py-2 pr-2 pl-7 font-semibold text-white shadow-xl shadow-brand-900/25 transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                            {{ __('Chcem ukážku') }}
+                        <a href="{{ route('site.demo') }}" class="group inline-flex items-center justify-between gap-5 rounded-full bg-brand-600 py-2 pr-2 pl-7 font-semibold text-white shadow-xl shadow-brand-900/25 transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                            {{ __('Vyskúšať ukážku') }}
                             <span class="flex size-11 items-center justify-center rounded-full bg-rose-600 text-white transition group-hover:translate-x-0.5"><x-icon name="chevron-right" class="size-5" /></span>
                         </a>
                         <a href="{{ route('site.courses') }}" class="inline-flex min-h-15 items-center justify-center rounded-full bg-white px-7 font-semibold text-brand-900 ring-1 ring-brand-200 transition ring-inset hover:ring-2 hover:ring-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">

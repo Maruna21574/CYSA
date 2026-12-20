@@ -21,6 +21,7 @@
 <head>
     <meta charset="utf-8">
     <x-favicons />
+    @stack('head')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -48,7 +49,7 @@
     <nav class="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-brand-100 bg-white px-3 py-3 sm:gap-4 shadow-[0_14px_40px_-8px_rgb(13_27_50/0.28)] sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
         <a href="{{ route('home') }}" class="text-brand-600"><x-logo class="h-6" /></a>
 
-        <ul class="-my-3 hidden self-stretch text-sm font-semibold text-slate-700 lg:flex lg:gap-6">
+        <ul class="-my-3 hidden self-stretch text-sm font-semibold text-slate-700 lg:flex lg:gap-4 xl:gap-6">
             @foreach ($nav as $route => $label)
                 @if (isset($children[$route]))
                     {{-- Opens on hover with a mouse, on the arrow button by keyboard or touch. --}}
@@ -83,6 +84,7 @@
         </ul>
 
         <div class="flex items-center gap-2">
+            <a href="{{ route('site.demo') }}" class="hidden items-center rounded-lg border-2 border-rose-600 px-3.5 py-2 text-sm font-bold text-rose-600 transition hover:bg-rose-600 hover:text-white sm:inline-flex">{{ __('Vyskúšať') }}</a>
             <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
                 <x-icon :name="auth()->check() ? 'home' : 'lock'" class="size-4" />{{ auth()->check() ? __('Do aplikácie') : __('Prihlásenie') }}
             </a>
@@ -95,6 +97,7 @@
 
     <div id="mobile-menu" x-show="open" x-cloak x-transition class="mx-auto mt-2 max-h-[calc(100svh-7rem)] max-w-6xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-lg lg:hidden">
         <ul class="flex flex-col gap-1 font-semibold text-slate-700">
+            <li><a href="{{ route('site.demo') }}" class="mb-1 flex min-h-11 items-center justify-center rounded-lg bg-rose-600 px-3 font-bold text-white">{{ __('Vyskúšať ukážku') }}</a></li>
             @foreach ($nav as $route => $label)
                 <li x-data="{ sub: false }">
                     <div class="flex items-center gap-1">
