@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Enums\QuizStatus;
+use App\Models\Certificate;
 use App\Models\Chapter;
 use App\Models\Course;
-use App\Models\CourseProgress;
 use App\Models\MaterialProgress;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\User;
+use App\Services\Progress\CoursePath;
 use App\Services\Progress\ProgressService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -24,7 +25,7 @@ class LearningController extends Controller
 {
     public function __construct(private ProgressService $progress) {}
 
-    public function course(Request $request, Course $course): View
+    public function course(Request $request, Course $course, CoursePath $path): View
     {
         Gate::authorize('view', $course);
 
@@ -35,18 +36,14 @@ class LearningController extends Controller
             ->when(! $isPreview, fn ($query) => $query->where('is_published', true)),
         ]);
 
-        $completed = $this->progress->completedIds($user, $course);
-        $unlocked = $course->modules->flatMap->chapters
-            ->mapWithKeys(fn (Chapter $chapter): array => [$chapter->id => $this->progress->isUnlocked($user, $chapter->setRelation('course', $course))]);
+        $quizzes = $this->quizzes($course, $isPreview);
+        $bestResults = $this->bestResults($course, $user);
 
         return view('learning.course', [
             'course' => $course,
             'isPreview' => $isPreview,
-            'completed' => $completed,
-            'unlocked' => $unlocked,
-            'courseProgress' => CourseProgress::where('user_id', $user->id)->where('course_id', $course->id)->first(),
-            'quizzes' => $this->quizzes($course, $isPreview),
-            'bestResults' => $this->bestResults($course, $user),
+            'steps' => $path->steps($user, $course, $quizzes, $bestResults, $isPreview),
+            'certificate' => Certificate::where('user_id', $user->id)->where('course_id', $course->id)->whereNull('revoked_at')->first(),
             'announcements' => $course->announcements()->with('author:id,first_name,last_name')->latest()->limit(3)->get(),
         ]);
     }

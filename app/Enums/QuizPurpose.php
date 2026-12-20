@@ -22,6 +22,14 @@ enum QuizPurpose: string
         };
     }
 
+    /**
+     * Final tests make sense only after the lessons; practice and entry tests do not wait.
+     */
+    public function followsLessons(): bool
+    {
+        return in_array($this, [self::Graded, self::PostTest], true);
+    }
+
     public function isResearch(): bool
     {
         return in_array($this, [self::PreTest, self::PostTest], true);

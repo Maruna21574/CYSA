@@ -100,7 +100,7 @@
                         <span class="max-w-32 truncate sm:max-w-xs">{{ $next->title }}</span><x-icon name="chevron-right" class="size-4" />
                     </x-link-button>
                 @else
-                    <x-link-button variant="secondary" :href="route('courses.show', $course)">{{ __('Späť na prehľad kurzu') }}</x-link-button>
+                    <x-link-button :variant="$isCompleted ? 'primary' : 'secondary'" :href="route('courses.show', $course)">{{ $isCompleted ? __('Pokračovať na test') : __('Späť na prehľad kurzu') }}<x-icon name="chevron-right" class="size-4" /></x-link-button>
                 @endif
             </nav>
         </div>

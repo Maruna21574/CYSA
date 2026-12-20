@@ -39,6 +39,18 @@ class ProgressService
         return $this->completedIds($user, $course)->contains($chapters[$index - 1]->id);
     }
 
+    /**
+     * Must the employee still read something before the final test of a course taken in order?
+     */
+    public function hasLessonsLeft(User $user, Course $course): bool
+    {
+        if (! $course->sequential_chapters || $user->can('update', $course)) {
+            return false;
+        }
+
+        return $course->orderedChapters(publishedOnly: true)->pluck('id')->diff($this->completedIds($user, $course))->isNotEmpty();
+    }
+
     public function markStarted(User $user, Chapter $chapter): void
     {
         ChapterProgress::firstOrCreate(

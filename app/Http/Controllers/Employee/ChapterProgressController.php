@@ -28,6 +28,6 @@ class ChapterProgressController extends Controller
 
         return $next
             ? redirect()->route('chapters.show', [$course, $next])->with('success', __('Kapitola je dokončená. Pokračujte ďalšou.'))
-            : redirect()->route('courses.show', $course)->with('success', __('Dokončili ste poslednú kapitolu kurzu!'));
+            : redirect()->route('courses.show', $course)->with('success', __('Dokončili ste poslednú lekciu. Teraz pokračujte testom.'));
     }
 }

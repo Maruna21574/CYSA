@@ -2,12 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Enums\DepartmentRole;
 use App\Models\Chapter;
 use App\Models\Course;
+use App\Models\Department;
 use App\Models\Organization;
 use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\User;
+use App\Services\Quiz\AttemptService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -40,6 +43,31 @@ class CourseLibraryTest extends TestCase
         $this->assertSame(26, Chapter::count());
         Chapter::all()->each(fn (Chapter $chapter) => $this->assertGreaterThan(900, mb_strlen(strip_tags($chapter->content)), $chapter->title));
         Course::all()->each(fn (Course $course) => Storage::disk(config('cysa.materials.disk'))->assertExists((string) $course->cover_path));
+    }
+
+    public function test_final_test_opens_only_after_all_lessons_and_the_course_page_says_so(): void
+    {
+        $admin = User::factory()->organizationAdmin()->for(Organization::factory())->create();
+        $this->actingAs($admin)->post(route('trainer.library.store'));
+        $course = Course::where('slug', 'kniznica-hesla')->firstOrFail();
+        $quiz = $course->quizzes()->firstOrFail();
+        $employee = User::factory()->employee()->for($admin->organization)->create();
+        $department = Department::factory()->for($admin->organization)->create();
+        $department->members()->attach($employee->id, ['role' => DepartmentRole::Employee->value]);
+        $course->assignments()->create(['department_id' => $department->id]);
+        $attempts = app(AttemptService::class);
+
+        $this->actingAs($employee)->get(route('courses.show', $course))
+            ->assertSee('Spustiť kurz')
+            ->assertSee('Test sa odomkne po dokončení všetkých lekcií kurzu.');
+        $this->assertFalse($attempts->availability($quiz, $employee)->canStart);
+
+        foreach ($course->orderedChapters(publishedOnly: true) as $chapter) {
+            $this->post(route('employee.chapters.complete', [$course, $chapter]));
+        }
+
+        $this->assertTrue($attempts->availability($quiz, $employee)->canStart);
+        $this->get(route('courses.show', $course))->assertSee('Spustiť test');
     }
 
     public function test_every_library_question_has_a_correct_and_a_wrong_answer(): void

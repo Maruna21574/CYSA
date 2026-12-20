@@ -41,6 +41,7 @@ class AttemptService
             $quiz->available_from !== null && now()->lessThan($quiz->available_from) => __('Test bude dostupný od :date.', ['date' => $quiz->available_from->translatedFormat('j. n. Y H:i')]),
             $quiz->due_at !== null && now()->greaterThan($quiz->due_at) => __('Termín na vypracovanie testu uplynul.'),
             $left === 0 => __('Využili ste všetky pokusy.'),
+            $quiz->chapter === null && $quiz->purpose->followsLessons() && $this->progress->hasLessonsLeft($user, $quiz->course) => __('Test sa odomkne po dokončení všetkých lekcií kurzu.'),
             $quiz->chapter !== null && ! $this->progress->isUnlocked($user, $quiz->chapter) => __('Najprv dokončite predchádzajúcu kapitolu.'),
             default => null,
         };
