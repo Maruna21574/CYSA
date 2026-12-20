@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Mail\ContactMessage;
 use App\Models\User;
+use App\Support\SiteContent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -29,15 +30,33 @@ class LandingPageTest extends TestCase
         ];
     }
 
-    public function test_landing_page_is_public_and_has_all_sections(): void
+    public function test_every_public_page_has_its_own_title_and_one_main_heading(): void
     {
-        $response = $this->get(route('home'))->assertOk();
+        $titles = [];
 
-        foreach (['id="o-nas"', 'id="kurzy"', 'id="sluzby"', 'id="ako-to-funguje"', 'id="kontakt"'] as $anchor) {
-            $response->assertSee($anchor, false);
+        foreach (['home', 'site.services', 'site.about', 'site.courses', 'site.how', 'site.contact'] as $route) {
+            $html = $this->get(route($route))->assertOk()->assertSee(route('login'))->getContent();
+
+            $this->assertSame(1, substr_count($html, '<h1'), $route);
+            preg_match('/<title>(.*?)<\/title>/s', $html, $title);
+            $titles[] = $title[1];
         }
 
-        $response->assertSee('Phishing')->assertSee(route('login'));
+        $this->assertSame($titles, array_unique($titles));
+    }
+
+    public function test_every_course_topic_has_its_own_page_listed_in_the_sitemap(): void
+    {
+        $sitemap = $this->get(route('sitemap'))->assertOk()->assertHeader('Content-Type', 'application/xml');
+
+        foreach (SiteContent::topics() as [$icon, $title]) {
+            $url = route('site.topic', SiteContent::slug($title));
+
+            $this->get($url)->assertOk()->assertSee($title);
+            $sitemap->assertSee($url);
+        }
+
+        $this->get(route('site.topic', 'neexistuje'))->assertNotFound();
     }
 
     public function test_signed_in_user_gets_link_to_the_app(): void
@@ -54,7 +73,7 @@ class LandingPageTest extends TestCase
         config(['cysa.contact_email' => 'info@cysa.test']);
 
         $this->post(route('contact.store'), $this->message())
-            ->assertRedirect(route('home').'#kontakt')
+            ->assertRedirect(route('site.contact'))
             ->assertSessionHas('contact_sent');
 
         Mail::assertQueued(ContactMessage::class, fn (ContactMessage $mail) => $mail->hasTo('info@cysa.test')
@@ -115,12 +134,14 @@ class LandingPageTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSeeInOrder(['Spoznáte podvod?', 'Nahlásiť ako phishing', 'Ako to funguje', 'Časté otázky', 'Ako pridáme zamestnancov?']);
+            ->assertSeeInOrder(['Spoznáte podvod?', 'Nahlásiť ako phishing']);
+
+        $this->get(route('site.how'))->assertSeeInOrder(['Ako to funguje', 'Časté otázky', 'Ako pridáme zamestnancov?']);
     }
 
     public function test_every_course_topic_has_a_detail_popup(): void
     {
-        $html = $this->get(route('home'))->assertOk()->getContent();
+        $html = $this->get(route('site.courses'))->assertOk()->getContent();
 
         $this->assertSame(8, substr_count($html, '<dialog '));
         $this->assertSame(8, substr_count($html, 'Čo sa zamestnanec naučí'));

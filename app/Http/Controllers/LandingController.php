@@ -3,15 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Mail\ContactMessage;
+use App\Support\SiteContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
- * Public presentation page (about, course topics, services, contact).
+ * Public website: home page, course topic pages, contact form and sitemap.
  */
 class LandingController extends Controller
 {
@@ -19,7 +21,31 @@ class LandingController extends Controller
 
     public function show(): View
     {
-        return view('landing', ['subjects' => self::SUBJECTS]);
+        return view('landing');
+    }
+
+    public function topic(string $slug): View
+    {
+        $topics = SiteContent::topics();
+        $index = array_find_key($topics, fn (array $topic): bool => SiteContent::slug($topic[1]) === $slug);
+
+        abort_if($index === null, 404);
+
+        [$icon, $title, $text] = $topics[$index];
+        [$about, $situations, $skills] = SiteContent::details()[$index];
+        $others = array_values(array_filter($topics, fn (array $topic): bool => $topic[1] !== $title));
+
+        return view('site.topic', compact('icon', 'title', 'text', 'about', 'situations', 'skills', 'others'));
+    }
+
+    public function sitemap(): Response
+    {
+        $urls = [
+            route('home'), route('site.services'), route('site.about'), route('site.courses'), route('site.how'), route('site.contact'),
+            ...array_map(fn (array $topic): string => route('site.topic', SiteContent::slug($topic[1])), SiteContent::topics()),
+        ];
+
+        return response()->view('site.sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml');
     }
 
     public function contact(Request $request): RedirectResponse
@@ -61,9 +87,9 @@ class LandingController extends Controller
         return redirect()->to($this->formUrl($request))->with('contact_sent', true);
     }
 
-    /** The same form is on the landing page and on the access request page. */
+    /** The same form is on the contact page and on the access request page. */
     private function formUrl(Request $request): string
     {
-        return $request->input('source') === 'access' ? route('access.request') : route('home').'#kontakt';
+        return $request->input('source') === 'access' ? route('access.request') : route('site.contact');
     }
 }

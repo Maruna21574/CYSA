@@ -28,8 +28,15 @@ use App\Livewire\Auth\Login;
 use App\Livewire\Auth\ResetPassword;
 use Illuminate\Support\Facades\Route;
 
-// Public landing page (about, course topics, services, contact form).
+// Public website.
 Route::get('/', [LandingController::class, 'show'])->name('home');
+Route::view('/sluzby', 'site.services')->name('site.services');
+Route::view('/o-nas', 'site.about')->name('site.about');
+Route::view('/kurzy', 'site.courses')->name('site.courses');
+Route::get('/kurzy/{slug}', [LandingController::class, 'topic'])->name('site.topic');
+Route::view('/ako-to-funguje', 'site.how')->name('site.how');
+Route::view('/kontakt', 'site.contact')->name('site.contact');
+Route::get('/sitemap.xml', [LandingController::class, 'sitemap'])->name('sitemap');
 Route::view('/pristup', 'access-request')->name('access.request');
 Route::post('/kontakt', [LandingController::class, 'contact'])->middleware('throttle:5,10')->name('contact.store');
 
