@@ -95,4 +95,11 @@ class LandingPageTest extends TestCase
 
         $this->post(route('contact.store'), $this->message())->assertStatus(429);
     }
+
+    public function test_it_offers_the_phishing_exercise_and_answers_common_questions(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSeeInOrder(['Spoznáte podvod?', 'Je to podvod', 'Ako to funguje', 'Časté otázky', 'Ako pridáme zamestnancov?']);
+    }
 }

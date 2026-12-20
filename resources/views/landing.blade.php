@@ -272,6 +272,57 @@
             </ul>
         </section>
 
+        {{-- Try it: three messages to judge, answered entirely in the browser --}}
+        <section class="bg-[linear-gradient(to_bottom,white,var(--color-brand-50)_14rem,var(--color-brand-50)_calc(100%-14rem),white)] py-24 lg:py-32" aria-labelledby="test-nadpis">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8" x-data="{ done: 0, right: 0 }">
+                <div class="reveal mx-auto max-w-3xl text-center">
+                    <p class="inline-block rounded-full bg-rose-600 px-5 py-1.5 text-sm font-bold tracking-widest text-white uppercase">{{ __('Vyskúšajte si to') }}</p>
+                    <h2 id="test-nadpis" class="font-display mt-6 text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Spoznáte podvod?') }}</h2>
+                    <p class="mt-6 text-lg leading-8 text-slate-700">{{ __('Tri správy, aké môžu prísť do práce. Pri každej sa rozhodnite, či je to podvod.') }}</p>
+                </div>
+
+                <div class="mt-14 grid gap-5 lg:grid-cols-3">
+                    @foreach ([
+                        ['SMS', 'Kuriér', 'Vašu zásielku sa nepodarilo doručiť. Doplaťte 1,20 € na adrese http://kurier-doplatok.example, inak ju vrátime odosielateľovi.', true, 'Malý poplatok, časový nátlak a neznáma adresa. Cieľom sú údaje z vašej platobnej karty.'],
+                        ['E-mail', 'IT oddelenie', 'V piatok od 18:00 bude systém pre údržbu nedostupný. Nemusíte nič robiť.', false, 'Správa od vás nič nežiada: žiadny odkaz, heslo ani platbu. Ak máte pochybnosti, overte si ju u IT.'],
+                        ['Chat', 'Riaditeľ', 'Som na porade, nemôžem volať. Kúp hneď darčekové karty za 300 € a pošli mi kódy.', true, 'Nezvyčajná žiadosť, ponáhľanie a zákaz overenia. Zavolajte dotyčnému na známe číslo.'],
+                    ] as [$channel, $sender, $message, $scam, $why])
+                        <article class="reveal flex flex-col rounded-[2rem] bg-white p-7 shadow-xl shadow-brand-900/5 sm:p-8" x-data="{ picked: null }">
+                            <div class="flex items-center justify-between gap-3">
+                                <p class="font-display text-lg font-bold text-brand-900">{{ __($sender) }}</p>
+                                <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">{{ __($channel) }}</span>
+                            </div>
+                            <p class="mt-5 mb-6 rounded-2xl rounded-tl-sm bg-brand-50 p-5 leading-7 break-words text-slate-800">{{ __($message) }}</p>
+
+                            <div class="mt-auto grid grid-cols-2 gap-3" x-show="picked === null">
+                                <button type="button" class="rounded-full bg-rose-600 px-3 py-3 text-sm font-semibold text-white transition hover:bg-rose-700" @click="picked = true; done += 1; right += {{ $scam ? 1 : 0 }}">{{ __('Je to podvod') }}</button>
+                                <button type="button" class="rounded-full bg-brand-600 px-3 py-3 text-sm font-semibold text-white transition hover:bg-brand-800" @click="picked = false; done += 1; right += {{ $scam ? 0 : 1 }}">{{ __('Je v poriadku') }}</button>
+                            </div>
+
+                            <div class="mt-auto" role="status">
+                                <div x-show="picked !== null" x-cloak x-transition.duration.400ms
+                                     class="rounded-2xl border-2 p-5" :class="picked === {{ $scam ? 'true' : 'false' }} ? 'border-brand-600' : 'border-rose-600'">
+                                    <p class="font-bold text-brand-900" x-show="picked === {{ $scam ? 'true' : 'false' }}">{{ __('Správne!') }}</p>
+                                    <p class="font-bold text-rose-600" x-show="picked !== {{ $scam ? 'true' : 'false' }}">{{ $scam ? __('Pozor, toto bol podvod.') : __('Táto správa bola v poriadku.') }}</p>
+                                    <p class="mt-1 text-sm leading-6 text-slate-700">{{ __($why) }}</p>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                <div role="status">
+                    <div x-show="done === 3" x-cloak x-transition.duration.500ms class="mt-10 flex flex-col items-center gap-5 rounded-[2rem] bg-brand-600 p-8 text-center text-white sm:flex-row sm:justify-between sm:text-left">
+                        <p class="font-display text-2xl font-bold">{{ __('Váš výsledok:') }} <span x-text="right"></span> / 3</p>
+                        <a href="#kontakt" class="inline-flex items-center gap-3 rounded-full bg-rose-600 py-2 pr-2 pl-6 font-semibold transition hover:bg-rose-700">
+                            {{ __('Chcem školenie pre tím') }}
+                            <span class="flex size-9 items-center justify-center rounded-full bg-white text-rose-600"><x-icon name="chevron-right" class="size-5" /></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         {{-- How it works + features --}}
         <section id="ako-to-funguje" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="postup-nadpis">
             <h2 id="postup-nadpis" class="reveal font-display text-center text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Ako to funguje') }}</h2>
@@ -298,6 +349,29 @@
                         </li>
                     @endforeach
                 </ul>
+            </div>
+        </section>
+
+        {{-- Questions companies ask; native disclosure, no script needed --}}
+        <section class="mx-auto max-w-3xl px-5 pb-24 sm:px-8 lg:pb-32" aria-labelledby="otazky-nadpis">
+            <h2 id="otazky-nadpis" class="reveal font-display text-center text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl">{{ __('Časté otázky') }}</h2>
+
+            <div class="mt-10 flex flex-col gap-3">
+                @foreach ([
+                    ['Ako pridáme zamestnancov?', 'Administrátor firmy ich naimportuje zo súboru CSV alebo ich pozve e-mailom a zaradí do oddelení.'],
+                    ['Môžeme si vytvoriť vlastný kurz?', 'Áno. Školiteľ pripraví kapitoly, materiály a testy. AI mu vie z materiálov navrhnúť otázky, do testu sa dostanú až po jeho schválení.'],
+                    ['Ako zistíme, či sa ľudia niečo naučili?', 'Porovnáte vstupný a výstupný test. V analytike uvidíte úspešnosť podľa tém aj to, kto má kurz splnený.'],
+                    ['Dostanú účastníci certifikát?', 'Áno, vo formáte PDF s QR kódom, cez ktorý sa dá overiť jeho platnosť.'],
+                    ['Dá sa učiť aj z mobilu?', 'Áno, platforma funguje v prehliadači na počítači aj v telefóne.'],
+                ] as [$question, $answer])
+                    <details class="reveal group rounded-3xl border-2 border-brand-100 transition open:border-brand-600">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-lg font-bold text-brand-900 sm:px-7 [&::-webkit-details-marker]:hidden">
+                            {{ __($question) }}
+                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white transition group-open:rotate-90"><x-icon name="chevron-right" class="size-5" /></span>
+                        </summary>
+                        <p class="px-5 pb-6 leading-7 text-slate-700 sm:px-7">{{ __($answer) }}</p>
+                    </details>
+                @endforeach
             </div>
         </section>
 
