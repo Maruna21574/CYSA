@@ -32,6 +32,18 @@ Ohláste ju **okamžite**, aj večer a cez víkend. IT vie zariadenie zablokova�
 
 Zmazaný súbor sa dá často obnoviť. Staré notebooky, telefóny a disky odovzdajte IT na bezpečné vymazanie.
 
+## Ktoré údaje máte pri sebe
+
+Skúste si predstaviť, že vám práve zmizol telefón. Čo v ňom bolo? Pracovná pošta, kontakty zákazníkov, fotky dokumentov, prístup do banky, overovacia aplikácia. Táto predstava najlepšie ukáže, prečo sa oplatí zámok a rýchle nahlásenie.
+
+## USB disky a externé médiá
+
+Malé sa ľahko stratia. Ak musíte preniesť údaje, použite firemné úložisko. Ak je USB nevyhnutné, má byť šifrované, pochádzať od IT a po prenose vymazané.
+
+## Oprávnenia aplikácií
+
+Raz za čas otvorte nastavenia súkromia v telefóne a pozrite, ktoré aplikácie majú prístup k polohe, mikrofónu, fotoaparátu a kontaktom. Odoberte všetko, čo nedáva zmysel.
+
 ## Situácia z praxe
 
 Z auta na parkovisku zmizol ruksak s notebookom. Disk bol šifrovaný, obrazovka zamknutá a majiteľ to ohlásil do hodiny. Firma prišla o hardvér, nie o údaje.
@@ -45,6 +57,15 @@ Z auta na parkovisku zmizol ruksak s notebookom. Disk bol šifrovaný, obrazovka
 
 - Nenechávajte notebook viditeľne v aute.
 - Neodkladajte aktualizácie celé týždne.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** PIN na telefóne stačí mať štvorciferný typu 1234.\
+  Jednoduché kódy sa hádajú ako prvé. Použite dlhší.
+- **Fakt:** Šifrovaný disk chráni údaje aj po krádeži notebooku.\
+  Bez prihlásenia sa nedajú prečítať.
+- **Mýtus:** Stratu telefónu stačí nahlásiť ráno v pondelok.\
+  Každá hodina dáva nálezcovi viac času. Volajte hneď.
 
 ## Zamyslite sa
 
@@ -81,6 +102,18 @@ VPN šifruje spojenie medzi vaším zariadením a firmou, takže prevádzkovate�
 
 Vypnite Bluetooth a zdieľanie súborov, keď ich nepoužívate. Neprijímajte súbory ani párovanie od neznámych zariadení.
 
+## Falošné prístupové body
+
+Útočník si z notebooku alebo malej krabičky vytvorí sieť s názvom podobným hotelovej či letiskovej. Zariadenie sa k nej môže pripojiť aj samo, ak si „pamätá“ rovnaký názov. Staré siete preto z telefónu a notebooku občas vymažte.
+
+## Prihlasovacie portály
+
+Niektoré verejné siete si pred pripojením vypýtajú e-mail alebo registráciu. Nikdy tam nezadávajte heslo od pošty ani sociálnych sietí. Ak portál niečo také chce, odíďte z neho.
+
+## Inteligentné zariadenia doma
+
+Kamery, televízory, vysávače a žiarovky sú malé počítače, často so slabým zabezpečením. Zmeňte im predvolené heslá, aktualizujte ich a držte ich v oddelenej sieti od pracovného notebooku.
+
 ## Situácia z praxe
 
 Na home office mal zamestnanec router s heslom, ktoré bolo vytlačené na nálepke a nikdy sa nezmenilo. Poznali ho susedia aj bývalí spolubývajúci. Zmena hesla a aktualizácia zabrali pätnásť minút.
@@ -94,6 +127,15 @@ Na home office mal zamestnanec router s heslom, ktoré bolo vytlačené na nále
 
 - Neprihlasujte sa do banky cez neznámu sieť.
 - Neodklikávajte varovania o certifikáte.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Sieť chránená heslom v kaviarni je bezpečná.\
+  Heslo pozná každý hosť a neviete, kto sieť spravuje.
+- **Fakt:** Mobilný hotspot je na cestách zvyčajne bezpečnejší než verejná Wi-Fi.\
+  Sieť máte pod kontrolou vy.
+- **Mýtus:** VPN ma ochráni pred každým podvodom.\
+  VPN šifruje prenos, falošnú stránku ani škodlivý súbor neodhalí.
 
 ## Zamyslite sa
 
@@ -136,6 +178,18 @@ Odkaz na stretnutie nezverejňujte, používajte čakáreň a pred nahrávaním 
 
 Vezmite si len to, čo potrebujete. Pred cestou sa opýtajte IT na pravidlá a po návrate nahláste, ak zariadenie bolo mimo vášho dozoru.
 
+## Krátka kontrola pred odchodom
+
+Keď vstávate z vlaku, kaviarne či zasadačky, prejdite si v hlave: telefón, notebook, nabíjačka, dokumenty, USB. Veľa zariadení sa nestratí krádežou, ale obyčajným zabudnutím.
+
+## Videohovory bez nepríjemných prekvapení
+
+Pred zdieľaním obrazovky vypnite upozornenia a zdieľajte iba konkrétne okno, nie celú plochu. Skontrolujte, čo vidno za vami – tabuľa s plánmi prezradí viac než prezentácia.
+
+## Tlač mimo kancelárie
+
+V hoteli či copy centre zostávajú súbory v počítači a v pamäti tlačiarne. Citlivé dokumenty tam netlačte. Ak to inak nejde, po tlači súbor vymažte a výtlačky si hneď vezmite.
+
 ## Situácia z praxe
 
 Manažérka vo vlaku telefonovala o prepúšťaní a vyslovila dve mená. O tri rady ďalej sedel známy jedného z nich. Informácia bola vo firme skôr než vlak v cieli.
@@ -149,6 +203,15 @@ Manažérka vo vlaku telefonovala o prepúšťaní a vyslovila dve mená. O tri 
 
 - Nepožičiavajte si neznáme nabíjacie káble.
 - Nezdieľajte celé priečinky, keď stačí jeden súbor.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** V hotelovej izbe je notebook v bezpečí aj voľne na stole.\
+  Do izby má prístup personál a niekedy aj iní. Použite trezor alebo ho noste so sebou.
+- **Fakt:** Zdieľaný odkaz bez obmedzenia funguje, kým ho niekto nezruší.\
+  Nastavujte platnosť a konkrétnych príjemcov.
+- **Mýtus:** Verejný USB port je len na nabíjanie, nič sa nemôže stať.\
+  Cez USB sa dajú prenášať aj údaje.
 
 ## Zamyslite sa
 

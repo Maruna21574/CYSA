@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Moje výsledky')">
-    <x-page-header :title="__('Moje výsledky')" :description="__('História všetkých tvojich pokusov.')" />
+    <x-page-header :title="__('Moje výsledky')" :description="__('História všetkých vašich pokusov.')" />
 
     @if ($attempts->isEmpty())
         <x-empty-state icon="chart" :title="__('Zatiaľ žiadne výsledky')" :description="__('Po absolvovaní prvého testu tu uvidíš svoje výsledky.')" />

@@ -15,7 +15,7 @@ class CourseAssignedNotification extends CysaNotification
 
     public function body(): string
     {
-        return __('Bol ti priradený kurz „:title“.', ['title' => $this->course->title]);
+        return __('Bol vám priradený kurz „:title“.', ['title' => $this->course->title]);
     }
 
     public function url(): string

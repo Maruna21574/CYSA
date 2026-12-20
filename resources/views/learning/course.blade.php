@@ -30,7 +30,7 @@
                 @php $percent = (float) ($courseProgress?->percentage ?? 0); @endphp
                 <div class="mt-2">
                     <div class="mb-1 flex justify-between text-sm">
-                        <span class="font-medium text-slate-700">{{ __('Tvoj progres') }}</span>
+                        <span class="font-medium text-slate-700">{{ __('Váš progres') }}</span>
                         <span class="tabular-nums text-slate-600">{{ round($percent) }} %</span>
                     </div>
                     <div class="h-2.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow="{{ round($percent) }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Progres kurzu') }}">

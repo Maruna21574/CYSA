@@ -1,8 +1,8 @@
 <x-layouts::app :title="__('Moje kurzy')">
-    <x-page-header :title="__('Moje kurzy')" :description="__('Kurzy, ktoré ti priradil školiteľ.')" />
+    <x-page-header :title="__('Moje kurzy')" :description="__('Kurzy, ktoré vám priradil školiteľ.')" />
 
     @if ($courses->isEmpty())
-        <x-empty-state icon="book" :title="__('Zatiaľ nemáš priradené žiadne kurzy')" :description="__('Keď ti školiteľ priradí kurz, nájdeš ho tu.')" />
+        <x-empty-state icon="book" :title="__('Zatiaľ nemáš priradené žiadne kurzy')" :description="__('Keď vám školiteľ priradí kurz, nájdete ho tu.')" />
     @else
         <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             @foreach ($courses as $course)

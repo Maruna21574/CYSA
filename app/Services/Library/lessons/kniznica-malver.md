@@ -25,6 +25,20 @@ Vo firme prišiel e-mail „Životopis – reakcia na inzerát“. Príloha pož
 
 Ak by pracovník vtedy povedal „bol tam divný dokument“, IT malo dva týždne na zásah.
 
+## Ako prebieha útok ransomvérom
+
+1. **Vstup:** príloha, ukradnuté heslo alebo neopravená služba dostupná z internetu.
+2. **Prieskum:** útočník zisťuje, kde sú dôležité údaje a zálohy.
+3. **Posilnenie:** snaží sa získať administrátorské práva.
+4. **Krádež:** kopíruje údaje mimo firmy.
+5. **Zašifrovanie:** spustí ho často v noci alebo cez víkend.
+
+Medzi prvým a posledným krokom môžu uplynúť dni až týždne. To je okno, v ktorom sa dá útok zastaviť, ak si niekto všimne a nahlási neobvyklú vec.
+
+## Koho to zasiahne
+
+Ransomvér si nevyberá len veľké podniky. Malé a stredné firmy bývajú atraktívne, lebo majú slabšiu ochranu a výpadok si nemôžu dovoliť. Zastaví sa fakturácia, výroba, objednávky aj výplaty.
+
 ## Situácia z praxe
 
 Kolega potreboval upraviť PDF a stiahol si „bezplatný editor“ z prvého výsledku vo vyhľadávaní. Program fungoval, no na pozadí odoslal heslá uložené v prehliadači. O týždeň sa niekto prihlásil do firemného účtu z cudzej krajiny.
@@ -38,6 +52,15 @@ Kolega potreboval upraviť PDF a stiahol si „bezplatný editor“ z prvého v�
 
 - Nesťahujte programy z reklám vo vyhľadávači.
 - Neukladajte pracovné heslá do neschváleného prehliadača.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Malvér sa vždy prejaví hneď.\
+  Mnohé druhy pracujú nenápadne celé týždne.
+- **Fakt:** Útočníci pred zašifrovaním často údaje ukradnú.\
+  Aj so zálohami potom hrozia zverejnením.
+- **Mýtus:** Malé firmy nikoho nezaujímajú.\
+  Automatizované útoky zasahujú firmy všetkých veľkostí.
 
 ## Zamyslite sa
 
@@ -78,6 +101,18 @@ Ransomvér zašifruje všetko, k čomu sa dostane – aj pripojený záložný d
 
 Ukladajte pracovné súbory tam, kde ich firma zálohuje. Dokument uložený iba na ploche notebooku po útoku alebo krádeži nikto neobnoví.
 
+## Makrá a „povoliť obsah“
+
+Kancelárske dokumenty môžu obsahovať programy. Útočník dokument pripraví tak, aby vyzeral poškodený alebo rozmazaný, a text vás vyzve kliknúť na „Povoliť obsah“. Tým program spustíte vy. Legitímna faktúra ani objednávka nič také nepotrebujú.
+
+## Rozšírenia prehliadača
+
+Rozšírenie môže vidieť a meniť obsah stránok vrátane firemných systémov. Inštalujte len schválené a občas skontrolujte, či tam nepribudlo niečo neznáme.
+
+## Obnovu treba skúšať
+
+Firma, ktorá zálohuje, ale nikdy neobnovovala, nevie, či zálohy fungujú ani ako dlho obnova potrvá. Ak máte na starosti vlastné dáta, raz za čas skúste otvoriť súbor zo zálohy.
+
 ## Situácia z praxe
 
 Malá firma mala zálohu na disku, ktorý bol stále zapojený do servera. Ransomvér zašifroval obe naraz. Druhá firma mala kópiu odpojenú a o dva dni pracovala ďalej.
@@ -91,6 +126,15 @@ Malá firma mala zálohu na disku, ktorý bol stále zapojený do servera. Ranso
 
 - Nevypínajte antivírus, aby šla inštalácia.
 - Nenechávajte záložný disk trvalo pripojený.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Synchronizovaný priečinok v cloude je to isté čo záloha.\
+  Zašifrované alebo zmazané súbory sa zosynchronizujú tiež. Pomôže len história verzií alebo oddelená záloha.
+- **Fakt:** Aktualizácie zatvárajú známe bezpečnostné diery.\
+  Odkladaním zostávajú otvorené.
+- **Mýtus:** Dokument od známeho odosielateľa môžem bez obáv povoliť.\
+  Jeho účet mohol byť napadnutý.
 
 ## Zamyslite sa
 
@@ -132,6 +176,18 @@ Okno v prehliadači „Váš počítač je infikovaný, zavolajte na číslo“ 
 
 Ak malvér mohol kradnúť heslá, zmeňte ich z čistého zariadenia. Ak sa týkal osobných údajov, ide aj o porušenie podľa GDPR s lehotou na oznámenie.
 
+## Prečo nevypínať hneď
+
+Po vypnutí sa stratí obsah operačnej pamäte, kde môžu byť stopy útoku, niekedy aj údaje potrebné na dešifrovanie. Odpojením od siete zabránite šíreniu a dôkazy ostanú. Ak však IT povie počítač vypnúť, urobte to.
+
+## Čo bude nasledovať
+
+IT zariadenie preverí, prípadne preinštaluje, obnoví údaje zo záloh a zmení heslá. Môže to trvať dni. Medzitým nepoužívajte súkromné zariadenia a účty na náhradu bez dohody, aby sa problém nerozšíril inam.
+
+## Poučenie bez hľadania vinníka
+
+Po incidente sa oplatí prejsť, ako sa útočník dostal dnu a čo ho mohlo zastaviť skôr. Cieľom je upraviť postupy, nie zahanbiť človeka, ktorý klikol.
+
 ## Situácia z praxe
 
 Pracovníčke sa uprostred dňa začali premenúvať súbory. Vytiahla sieťový kábel a zavolala IT z mobilu. Zašifrovaný zostal jeden počítač, zdieľaný disk ostal nedotknutý.
@@ -145,6 +201,15 @@ Pracovníčke sa uprostred dňa začali premenúvať súbory. Vytiahla sieťový
 
 - Neplaťte výkupné na vlastnú päsť.
 - Neskúšajte súbory „opraviť“ programom z internetu.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Po zaplatení výkupného je vec vyriešená.\
+  Kľúč nemusí prísť, údaje môžu ostať u útočníka a ten sa môže vrátiť.
+- **Fakt:** Napadnutý počítač treba najprv odpojiť od siete.\
+  Zabráni sa šíreniu na ďalšie zariadenia.
+- **Mýtus:** Okno prehliadača s telefónnym číslom technickej podpory je skutočné varovanie.\
+  Ide o podvod, ktorý vás chce prinútiť zavolať.
 
 ## Zamyslite sa
 

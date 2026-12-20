@@ -9,7 +9,7 @@
 @endphp
 
 <article @class([
-    'rounded-xl border bg-white p-5 shadow-xs',
+    'rounded-3xl border-2 bg-white p-6 shadow-xs',
     'border-emerald-200' => $state === 'correct',
     'border-amber-200' => $state === 'partial',
     'border-red-200' => in_array($state, ['wrong', 'empty'], true),
@@ -43,7 +43,7 @@
                             @endif
                         </span>
                         <span class="flex-1">{{ $option['body'] }}</span>
-                        @if ($picked) <span class="text-xs font-medium">{{ __('tvoja odpoveď') }}</span> @endif
+                        @if ($picked) <span class="text-xs font-medium">{{ __('vaša odpoveď') }}</span> @endif
                     </li>
                 @endforeach
             </ul>
@@ -51,7 +51,7 @@
 
         @case(\App\Enums\QuestionType::ShortAnswer)
             <dl class="grid gap-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-4">
-                <dt class="text-slate-500">{{ __('Tvoja odpoveď:') }}</dt><dd class="font-medium">{{ $response['text'] ?? '—' }}</dd>
+                <dt class="text-slate-500">{{ __('Vaša odpoveď:') }}</dt><dd class="font-medium">{{ $response['text'] ?? '—' }}</dd>
                 <dt class="text-slate-500">{{ __('Správne:') }}</dt><dd>{{ collect($snapshot['options'])->pluck('body')->implode(', ') }}</dd>
             </dl>
             @break

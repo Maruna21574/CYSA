@@ -1,6 +1,6 @@
 <div>
     <h1 class="text-xl font-semibold text-slate-900">{{ __('Zabudnuté heslo') }}</h1>
-    <p class="mt-1 text-sm text-slate-600">{{ __('Zadaj e-mail svojho účtu a pošleme ti odkaz na nastavenie nového hesla.') }}</p>
+    <p class="mt-1 text-sm text-slate-600">{{ __('Zadajte e-mail svojho účtu a pošleme vám odkaz na nastavenie nového hesla.') }}</p>
 
     @if (session('status'))
         <div class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">

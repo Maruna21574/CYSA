@@ -21,6 +21,22 @@ Cieľom školenia nie je urobiť z vás odborníka na IT. Chceme, aby ste vedeli
 
 Nemusíte si pamätať všetky názvy útokov. Stačí jeden návyk, ktorý funguje takmer vždy:
 
+## Prečo sa školenie opakuje
+
+Útoky sa menia rýchlejšie než smernice. Pred pár rokmi sa podvodné e-maily poznali podľa zlej slovenčiny, dnes sú napísané bezchybne a k nim môže prísť telefonát s hlasom, ktorý znie povedome. Preto jedno školenie pri nástupe nestačí.
+
+Vedomosti, ktoré nepoužívate, rýchlo blednú. Krátke a pravidelné opakovanie funguje lepšie než dlhý kurz raz za rok. Ak si po pár mesiacoch prejdete aspoň lekcie o phishingu a heslách, udržíte si návyk pozrieť sa na správu dvakrát.
+
+## Čo čaká na vás v kurzoch
+
+- **Účty:** heslá, správca hesiel a viacfaktorové overenie.
+- **Podvody:** phishing, telefonáty, falošné faktúry a tlak na rýchle rozhodnutie.
+- **Údaje:** sociálne siete, GDPR a čo robiť pri úniku.
+- **Technika:** škodlivé programy, zálohy, práca z domu a na cestách.
+- **Ľudia:** obťažovanie v online prostredí a ako sa zastať kolegu.
+
+Každý kurz sa končí testom. Ak neprejdete, vráťte sa k lekciám, prečítajte si vysvetlenia a skúste to znova.
+
 ## Situácia z praxe
 
 Skladník si o školení myslel, že sa ho netýka, lebo celý deň pracuje s paletami a nie s počítačom. O týždeň mu prišla SMS o nedoručenej zásielke na služobný telefón, z ktorého sa prihlasuje aj do firemnej pošty. Vďaka prvej lekcii o phishingu na odkaz neklikol a správu preposlal IT.
@@ -34,6 +50,15 @@ Skladník si o školení myslel, že sa ho netýka, lebo celý deň pracuje s pa
 
 - Neodpisujte odpovede od kolegu.
 - Neklikajte ďalej bez čítania len preto, aby ste mali hotovo.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Kybernetická bezpečnosť je vec IT oddelenia.\
+  IT chráni systémy, ale na odkaz, telefonát či prílohu reagujete vy.
+- **Fakt:** Aj jeden opatrný zamestnanec môže zastaviť útok na celú firmu.\
+  Kto správu nahlási, umožní IT zablokovať ju skôr, než ju otvoria ostatní.
+- **Mýtus:** Zlý výsledok vstupného testu je problém.\
+  Vstupný test len ukazuje východiskový bod. Dôležité je, o koľko sa posuniete.
 
 ## Zamyslite sa
 
@@ -66,6 +91,20 @@ Bezpečnostný incident je udalosť, pri ktorej mohlo dôjsť k ohrozeniu údajo
 
 Niektoré organizácie majú podľa zákona o kybernetickej bezpečnosti povinnosť závažné incidenty hlásiť úradom a zamestnancov vzdelávať. Či sa to týka vašej firmy, vám povie zodpovedná osoba.
 
+## Čo sa stane po nahlásení
+
+Hlásenie neznamená vyšetrovanie vašej osoby. Zodpovedný človek najprv zistí, čo sa dá ešte zastaviť: zablokuje odosielateľa, zmení heslo, ukončí cudzie prihlásenia, skontroluje ďalšie schránky alebo požiada banku o zadržanie platby. Až potom sa hľadá príčina, aby sa to neopakovalo.
+
+## Ako napísať dobré hlásenie
+
+Stačí pár viet. Napríklad: „Dnes o 9:40 som na služobnom notebooku klikol na odkaz v e-maile o nedoručenej zásielke a zadal som heslo do pošty. Stránka sa potom nenačítala. E-mail preposielam ako prílohu.“
+
+Takáto správa odpovedá na všetko podstatné a ušetrí desiatky minút dopytovania. Ak si niečo nepamätáte, napíšte to. Presné „neviem“ je užitočnejšie než odhad.
+
+## Keď pošta nefunguje
+
+Pri niektorých útokoch nemôžete veriť počítaču ani e-mailu. Preto majte kontakt na IT aj mimo nich: v telefóne, na lístku v peňaženke alebo na nástenke.
+
 ## Situácia z praxe
 
 Recepčná si všimla, že z jej schránky odišli správy, ktoré nepísala. Najprv chcela počkať, či sa to zopakuje. Nakoniec zavolala IT ešte v to dopoludnie. Útočník mal nastavené preposielanie pošty, ktoré IT zrušilo skôr, než prišli mzdové podklady.
@@ -79,6 +118,15 @@ Recepčná si všimla, že z jej schránky odišli správy, ktoré nepísala. Na
 
 - Nevyšetrujte incident sami.
 - Nemažte správy ani súbory, ktoré s ním súvisia.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Ak sa nič viditeľné nestalo, netreba nič hlásiť.\
+  Ukradnuté heslo sa často zneužije až o niekoľko dní, bez akéhokoľvek príznaku.
+- **Fakt:** Hlásiť treba aj pokus, na ktorý ste nenaleteli.\
+  Rovnakú správu pravdepodobne dostali aj kolegovia.
+- **Mýtus:** Kto nahlási vlastnú chybu, pridáva si problémy.\
+  Rýchle nahlásenie škodu znižuje. Problémy narastajú pri mlčaní.
 
 ## Zamyslite sa
 

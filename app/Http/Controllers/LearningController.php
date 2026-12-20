@@ -59,7 +59,7 @@ class LearningController extends Controller
         $isPreview = $user->can('update', $course);
 
         if (! $this->progress->isUnlocked($user, $chapter)) {
-            return redirect()->route('courses.show', $course)->with('error', __('Najprv dokonči predchádzajúcu kapitolu.'));
+            return redirect()->route('courses.show', $course)->with('error', __('Najprv dokončite predchádzajúcu kapitolu.'));
         }
 
         if (! $isPreview) {
@@ -81,8 +81,10 @@ class LearningController extends Controller
             'next' => $chapters[$index + 1] ?? null,
             'position' => $index + 1,
             'total' => $chapters->count(),
+            'chapters' => $chapters,
+            'completedIds' => $completedIds = $this->progress->completedIds($user, $course),
             'isPreview' => $isPreview,
-            'isCompleted' => $this->progress->completedIds($user, $course)->contains($chapter->id),
+            'isCompleted' => $completedIds->contains($chapter->id),
             'materialProgresses' => $materialProgresses,
             'allRequiredMaterialsRead' => $isPreview || $this->progress->allRequiredMaterialsRead($user, $chapter),
             'quizzes' => $this->quizzes($course, $isPreview)->where('chapter_id', $chapter->id),

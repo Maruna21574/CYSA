@@ -29,6 +29,16 @@ Prísnejšie sa chránia údaje o zdraví, rasovom alebo etnickom pôvode, polit
 
 Zber, zápis, prezeranie, úprava, posielanie, ukladanie aj mazanie. Aj keď si údaje „iba pozriete“, spracúvate ich. Nahliadať do nich smiete len vtedy, keď to potrebujete na svoju prácu.
 
+## Na akom základe smie firma údaje spracúvať
+
+Každé spracúvanie potrebuje právny základ. Nariadenie ich uvádza šesť: súhlas, plnenie zmluvy, zákonná povinnosť, ochrana životne dôležitých záujmov, verejný záujem a oprávnený záujem.
+
+Súhlas teda nie je jediná ani vždy správna cesta. Mzdy firma spracúva pre zmluvu a zákon, nie preto, že zamestnanec „súhlasil“. Kde sa súhlas používa, musí byť dobrovoľný, konkrétny a dá sa odvolať rovnako ľahko, ako bol daný.
+
+## Anonymizácia a pseudonymizácia
+
+Ak z údajov odstránite meno a nahradíte ho číslom, ale prevodnú tabuľku máte uloženú, ide o **pseudonymizáciu** a údaje sú stále osobné. **Anonymné** sú až vtedy, keď človeka nemožno identifikovať ani s dodatočnými informáciami. Pri malom tíme to býva ťažké: vek, pozícia a oddelenie spolu často prezradia konkrétnu osobu.
+
 ## Situácia z praxe
 
 Majster mal v telefóne fotku rozpisu zmien so zdravotnými poznámkami: kto je na PN a kto na vyšetrení. Poslal ju do súkromnej skupiny. Osobné údaje o zdraví sa tak dostali k ľuďom, ktorí ich nepotrebovali.
@@ -42,6 +52,15 @@ Majster mal v telefóne fotku rozpisu zmien so zdravotnými poznámkami: kto je 
 
 - Nefoťte dokumenty s údajmi súkromným telefónom.
 - Nevyhľadávajte v systéme známych zo zvedavosti.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** GDPR sa týka len veľkých firiem.\
+  Platí pre každého, kto v rámci činnosti spracúva osobné údaje.
+- **Fakt:** Pracovný e-mail s menom a priezviskom je osobný údaj.\
+  Identifikuje konkrétnu fyzickú osobu.
+- **Mýtus:** Na každé spracúvanie treba súhlas.\
+  Súhlas je len jeden zo šiestich právnych základov.
 
 ## Zamyslite sa
 
@@ -77,6 +96,18 @@ Nariadenie stojí na niekoľkých zásadách. Keď ich poznáte, väčšinu situ
 
 **Tlač a papier.** Vytlačené dokumenty nenechávajte ležať, na vyradenie použite skartovačku.
 
+## Ochrana už pri návrhu
+
+Keď pripravujete nový formulár, tabuľku alebo aplikáciu, opýtajte sa vopred: ktoré polia naozaj potrebujeme, kto ich uvidí, ako dlho zostanú a ako sa zmažú. Opraviť to neskôr je drahšie.
+
+## Prístup podľa potreby
+
+To, že vám systém niečo dovolí otvoriť, neznamená, že to smiete. Prezeranie údajov kolegu, suseda alebo známej osobnosti zo zvedavosti je porušenie, ktoré systémy zvyčajne zaznamenávajú.
+
+## Dodávatelia
+
+Skôr než odovzdáte údaje externej firme alebo novej online službe, musí byť uzavretá zmluva o spracúvaní a preverené, kde sa údaje ukladajú. Bezplatný nástroj „na vyskúšanie“ s reálnymi údajmi zákazníkov je bežná a zbytočná chyba. Na skúšanie použite vymyslené údaje.
+
 ## Situácia z praxe
 
 Marketing chcel poslať pozvánku na akciu a vložil dvesto adries do poľa „Komu“. Každý zákazník tak uvidel všetkých ostatných. Nešlo o hackera, iba o jedno nesprávne pole – a napriek tomu o porušenie ochrany údajov.
@@ -90,6 +121,15 @@ Marketing chcel poslať pozvánku na akciu a vložil dvesto adries do poľa „K
 
 - Nevytvárajte si vlastné kópie databáz „pre istotu“.
 - Nezbierajte údaje, na ktoré nemáte účel.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Keď mám prístup do systému, môžem si pozrieť čokoľvek.\
+  Prístup je viazaný na pracovný účel.
+- **Fakt:** Na testovanie nového nástroja sa majú používať vymyslené údaje.\
+  Reálne údaje by sa mohli dostať mimo kontroly firmy.
+- **Mýtus:** Údaje je najlepšie uchovávať navždy, čo keby sa hodili.\
+  Po splnení účelu a zákonných lehôt sa majú zmazať.
 
 ## Zamyslite sa
 
@@ -132,6 +172,18 @@ Pred poskytnutím údajov si overte, že žiadateľ je naozaj tým, za koho sa v
 
 Za porušenie GDPR môžu pokuty dosiahnuť až 20 miliónov eur alebo 4 % celosvetového ročného obratu. Pre menšiu firmu býva rovnako bolestivá strata dôvery zákazníkov.
 
+## Ako sa posudzuje riziko
+
+Zodpovedná osoba zvažuje, o aké údaje ide, koľkých ľudí sa to týka, kto sa k nim dostal a čo im hrozí: finančná škoda, zneužitie identity, diskriminácia, hanba. Zoznam pracovných e-mailov poslaný partnerovi, ktorý ho hneď zmazal, je iný prípad než uniknuté zdravotné záznamy.
+
+## Všetko sa zapisuje
+
+Firma musí viesť záznam o každom porušení, aj o tom, ktoré úradu neoznámila, vrátane toho, prečo sa tak rozhodla. Vaše presné hlásenie je základom tohto záznamu.
+
+## Žiadosť o prístup k údajom v praxi
+
+Zákazník napíše: „Chcem vedieť, čo o mne máte.“ Neposielajte hneď to, čo nájdete vo svojej schránke. Žiadosť odovzdajte zodpovednej osobe, ktorá overí totožnosť, pozbiera údaje zo všetkých systémov a dbá, aby odpoveď neobsahovala údaje iných ľudí.
+
 ## Situácia z praxe
 
 Zamestnanec zabudol vo vlaku zložku so zmluvami. Hanbil sa a päť dní dúfal, že sa nájde. Keď to napokon povedal, lehota na oznámenie bola dávno preč a firma nemohla ľudí včas upozorniť.
@@ -145,6 +197,15 @@ Zamestnanec zabudol vo vlaku zložku so zmluvami. Hanbil sa a päť dní dúfal,
 
 - Neposudzujte sami, či je to dosť vážne.
 - Neposkytujte údaje bez overenia žiadateľa.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Porušením je len útok hackera.\
+  Patrí sem aj stratený dokument či e-mail nesprávnemu príjemcovi.
+- **Fakt:** Lehota 72 hodín plynie aj cez víkend.\
+  Preto incident hláste okamžite.
+- **Mýtus:** Žiadosť o údaje musí byť na predpísanom formulári.\
+  Platí aj ústna či bežná e-mailová žiadosť.
 
 ## Zamyslite sa
 

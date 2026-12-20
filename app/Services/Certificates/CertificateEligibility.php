@@ -36,13 +36,13 @@ class CertificateEligibility
 
         foreach ($requiredChapters as $id => $title) {
             if (! in_array($id, $completedChapterIds, true)) {
-                $missing[] = __('Dokonči kapitolu „:title“.', ['title' => $title]);
+                $missing[] = __('Dokončite kapitolu „:title“.', ['title' => $title]);
             }
         }
 
         foreach ($requiredQuizzes as $id => $title) {
             if (! ($bestResults[$id]['passed'] ?? false)) {
-                $missing[] = __('Úspešne absolvuj test „:title“.', ['title' => $title]);
+                $missing[] = __('Úspešne absolvujte test „:title“.', ['title' => $title]);
             }
         }
 
@@ -50,7 +50,7 @@ class CertificateEligibility
         $final = $percentages === [] ? null : round(array_sum($percentages) / count($percentages), 2);
 
         if ($final !== null && $final < $minPercentage) {
-            $missing[] = __('Dosiahni priemernú úspešnosť aspoň :min % (teraz :current %).', [
+            $missing[] = __('Dosiahnite priemernú úspešnosť aspoň :min % (teraz :current %).', [
                 'min' => $minPercentage,
                 'current' => rtrim(rtrim(number_format($final, 1, ',', ''), '0'), ','),
             ]);

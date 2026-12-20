@@ -27,6 +27,22 @@ Všetko, čo o vás a o firme dohľadá cudzí človek na internete, je vaša di
 
 Zmazaný príspevok mohol niekto uložiť, preposlať alebo odfotiť. Pred zverejnením počítajte s tým, že ho môže vidieť zákazník, zamestnávateľ aj útočník – a to aj o niekoľko rokov.
 
+## Tri vrstvy stopy
+
+- **Aktívna:** príspevky, komentáre, recenzie a profily, ktoré ste vytvorili.
+- **Pasívna:** údaje, ktoré vznikajú pri používaní služieb, napríklad poloha či história.
+- **Cudzia:** fotky, zmienky a zoznamy, ktoré o vás zverejnili iní.
+
+Nad prvou máte kontrolu, druhú ovplyvníte nastaveniami a o odstránenie tretej môžete požiadať autora alebo prevádzkovateľa.
+
+## Pracovné inzeráty a profily
+
+Aj firma zanecháva stopu. Inzerát, ktorý vymenúva presné systémy a verzie, útočníkovi napovie, na čo sa zamerať. Profil, v ktorom píšete, že schvaľujete platby do veľkých súm, z vás robí cieľ. Uvádzajte, čo ste dosiahli, nie k čomu presne máte prístup.
+
+## Upratovanie raz za rok
+
+Zrušte účty, ktoré nepoužívate. Opustené profily majú stará heslá, nikto ich nesleduje a po úniku ich možno zneužiť vo vašom mene.
+
 ## Situácia z praxe
 
 Vedúci tímu zverejnil, že odlieta na týždňovú konferenciu. V ten istý deň dostala jeho kolegyňa správu z neznámej schránky s jeho menom: „Som na konferencii, nestíham volať, pošli mi prosím zoznam zákazníkov.“ Príbeh sedel presne preto, že bol verejný.
@@ -40,6 +56,15 @@ Vedúci tímu zverejnil, že odlieta na týždňovú konferenciu. V ten istý de
 
 - Nezverejňujte tvar firemných prihlasovacích údajov.
 - Neodpovedajte na bezpečnostné otázky podľa pravdy, ktorú máte na profile.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Keď nič nezverejňujem, nemám digitálnu stopu.\
+  Informácie o vás zverejňujú aj iní a vznikajú pri používaní služieb.
+- **Fakt:** Verejné informácie pomáhajú útočníkovi napísať dôveryhodnú správu.\
+  Čím viac vie, tým presvedčivejší príbeh.
+- **Mýtus:** Zmazaním príspevku sa z internetu úplne stratí.\
+  Mohol byť uložený, zdieľaný alebo archivovaný.
 
 ## Zamyslite sa
 
@@ -80,6 +105,18 @@ Uzavretá skupina nie je trezor. Člen môže urobiť snímku obrazovky, účet 
 - Mám súhlas ľudí na fotke?
 - Mohol by to niekto použiť v podvodnej správe?
 
+## Hovorím za seba alebo za firmu?
+
+Kto má v profile uvedeného zamestnávateľa, toho komentáre si ľudia spájajú s firmou. Ostrá poznámka o zákazníkovi či konkurencii sa môže šíriť ďalej než ste čakali. Ak sa vás novinár alebo nahnevaný zákazník pýta na firemnú vec, odovzdajte ho človeku, ktorý má komunikáciu na starosti.
+
+## Skryté údaje v súboroch
+
+Fotografia môže niesť údaje o mieste a čase vzniku, dokument meno autora a históriu úprav. Väčšina sietí ich odstraňuje, no pri posielaní súborov e-mailom alebo cez úložisko to neplatí. Pred zverejnením dokumentu navonok požiadajte o jeho vyčistenie alebo ho exportujte do PDF a skontrolujte.
+
+## Recenzie a ankety
+
+„Aké bolo vaše prvé auto?“ či „Zistite svoje krycie meno podľa dátumu narodenia“ vyzerajú ako zábava, no zbierajú odpovede na bezpečnostné otázky.
+
 ## Situácia z praxe
 
 Na fotke z firemnej oslavy bol v pozadí monitor s otvorenou tabuľkou zákazníkov. Po priblížení sa dali prečítať mená aj sumy. Fotku zdieľali desiatky ľudí skôr, než si to niekto všimol.
@@ -93,6 +130,15 @@ Na fotke z firemnej oslavy bol v pozadí monitor s otvorenou tabuľkou zákazní
 
 - Nefoťte karty, preukazy ani štítky zásielok.
 - Neriešte pracovné spory verejne.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** V uzavretej skupine môžem písať o práci čokoľvek.\
+  Členovia môžu obsah kopírovať a účet môže ovládnuť cudzí človek.
+- **Fakt:** Zábavné kvízy na sieťach môžu zbierať údaje na obnovenie hesla.\
+  Odpovede často zodpovedajú bezpečnostným otázkam.
+- **Mýtus:** Fotka kancelárie je neškodná.\
+  V pozadí bývajú obrazovky, nástenky a vstupné karty.
 
 ## Zamyslite sa
 
@@ -133,6 +179,21 @@ Varovné znaky:
 
 Zmeňte heslo, odhláste všetky zariadenia, upozornite kontakty, profil nahláste prevádzkovateľovi siete. Ak sa zneužíva meno firmy, informujte zodpovednú osobu.
 
+## Prepojené aplikácie
+
+„Prihláste sa cez svoj účet“ je pohodlné, ale aplikácia tým môže získať prístup ku kontaktom, správam alebo možnosti zverejňovať vo vašom mene. Raz za čas si prejdite zoznam povolení a odstráňte všetko, čo nepoznáte alebo nepotrebujete. Zmena hesla tieto povolenia nemusí zrušiť.
+
+## Ako si overiť profil
+
+- vyhľadajte fotku cez spätné vyhľadávanie obrázkov,
+- skontrolujte, od kedy účet existuje a čo zverejnil,
+- opýtajte sa spoločného kontaktu, či ho naozaj pozná,
+- firmu kontaktujte cez údaje z jej oficiálnej stránky.
+
+## Falošný profil vo vašom mene
+
+Upozornite svoje kontakty, profil nahláste prevádzkovateľovi a odložte si snímky. Ak žiada peniaze alebo poškodzuje vašu povesť, obráťte sa na políciu.
+
 ## Situácia z praxe
 
 Programátorovi napísala „náborárka“ so skvelou ponukou a poslala test v priloženom súbore. Profil existoval dva týždne a firma, ktorú uvádzal, o takej osobe nevedela. Súbor neotvoril a profil nahlásil.
@@ -146,6 +207,15 @@ Programátorovi napísala „náborárka“ so skvelou ponukou a poslala test v 
 
 - Neinštalujte nič, čo vám pošle nový kontakt.
 - Neposielajte overovacie kódy.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Kto má so mnou spoločné kontakty, je dôveryhodný.\
+  Ľudia prijímajú žiadosti ľahkomyseľne, aj od falošných účtov.
+- **Fakt:** Aplikácia s prístupom k účtu môže fungovať aj po zmene hesla.\
+  Povolenie treba výslovne zrušiť.
+- **Mýtus:** Overovací kód môžem poslať priateľovi, keď oň prosí.\
+  Jeho účet je pravdepodobne ukradnutý a kód prevezme ten váš.
 
 ## Zamyslite sa
 

@@ -2,7 +2,7 @@
     <x-page-header :title="__('Moje certifikáty')" :description="__('Certifikát získaš automaticky po splnení podmienok kurzu.')" />
 
     @if ($certificates->isEmpty() && $inProgress->isEmpty())
-        <x-empty-state icon="badge" :title="__('Zatiaľ nemáš žiadne certifikáty')" :description="__('Tvoje kurzy zatiaľ nevydávajú certifikát.')" />
+        <x-empty-state icon="badge" :title="__('Zatiaľ nemáš žiadne certifikáty')" :description="__('Vaše kurzy zatiaľ nevydávajú certifikát.')" />
     @endif
 
     @if ($certificates->isNotEmpty())
@@ -24,7 +24,7 @@
     @endif
 
     @if ($inProgress->isNotEmpty())
-        <h2 class="mb-3 text-lg font-semibold text-slate-900">{{ __('Čo ti chýba k certifikátu') }}</h2>
+        <h2 class="mb-3 text-lg font-semibold text-slate-900">{{ __('Čo vám chýba k certifikátu') }}</h2>
         <div class="flex flex-col gap-4">
             @foreach ($inProgress as $item)
                 <x-card :title="$item['course']->title">

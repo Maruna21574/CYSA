@@ -89,7 +89,7 @@
 
                                 return true;
                             } catch (error) {
-                                this.error = @js(__('Nepodarilo sa uložiť priebeh čítania. Skús to znova.'));
+                                this.error = @js(__('Nepodarilo sa uložiť priebeh čítania. Skúste to znova.'));
 
                                 return false;
                             } finally {
@@ -132,7 +132,7 @@
                     </p>
                     <p x-show="error" x-text="error" class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert"></p>
                     <p x-show="! completed && ! error" class="mt-3 text-xs text-slate-500">
-                        {{ $isPreview ? __('Náhľad PDF pre školiteľa.') : __('Prejdi každú stranu pomocou tlačidla Ďalšia strana. Kapitolu bude možné dokončiť až po prečítaní celého PDF.') }}
+                        {{ $isPreview ? __('Náhľad PDF pre školiteľa.') : __('Prejdite každú stranu pomocou tlačidla Ďalšia strana. Kapitolu bude možné dokončiť až po prečítaní celého PDF.') }}
                     </p>
                 </div>
             @else

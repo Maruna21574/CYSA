@@ -24,7 +24,7 @@ class MaterialProgressController extends Controller
             'user_id' => $request->user()->id,
             'material_id' => $material->id,
         ]);
-        abort_if($page > max(1, (int) $progress->current_page + 1), 422, __('Prejdi strany postupne od začiatku.'));
+        abort_if($page > max(1, (int) $progress->current_page + 1), 422, __('Prejdite strany postupne od začiatku.'));
         $progress->page_count = $material->pageCount();
         $progress->current_page = max((int) $progress->current_page, $page);
         $progress->completed_at = $progress->current_page >= $progress->page_count

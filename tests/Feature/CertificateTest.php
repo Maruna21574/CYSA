@@ -179,7 +179,7 @@ class CertificateTest extends TestCase
 
     public function test_certificate_pages_render(): void
     {
-        $this->actingAs($this->employee)->get(route('employee.certificates.index'))->assertOk()->assertSee(__('Čo ti chýba k certifikátu'));
+        $this->actingAs($this->employee)->get(route('employee.certificates.index'))->assertOk()->assertSee(__('Čo vám chýba k certifikátu'));
         $this->actingAs($this->course->author)->get(route('trainer.courses.certificate.edit', $this->course))->assertOk();
         $this->get(route('certificates.verify'))->assertOk();
     }

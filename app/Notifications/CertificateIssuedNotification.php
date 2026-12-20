@@ -10,12 +10,12 @@ class CertificateIssuedNotification extends CysaNotification
 
     public function title(): string
     {
-        return __('Získal(a) si certifikát!');
+        return __('Získali ste certifikát!');
     }
 
     public function body(): string
     {
-        return __('Gratulujeme, splnil(a) si podmienky kurzu „:course“. Certifikát si môžeš stiahnuť ako PDF.', [
+        return __('Gratulujeme, splnili ste podmienky kurzu „:course“. Certifikát si môžete stiahnuť ako PDF.', [
             'course' => $this->certificate->course_title,
         ]);
     }

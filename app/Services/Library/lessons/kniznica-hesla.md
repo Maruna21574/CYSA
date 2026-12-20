@@ -20,6 +20,23 @@ Technika firmy pritom nezlyhala. Stačilo jedno opakované heslo.
 
 Na stránke **Have I Been Pwned** zadáte e-mailovú adresu a uvidíte, v ktorých známych únikoch sa objavila. Ak tam vaša adresa je, neznamená to, že niekto práve teraz číta vašu poštu. Znamená to, že heslo z danej služby už nesmiete používať nikde.
 
+## Čo sa deje po získaní hesla
+
+Útočník sa väčšinou neponáhľa s ničím nápadným. Najprv si prečíta poštu a zistí, s kým firma obchoduje, kto schvaľuje platby a aké faktúry sa čakajú. Potom nastaví **pravidlo v schránke**, ktoré skrýva odpovede na jeho správy, aby si majiteľ účtu nič nevšimol.
+
+Jeden účet otvára ďalšie. Cez e-mail sa dá obnoviť heslo do e-shopov, sociálnych sietí, úložísk aj niektorých pracovných systémov. Preto je pošta najcennejší účet, aký máte.
+
+## Signály, že niekto pozná vaše heslo
+
+- upozornenie na prihlásenie z neznámeho zariadenia alebo krajiny,
+- v odoslaných správach niečo, čo ste nepísali,
+- pravidlá preposielania, ktoré ste nenastavili,
+- správy sa označujú ako prečítané samy,
+- kontakty sa pýtajú na zvláštne e-maily od vás,
+- žiadosti o obnovenie hesla, ktoré ste neposlali.
+
+Pri ktoromkoľvek z nich zmeňte heslo z iného, dôveryhodného zariadenia, odhláste všetky relácie a informujte IT.
+
 ## Situácia z praxe
 
 Obchodný zástupca mal do firemného systému heslo zložené z názvu firmy a roka. Vyzeralo „dosť zložito“, obsahovalo veľké písmeno aj číslo. Útočníkovi stačilo niekoľko pokusov, pretože presne takéto kombinácie skúša ako prvé.
@@ -33,6 +50,15 @@ Obchodný zástupca mal do firemného systému heslo zložené z názvu firmy a 
 
 - Neskladajte heslo z názvu firmy, mena a roka.
 - Nepoužívajte pracovný e-mail na súkromné registrácie.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Moje heslo nikoho nezaujíma, nemám prístup k ničomu dôležitému.\
+  Aj bežný účet poslúži na podvodné správy kolegom a zákazníkom.
+- **Fakt:** Útočníci skúšajú uniknuté heslá automaticky na ďalších službách.\
+  Preto jediné opakované heslo ohrozuje všetky účty, kde ste ho použili.
+- **Mýtus:** Keby mi niekto ukradol heslo, hneď by som si to všimol.\
+  Útočník sa často správa nenápadne celé týždne.
 
 ## Zamyslite sa
 
@@ -74,6 +100,23 @@ Používajte nástroj, ktorý schválilo vaše IT, a hlavné heslo chráňte via
 - nelepte ich na monitor ani pod klávesnicu,
 - nezdieľajte spoločný účet, ak môže mať každý vlastný.
 
+## Ako vytvoriť frázu, ktorú si zapamätáte
+
+1. Predstavte si čudný obrázok, ktorý nikde nie je zverejnený.
+2. Zapíšte ho štyrmi až piatimi slovami.
+3. Skontrolujte, či v ňom nie sú mená blízkych, firma ani dátumy.
+4. Použite ho **iba na jednom mieste**.
+
+Príklady z učebníc a internetu nikdy nepoužívajte doslova. Len čo sú zverejnené, patria do zoznamov, ktoré útočníci skúšajú.
+
+## Kde frázu a kde náhodné heslo
+
+Frázu, ktorú si pamätáte, potrebujete len na pár miestach: prihlásenie do počítača, hlavné heslo správcu a prípadne pracovná pošta. Všade inde nechajte správcu vygenerovať dlhý náhodný reťazec, ktorý nikdy nebudete písať ručne.
+
+## Bezpečnostné otázky
+
+Otázky typu „meno prvého domáceho zvieraťa“ sa dajú často uhádnuť zo sociálnych sietí. Ak ich služba vyžaduje, odpovedzte vymyslenou hodnotou a uložte ju v správcovi hesiel.
+
 ## Situácia z praxe
 
 V oddelení si štyria ľudia posielali heslo k spoločnému účtu cez chat. Keď jeden z nich odišiel do inej firmy, nikto heslo nezmenil. Po prechode na firemný správca hesiel má každý vlastný prístup, ktorý sa dá jedným klikom odobrať.
@@ -87,6 +130,15 @@ V oddelení si štyria ľudia posielali heslo k spoločnému účtu cez chat. Ke
 
 - Neukladajte hlavné heslo do poznámok v telefóne.
 - Nepoužívajte správcu, ktorý vaše IT neschválilo, na pracovné heslá.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** Heslo s výkričníkom a číslom na konci je automaticky silné.\
+  Programy tieto úpravy poznajú a skúšajú ich medzi prvými.
+- **Fakt:** Správca hesiel pomáha aj proti falošným stránkam.\
+  Heslo ponúkne len na adrese, pre ktorú ho uložil.
+- **Mýtus:** Heslá treba meniť každý mesiac.\
+  Časté vynútené zmeny vedú k slabým a predvídateľným heslám. Meňte pri podozrení na únik.
 
 ## Zamyslite sa
 
@@ -130,6 +182,20 @@ MFA kombinuje aspoň dva z nich.
 - Mám ho aj v súkromnej pošte, cez ktorú sa dajú obnoviť ostatné účty?
 - Viem, komu volať, ak telefón stratím?
 
+## Passkey: prihlásenie bez hesla
+
+Čoraz viac služieb ponúka **passkey**. Namiesto hesla potvrdíte prihlásenie odtlačkom, tvárou alebo PIN kódom zariadenia. Tajný kľúč zostáva vo vašom zariadení alebo správcovi a služba ho nikdy nedostane. Falošná stránka ho nedokáže vylákať, lebo je viazaný na pravú adresu.
+
+Ak ho vaša firma podporuje, je to pohodlnejšia aj bezpečnejšia voľba.
+
+## Útoky, ktoré obchádzajú slabšie overenie
+
+- **Falošná prihlasovacia stránka** si vypýta heslo aj jednorazový kód a hneď ich použije na pravej stránke.
+- **Telefonát „z podpory“**, pri ktorom máte kód nadiktovať.
+- **Prevzatie telefónneho čísla**, keď útočník získa novú SIM kartu na vaše meno a chodia mu vaše SMS.
+
+Ak telefón zrazu stratí signál bez dôvodu a prídu upozornenia o zmenách účtov, kontaktujte operátora aj IT.
+
 ## Situácia z praxe
 
 Účtovníčke začali o jedenástej večer chodiť výzvy na potvrdenie prihlásenia. Po desiatej už chcela stlačiť „Áno“, len aby mala pokoj. Namiesto toho zvolila „Nie“ a ráno to nahlásila: niekto poznal jej heslo a chýbal mu už iba tento jeden krok.
@@ -143,6 +209,15 @@ MFA kombinuje aspoň dva z nich.
 
 - Nepotvrdzujte výzvu, ktorú ste nevyvolali.
 - Nevypínajte MFA preto, že zdržuje.
+
+## Mýtus alebo fakt
+
+- **Mýtus:** So zapnutým MFA môžem používať jednoduché heslo.\
+  MFA je druhá vrstva, nie náhrada prvej.
+- **Fakt:** Neočakávaná výzva na potvrdenie znamená, že niekto pravdepodobne pozná vaše heslo.\
+  Zamietnite ju, zmeňte heslo a nahláste to.
+- **Mýtus:** Kód zo SMS môžem povedať pracovníkovi banky, ak sám volá.\
+  Kód slúži len vám. Banka ani IT ho od vás nežiadajú.
 
 ## Zamyslite sa
 

@@ -44,7 +44,7 @@
                 </span>
             </div>
         @empty
-            <p class="text-sm text-slate-500">{{ __('Zatiaľ žiadne body. Dokonči kapitolu alebo test!') }}</p>
+            <p class="text-sm text-slate-500">{{ __('Zatiaľ žiadne body. Dokončite kapitolu alebo test!') }}</p>
         @endforelse
     </x-card>
 </x-layouts::app>

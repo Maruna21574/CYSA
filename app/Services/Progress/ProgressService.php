@@ -51,7 +51,7 @@ class ProgressService
 
     public function markCompleted(User $user, Chapter $chapter): void
     {
-        abort_if(! $this->allRequiredMaterialsRead($user, $chapter), 422, __('Najprv otvor a prejdi všetky PDF materiály v kapitole.'));
+        abort_if(! $this->allRequiredMaterialsRead($user, $chapter), 422, __('Najprv otvorte a prejdite všetky PDF materiály v kapitole.'));
 
         $progress = ChapterProgress::firstOrCreate(
             ['user_id' => $user->id, 'chapter_id' => $chapter->id],

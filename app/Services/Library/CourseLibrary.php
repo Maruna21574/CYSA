@@ -197,7 +197,7 @@ class CourseLibrary
      *
      * @return list<array{string, string}> title and HTML
      */
-    private function lessons(string $slug): array
+    public function lessons(string $slug): array
     {
         $markdown = str_replace("\r\n", "\n", (string) file_get_contents(__DIR__.'/lessons/'.$slug.'.md'));
         $parts = preg_split('/^# /m', $markdown, -1, PREG_SPLIT_NO_EMPTY) ?: [];
@@ -227,7 +227,7 @@ class CourseLibrary
         return max(2, (int) ceil($words / 130));
     }
 
-    private function addCover(Course $course): void
+    public function addCover(Course $course): void
     {
         $file = __DIR__.'/covers/'.$course->slug.'.jpg';
 
