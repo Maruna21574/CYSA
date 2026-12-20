@@ -1,6 +1,20 @@
 <x-layouts::app :title="__('Administrácia systému')">
     <x-page-header :title="__('Administrácia systému')" :description="__('Využitie platformy a bezpečnostné udalosti.')" />
 
+    <nav aria-label="{{ __('Rýchle akcie') }}" class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        @foreach ([
+            [route('admin.organizations.create'), 'building', __('Nová organizácia')],
+            [route('users.create'), 'users', __('Nový používateľ')],
+            [route('admin.audit-logs.index'), 'document', __('Audit log')],
+            [route('admin.settings.edit'), 'adjustments', __('Nastavenia')],
+        ] as [$url, $icon, $label])
+            <a href="{{ $url }}" class="group flex items-center gap-3 rounded-2xl border border-brand-100 bg-white p-3 text-sm font-bold text-brand-900 shadow-md shadow-brand-900/5 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-rose-600 group-hover:text-white"><x-icon :name="$icon" class="size-5" /></span>
+                {{ $label }}
+            </a>
+        @endforeach
+    </nav>
+
     <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat color="emerald" :label="__('Organizácie')" :value="$organizations" :hint="__(':n aktívnych', ['n' => $activeOrganizations])" icon="building" />
         <x-stat color="violet" :label="__('Používatelia')" :value="$usersByRole->sum()" :hint="__(':n aktívnych za 30 dní', ['n' => $activeUsers])" icon="users" />
@@ -10,16 +24,23 @@
 
     <div class="grid items-start gap-6 lg:grid-cols-3">
         <x-card :title="__('Aktivita – odovzdané testy za 14 dní')" class="lg:col-span-2">
-            @php $max = max(1, $activity->max()); @endphp
-            <div class="flex h-40 items-end gap-1" role="img" aria-label="{{ __('Graf počtu odovzdaných testov po dňoch') }}">
-                @foreach ($activity as $day => $count)
-                    <div class="flex flex-1 flex-col items-center gap-1" title="{{ \Illuminate\Support\Carbon::parse($day)->translatedFormat('j. n.') }}: {{ $count }}">
-                        <span class="text-[10px] tabular-nums text-slate-500">{{ $count ?: '' }}</span>
-                        <div class="w-full rounded-t bg-brand-500" style="height: {{ max(2, $count / $max * 120) }}px"></div>
-                        <span class="text-[10px] text-slate-400">{{ \Illuminate\Support\Carbon::parse($day)->format('j.') }}</span>
-                    </div>
-                @endforeach
-            </div>
+            @if ($activity->sum() === 0)
+                <div class="flex h-44 flex-col items-center justify-center gap-3 rounded-xl bg-brand-50 text-center">
+                    <x-icon name="chart" class="size-9 text-brand-300" />
+                    <p class="text-sm font-semibold text-slate-600">{{ __('Za posledných 14 dní nikto neodovzdal test.') }}</p>
+                </div>
+            @else
+                @php $max = $activity->max(); @endphp
+                <div class="flex h-44 items-end gap-1.5 border-b border-brand-100" role="img" aria-label="{{ __('Graf počtu odovzdaných testov po dňoch') }}">
+                    @foreach ($activity as $day => $count)
+                        <div class="flex h-full flex-1 flex-col items-center justify-end gap-1" title="{{ \Illuminate\Support\Carbon::parse($day)->translatedFormat('j. n.') }}: {{ $count }}">
+                            <span class="text-xs font-bold tabular-nums text-brand-900">{{ $count ?: '' }}</span>
+                            <div class="w-full rounded-t-md bg-linear-to-t from-brand-600 to-accent" style="height: {{ max(3, $count / $max * 120) }}px"></div>
+                            <span class="pb-1 text-[11px] text-slate-500">{{ \Illuminate\Support\Carbon::parse($day)->format('j.') }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </x-card>
 
         <x-card :title="__('Používatelia podľa rolí')">

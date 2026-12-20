@@ -8,39 +8,45 @@
     @if ($courses->isEmpty())
         <x-empty-state icon="book" :title="__('Zatiaľ nemáš priradené žiadne kurzy')" :description="__('Keď ti školiteľ priradí kurz, nájdeš ho tu.')" />
     @else
-        @if ($continue->isNotEmpty())
-            <section aria-labelledby="continue-heading" class="mb-6">
-                <h2 id="continue-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Pokračuj v učení') }}</h2>
-                <div class="grid gap-4 sm:grid-cols-2">
-                    @foreach ($continue as $item)
-                        <a href="{{ route('chapters.show', [$item['course'], $item['chapter']]) }}" class="flex items-center gap-4 rounded-xl border border-brand-200 bg-brand-50 p-4 transition hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-brand-600">
-                            <span class="rounded-full bg-white p-2 text-brand-700"><x-icon name="play" class="size-6" /></span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block truncate text-xs text-brand-700">{{ $item['course']->title }}</span>
-                                <span class="block truncate font-semibold text-slate-900">{{ $item['chapter']->title }}</span>
-                            </span>
-                            <x-icon name="chevron-right" class="size-5 text-brand-700" />
-                        </a>
+        @php $nextChapters = $continue->keyBy(fn (array $item): int => $item['course']->id); @endphp
+
+        <div class="grid items-start gap-6 lg:grid-cols-3">
+            <section aria-labelledby="courses-heading" class="lg:col-span-2">
+                <h2 id="courses-heading" class="mb-4 text-xl font-bold text-brand-900">{{ __('Moje kurzy') }}</h2>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    @foreach ($courses as $course)
+                        @php
+                            $progress = $courseProgress[$course->id] ?? null;
+                            $percentage = (float) ($progress?->percentage ?? 0);
+                            $next = $nextChapters[$course->id] ?? null;
+                        @endphp
+                        <article class="flex flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-lg shadow-brand-900/5">
+                            <x-course-cover :course="$course" class="h-32 w-full" />
+                            <div class="flex flex-1 flex-col gap-3 p-5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-bold text-brand-900">{{ $course->title }}</h3>
+                                    @if ($progress?->completed_at)
+                                        <x-badge color="green">{{ __('Dokončený') }}</x-badge>
+                                    @endif
+                                </div>
+                                @if ($next)
+                                    <p class="text-sm text-slate-500">{{ __('Ďalšia kapitola: :title', ['title' => $next['chapter']->title]) }}</p>
+                                @endif
+                                <div class="mt-auto">
+                                    <x-meter tone="progress" :value="$percentage" :label="__('Progres kurzu :title', ['title' => $course->title])" />
+                                </div>
+                                <x-link-button :variant="$progress?->completed_at ? 'secondary' : 'primary'" :href="$next ? route('chapters.show', [$course, $next['chapter']]) : route('courses.show', $course)">
+                                    @if ($progress?->completed_at)
+                                        {{ __('Zopakovať kurz') }}
+                                    @else
+                                        <x-icon name="play" class="size-4" />{{ $percentage > 0 ? __('Pokračovať') : __('Začať kurz') }}
+                                    @endif
+                                </x-link-button>
+                            </div>
+                        </article>
                     @endforeach
                 </div>
             </section>
-        @endif
-
-        <div class="grid items-start gap-6 lg:grid-cols-3">
-            <x-card :title="__('Moje kurzy')" class="lg:col-span-2">
-                @foreach ($courses as $course)
-                    @php $progress = $courseProgress[$course->id] ?? null; @endphp
-                    <a href="{{ route('courses.show', $course) }}" class="block border-b border-slate-100 py-3 last:border-0 hover:text-brand-700">
-                        <div class="mb-1 flex items-center justify-between gap-2">
-                            <span class="font-medium">{{ $course->title }}</span>
-                            @if ($progress?->completed_at)
-                                <x-badge color="green">{{ __('Dokončený') }}</x-badge>
-                            @endif
-                        </div>
-                        <x-meter tone="progress" :value="$progress?->percentage ?? 0" :label="__('Progres kurzu :title', ['title' => $course->title])" />
-                    </a>
-                @endforeach
-            </x-card>
 
             <div class="flex flex-col gap-6">
                 <x-card :title="__('Nadchádzajúce testy')">

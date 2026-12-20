@@ -7,6 +7,19 @@
         </x-slot:actions>
     </x-page-header>
 
+    @php $share = $employees > 0 ? (int) round($completed / $employees * 100) : 0; @endphp
+    <section class="mb-6 overflow-hidden rounded-3xl bg-linear-to-br from-brand-900 to-brand-600 p-6 text-white shadow-xl shadow-brand-900/20 sm:p-8" aria-labelledby="completion-heading">
+        <h2 id="completion-heading" class="text-sm font-bold tracking-widest text-rose-300 uppercase">{{ __('Splnenie školenia') }}</h2>
+        <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <p><span class="font-display text-5xl font-bold tabular-nums sm:text-6xl">{{ $completed }}</span><span class="text-2xl text-brand-200 tabular-nums"> / {{ $employees }}</span>
+                <span class="mt-1 block text-brand-100">{{ __('zamestnancov dokončilo aspoň jeden kurz') }}</span></p>
+            <p class="font-display text-4xl font-bold tabular-nums">{{ $share }} %</p>
+        </div>
+        <div class="mt-5 h-3 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow="{{ $share }}" aria-valuemin="0" aria-valuemax="100" aria-labelledby="completion-heading">
+            <div class="h-full rounded-full bg-rose-500" style="width: {{ $share }}%"></div>
+        </div>
+    </section>
+
     <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat :label="__('Školitelia')" :value="$trainers"
             :hint="$admins > 0 ? trans_choice('{1} + :count administrátor firmy|[2,*] + :count administrátori firmy', $admins, ['count' => $admins]) : null"
@@ -18,10 +31,20 @@
 
     <div class="grid gap-6 lg:grid-cols-2">
         <x-card :title="__('Oddelenia')">
-            @forelse ($departments as $department)
-                <a href="{{ route('organization.departments.show', $department) }}" class="flex justify-between border-b border-slate-100 py-2 text-sm last:border-0 hover:text-brand-700">
-                    <span class="font-medium">{{ $department->name }}</span>
-                    <span class="text-slate-500">{{ trans_choice('{1} :count zamestnanec|[2,4] :count zamestnanci|[0,*] :count zamestnancov', $department->employees_count, ['count' => $department->employees_count]) }}</span>
+            @forelse ($departments as ['department' => $department, 'employees' => $count, 'completed' => $done, 'average' => $average])
+                <a href="{{ route('organization.departments.show', $department) }}" class="group mb-3 block rounded-2xl border border-brand-100 p-4 transition last:mb-0 hover:border-brand-600 hover:shadow-lg hover:shadow-brand-900/10">
+                    <span class="flex items-center justify-between gap-3">
+                        <span class="font-bold text-brand-900">{{ $department->name }}</span>
+                        <x-icon name="chevron-right" class="size-5 text-brand-300 transition group-hover:translate-x-1 group-hover:text-rose-600" />
+                    </span>
+                    <span class="mt-3 grid grid-cols-3 gap-2 text-center">
+                        @foreach ([[$count, __('zamestnancov')], [$done, __('s dokončeným kurzom')], [Format::percent($average), __('úspešnosť')]] as [$value, $label])
+                            <span class="rounded-xl bg-brand-50 px-2 py-2">
+                                <span class="font-display block text-xl font-bold tabular-nums text-brand-900">{{ $value }}</span>
+                                <span class="block text-xs text-slate-500">{{ $label }}</span>
+                            </span>
+                        @endforeach
+                    </span>
                 </a>
             @empty
                 <p class="text-sm text-slate-500">{{ __('Zatiaľ žiadne oddelenia.') }}</p>
