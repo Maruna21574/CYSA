@@ -87,55 +87,69 @@ trix-editor {
 }
 
 /*
- * The inspected e-mail: a 10 s loop. The scanner passes, three warning signs get marked,
- * then the message is stamped. Without motion everything is shown marked.
+ * The inspected e-mail: one 10 s loop, every element on the same clock. The scanner passes,
+ * two signs get marked, the pointer reaches the button, the real address shows, the verdict
+ * lands. Without motion the finished state is shown.
  */
-.scanner {
-    animation: scan 10s ease-in-out infinite;
-    opacity: 0;
+.scanner { animation: scan 10s ease-in-out infinite; opacity: 0; }
+.flag-1, .flag-2 {
+    background: linear-gradient(rgb(225 29 72 / 0.12), rgb(225 29 72 / 0.12)) no-repeat left / 100% 100%;
+    box-shadow: inset 0 -2px 0 #e11d48;
 }
-.flag {
-    background: linear-gradient(rgb(251 86 107 / 0.16), rgb(251 86 107 / 0.16)) no-repeat left / 100% 100%;
-    box-shadow: 0 2px 0 #fb566b;
-    animation: flag 10s ease-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-.note {
-    animation: note 10s ease-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-.stamp {
-    transform: rotate(-9deg);
-    animation: stamp 10s cubic-bezier(0.2, 1.4, 0.4, 1) infinite;
-}
+.flag-1 { animation: flag-1 10s ease-out infinite; }
+.flag-2 { animation: flag-2 10s ease-out infinite; }
+.appear-1 { animation: appear-1 10s ease-out infinite; }
+.appear-2 { animation: appear-2 10s ease-out infinite; }
+.appear-3 { animation: appear-3 10s ease-out infinite; }
+.pointer-move { animation: pointer 10s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+.verdict { animation: verdict 10s cubic-bezier(0.2, 0.9, 0.3, 1) infinite; }
 
 @keyframes rise {
     from { opacity: 0; transform: translateY(2rem); }
 }
 @keyframes scan {
     0% { top: 0; opacity: 0; }
-    5% { opacity: 1; }
-    42% { top: 100%; opacity: 1; }
-    46%, 100% { top: 100%; opacity: 0; }
+    4% { opacity: 1; }
+    28% { top: 100%; opacity: 1; }
+    32%, 100% { top: 100%; opacity: 0; }
 }
-@keyframes flag {
-    0%, 12% { background-size: 0% 100%; box-shadow: 0 2px 0 transparent; }
-    18%, 90% { background-size: 100% 100%; box-shadow: 0 2px 0 #fb566b; }
-    96%, 100% { background-size: 100% 100%; box-shadow: 0 2px 0 transparent; }
+@keyframes flag-1 {
+    0%, 8% { background-size: 0% 100%; box-shadow: inset 0 -2px 0 transparent; }
+    13%, 100% { background-size: 100% 100%; box-shadow: inset 0 -2px 0 #e11d48; }
 }
-@keyframes note {
-    0%, 15% { opacity: 0; transform: translateX(0.75rem); }
-    20%, 90% { opacity: 1; transform: none; }
-    96%, 100% { opacity: 0; }
+@keyframes flag-2 {
+    0%, 19% { background-size: 0% 100%; box-shadow: inset 0 -2px 0 transparent; }
+    24%, 100% { background-size: 100% 100%; box-shadow: inset 0 -2px 0 #e11d48; }
 }
-@keyframes stamp {
-    0%, 52% { opacity: 0; transform: rotate(-9deg) scale(2.2); }
-    58%, 90% { opacity: 1; transform: rotate(-9deg) scale(1); }
-    96%, 100% { opacity: 0; transform: rotate(-9deg) scale(1); }
+@keyframes appear-1 {
+    0%, 11% { opacity: 0; transform: translateY(0.4rem); }
+    16%, 94% { opacity: 1; transform: none; }
+    98%, 100% { opacity: 0; }
+}
+@keyframes appear-2 {
+    0%, 22% { opacity: 0; transform: translateY(0.4rem); }
+    27%, 94% { opacity: 1; transform: none; }
+    98%, 100% { opacity: 0; }
+}
+@keyframes appear-3 {
+    0%, 49% { opacity: 0; transform: translateY(0.4rem); }
+    53%, 94% { opacity: 1; transform: none; }
+    98%, 100% { opacity: 0; }
+}
+@keyframes pointer {
+    0%, 30% { opacity: 0; transform: translate(11rem, 4rem); }
+    34% { opacity: 1; }
+    48%, 94% { opacity: 1; transform: none; }
+    98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes verdict {
+    0%, 62% { opacity: 0; transform: translateY(100%); }
+    68%, 94% { opacity: 1; transform: none; }
+    98%, 100% { opacity: 0; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rise, .scanner, .flag, .note, .stamp {
+    .rise, .scanner, .flag-1, .flag-2, .appear-1, .appear-2, .appear-3, .pointer-move, .verdict {
         animation: none;
     }
 }

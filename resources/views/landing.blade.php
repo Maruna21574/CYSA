@@ -32,7 +32,6 @@
         ['Vidíte pokrok', 'Vstupný a výstupný test ukáže, čo sa ľudia naozaj naučili, a prehľad, kto má povinný kurz splnený.'],
     ];
 
-    $primary = 'inline-flex items-center justify-center gap-3 bg-accent px-7 py-4 font-semibold text-white transition hover:bg-white hover:text-brand-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 @endphp
 <!DOCTYPE html>
 <html lang="sk" class="scroll-smooth">
@@ -66,7 +65,7 @@
             </ul>
 
             <div class="flex items-center gap-3">
-                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-brand-900">
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="rounded-full bg-white/10 px-6 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition ring-inset hover:bg-white hover:text-brand-900">
                     {{ auth()->check() ? __('Do aplikácie') : __('Prihlásenie') }}
                 </a>
                 <button type="button" class="p-2 text-white lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
@@ -92,10 +91,7 @@
             <canvas data-hero-canvas class="absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
 
             <div class="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
-                <div class="lg:col-span-7">
-                    <p class="rise mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-sm font-semibold text-brand-100">
-                        <x-icon name="sparkles" class="size-4 text-accent" />{{ __('Pre firmy a organizácie') }}
-                    </p>
+                <div class="lg:col-span-6">
                     <h1 class="font-display text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl xl:text-7xl">
                         <span class="rise block [--delay:.1s]">{{ __('Kybernetická') }}</span>
                         <span class="rise block [--delay:.22s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('bezpečnosť') }}</span> {{ __('pre') }}</span>
@@ -105,40 +101,65 @@
                         <strong class="font-semibold text-white">{{ __('Pre zamestnancov firiem a organizácií.') }}</strong>
                         {{ __('Online kurzy kybernetickej bezpečnosti, testy s okamžitým vyhodnotením a certifikáty o absolvovaní.') }}
                     </p>
-                    <div class="rise mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8 [--delay:.8s]">
-                        <a href="#kontakt" class="{{ $primary }}">{{ __('Chcem ukážku') }}<x-icon name="chevron-right" class="size-4" /></a>
-                        <a href="#kurzy" class="self-start border-b border-white/40 py-1 font-semibold transition hover:border-accent sm:self-center">{{ __('Pozrieť témy kurzov') }}</a>
+                    <div class="rise mt-10 flex flex-col gap-3 sm:flex-row sm:items-center [--delay:.7s]">
+                        <a href="#kontakt" class="group inline-flex items-center justify-between gap-5 rounded-full bg-white py-2 pr-2 pl-7 font-semibold text-brand-900 shadow-[0_12px_40px_-8px_rgb(58_153_249/0.6)] transition hover:shadow-[0_16px_50px_-6px_rgb(58_153_249/0.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                            {{ __('Chcem ukážku') }}
+                            <span class="flex size-11 items-center justify-center rounded-full bg-accent text-white transition group-hover:translate-x-0.5 group-hover:bg-brand-600"><x-icon name="chevron-right" class="size-5" /></span>
+                        </a>
+                        <a href="#kurzy" class="inline-flex min-h-15 items-center justify-center rounded-full px-7 font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm transition ring-inset hover:bg-white/10 hover:ring-white/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                            {{ __('Pozrieť témy kurzov') }}
+                        </a>
                     </div>
                 </div>
 
-                {{-- Animated example: a phishing e-mail being taken apart --}}
-                <div class="rise relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none [--delay:.5s]" role="img" aria-label="{{ __('Ukážka phishingového e-mailu s vyznačenými varovnými znakmi: podozrivý odosielateľ, nátlak a falošný odkaz.') }}">
-                    <div class="relative bg-white text-slate-800 shadow-[0_40px_90px_-20px_rgb(0_0_0/0.7)] lg:rotate-1" aria-hidden="true">
-                        <div class="scanner pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-accent shadow-[0_0_24px_6px_rgb(58_153_249/0.55)]"></div>
+                {{-- Animated example: the pointer heads for the button, the warning signs surface, the message is judged --}}
+                <div class="rise relative mx-auto w-full max-w-lg lg:col-span-6 [--delay:.4s]" role="img" aria-label="{{ __('Ukážka phishingového e-mailu s vyznačenými varovnými znakmi: podozrivý odosielateľ, nátlak a falošný odkaz.') }}">
+                    <div aria-hidden="true">
+                        <div class="absolute inset-x-8 -top-4 h-24 rounded-3xl bg-white/10"></div>
+                        <div class="absolute -inset-6 rounded-full bg-accent/20 blur-3xl"></div>
 
-                        <div class="border-b border-slate-200 px-6 py-4">
-                            <p class="text-xs text-slate-400">{{ __('Od') }}</p>
-                            <p class="mt-0.5 text-sm font-medium">{{ __('Vaša banka') }} &lt;<span class="flag [--delay:0s]">podpora@banka-0verenie.example</span>&gt;</p>
-                            <p class="mt-3 text-lg font-semibold">{{ __('Váš účet bude zablokovaný') }}</p>
+                        <div class="relative overflow-hidden rounded-3xl bg-white text-slate-800 shadow-[0_50px_100px_-30px_rgb(0_0_0/0.8)]">
+                            <div class="scanner pointer-events-none absolute inset-x-0 z-10 h-24 -translate-y-full border-b-2 border-accent bg-gradient-to-t from-accent/20 to-transparent"></div>
+
+                            <div class="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-5 py-3">
+                                <span class="size-2.5 rounded-full bg-slate-300"></span>
+                                <span class="size-2.5 rounded-full bg-slate-300"></span>
+                                <span class="size-2.5 rounded-full bg-slate-300"></span>
+                                <span class="ml-3 text-xs font-medium text-slate-500">{{ __('Doručená pošta') }}</span>
+                            </div>
+
+                            <div class="px-6 pt-5 sm:px-8">
+                                <p class="text-xl font-bold tracking-tight">{{ __('Váš účet bude zablokovaný') }}</p>
+                                <div class="mt-4 flex items-start gap-3">
+                                    <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">VB</span>
+                                    <div class="min-w-0 text-sm">
+                                        <p class="font-semibold">{{ __('Vaša banka') }}</p>
+                                        <p class="truncate text-slate-500"><span class="flag-1">podpora@banka-0verenie.example</span></p>
+                                        <p class="appear-1 mt-1.5 text-xs font-semibold text-rose-600">↑ {{ __('Nula namiesto písmena O') }}</p>
+                                    </div>
+                                </div>
+
+                                <p class="mt-4 text-sm leading-7 text-slate-600">{{ __('Zaznamenali sme neobvyklú aktivitu. Ak svoj účet') }} <span class="flag-2 text-slate-900">{{ __('neoveríte do 2 hodín') }}</span>{{ __(', natrvalo ho zablokujeme.') }}</p>
+                                <p class="appear-2 mt-1 text-xs font-semibold text-rose-600">↑ {{ __('Nátlak, aby ste nepremýšľali') }}</p>
+
+                                <div class="relative mt-5 pb-14">
+                                    <span class="inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white">{{ __('Overiť účet') }}</span>
+                                    <div class="appear-3 absolute bottom-2 left-0 max-w-full rounded-lg bg-slate-900 px-3 py-1.5 text-xs text-white shadow-lg">
+                                        <span class="font-mono">http://203.0.113.7/prihlasenie</span>
+                                        <span class="ml-2 font-semibold text-rose-400">{{ __('cudzia adresa') }}</span>
+                                    </div>
+                                    <svg class="pointer-move absolute top-5 left-24 size-7 drop-shadow-md" viewBox="0 0 24 24" fill="#fff" stroke="#0d1b32" stroke-width="1.5" stroke-linejoin="round">
+                                        <path d="M5 3l14 8-6.2 1.4L9.6 19z" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="verdict flex items-center gap-3 bg-rose-600 px-6 py-4 text-white sm:px-8">
+                                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/20"><x-icon name="alert" class="size-5" /></span>
+                                <p class="text-sm leading-5"><span class="block font-bold">{{ __('Phishing odhalený') }}</span><span class="text-rose-100">{{ __('Tri varovné znaky. Neklikať, nahlásiť.') }}</span></p>
+                            </div>
                         </div>
-
-                        <div class="px-6 pt-5 pb-8 text-sm leading-7">
-                            <p>{{ __('Vážený klient,') }}</p>
-                            <p class="mt-2">{{ __('zaznamenali sme neobvyklú aktivitu. Ak svoj účet') }} <span class="flag [--delay:1.1s]">{{ __('neoveríte do 2 hodín') }}</span>{{ __(', natrvalo ho zablokujeme.') }}</p>
-                            <p class="mt-5"><span class="inline-block bg-brand-600 px-5 py-2.5 font-semibold text-white">{{ __('Overiť účet') }}</span></p>
-                            <p class="mt-2 truncate font-mono text-xs text-slate-500"><span class="flag [--delay:2.2s]">http://203.0.113.7/prihlasenie</span></p>
-                        </div>
-
-                        <p class="stamp font-display absolute right-5 bottom-6 border-4 border-rose-500 bg-white/90 px-4 py-1 text-2xl font-bold tracking-widest text-rose-500">PHISHING</p>
                     </div>
-
-                    <ul class="mt-6 flex flex-col gap-2 text-sm text-slate-300" aria-hidden="true">
-                        @foreach (['Adresa odosielateľa sa iba tvári ako banka', 'Nátlak: „konajte hneď“', 'Odkaz vedie na cudziu adresu'] as $note)
-                            <li class="note flex items-center gap-3" style="--delay: {{ $loop->index * 1.1 }}s">
-                                <span class="font-display flex size-6 items-center justify-center bg-rose-500 text-xs font-bold text-white">{{ $loop->iteration }}</span>{{ __($note) }}
-                            </li>
-                        @endforeach
-                    </ul>
                 </div>
             </div>
         </section>
