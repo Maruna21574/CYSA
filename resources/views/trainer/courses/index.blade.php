@@ -1,6 +1,13 @@
 <x-layouts::app :title="__('Kurzy')">
     <x-page-header :title="__('Kurzy')" :description="__('Kurzy, ktoré spravujete.')">
         <x-slot:actions>
+            @php $user = auth()->user(); @endphp
+            @if ($user->role === \App\Enums\UserRole::OrganizationAdmin && ! app(\App\Services\Library\CourseLibrary::class)->isInstalled($user->organization))
+                <form method="POST" action="{{ route('trainer.library.store') }}">
+                    @csrf
+                    <x-button variant="secondary"><x-icon name="download" class="size-4" />{{ __('Nahrať hotové kurzy') }}</x-button>
+                </form>
+            @endif
             @can('create', \App\Models\Course::class)
                 <x-link-button :href="route('trainer.courses.create')"><x-icon name="plus" class="size-4" />{{ __('Nový kurz') }}</x-link-button>
             @endcan

@@ -107,6 +107,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('trainer')->name('trainer.')->middleware('role:trainer,organization_admin')->group(function () {
         Route::get('/', Trainer\DashboardController::class)->name('dashboard');
 
+        Route::post('/library', Trainer\CourseLibraryController::class)->name('library.store');
         Route::resource('courses', Trainer\CourseController::class);
         Route::patch('/courses/{course}/status', Trainer\CourseStatusController::class)->name('courses.status');
         Route::get('/courses/{course}/assignments', [Trainer\CourseController::class, 'assignments'])->name('courses.assignments');
