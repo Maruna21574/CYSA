@@ -28,4 +28,12 @@
             <span wire:loading wire:target="login">{{ __('Prihlasujem…') }}</span>
         </x-button>
     </form>
+
+    <div class="mt-7 border-t border-brand-100 pt-6 text-center">
+        <p class="text-sm font-semibold text-brand-900">{{ __('Nemáte ešte účet?') }}</p>
+        <p class="mt-1 text-sm text-slate-600">{{ __('Neváhajte sa nám ozvať a pripravíme prístup pre vašu firmu.') }}</p>
+        <a href="{{ route('access.request') }}" class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-600 px-5 text-sm font-semibold text-brand-600 transition hover:bg-brand-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+            {{ __('Požiadať o prístup') }}<x-icon name="chevron-right" class="size-4" />
+        </a>
+    </div>
 </div>

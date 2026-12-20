@@ -26,7 +26,7 @@ class LandingController extends Controller
     {
         // Honeypot: the hidden "website" field is filled only by bots - pretend success.
         if (filled($request->input('website'))) {
-            return redirect()->to(route('home').'#kontakt')->with('contact_sent', true);
+            return redirect()->to($this->formUrl($request))->with('contact_sent', true);
         }
 
         $data = $request->validate([
@@ -58,6 +58,12 @@ class LandingController extends Controller
             'message' => $data['message'],
         ]));
 
-        return redirect()->to(route('home').'#kontakt')->with('contact_sent', true);
+        return redirect()->to($this->formUrl($request))->with('contact_sent', true);
+    }
+
+    /** The same form is on the landing page and on the access request page. */
+    private function formUrl(Request $request): string
+    {
+        return $request->input('source') === 'access' ? route('access.request') : route('home').'#kontakt';
     }
 }

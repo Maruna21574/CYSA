@@ -4,7 +4,7 @@
         <div class="absolute inset-x-8 -top-4 h-24 rounded-3xl bg-white/70"></div>
         <div class="absolute -inset-6 rounded-full bg-accent/20 blur-3xl"></div>
 
-        <div class="relative overflow-hidden rounded-3xl bg-white text-slate-800 shadow-[0_40px_90px_-30px_rgb(13_27_50/0.45)] ring-1 ring-brand-100">
+        <div class="relative overflow-hidden rounded-3xl bg-white text-slate-800 shadow-[0_40px_90px_-30px_rgb(13_27_50/0.45)]">
             <div class="scanner pointer-events-none absolute inset-x-0 z-10 h-24 -translate-y-full border-b-2 border-accent bg-gradient-to-t from-accent/20 to-transparent"></div>
 
             <div class="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-5 py-3">
@@ -40,7 +40,7 @@
                 </div>
             </div>
 
-            <div class="verdict flex items-center gap-3 bg-rose-600 px-6 py-4 text-white sm:px-8">
+            <div class="verdict -mb-px flex rounded-b-3xl items-center gap-3 bg-rose-600 px-6 py-4 text-white sm:px-8">
                 <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/20"><x-icon name="alert" class="size-5" /></span>
                 <p class="text-sm leading-5"><span class="block font-bold">{{ __('Phishing odhalený') }}</span><span class="text-rose-100">{{ __('Tri varovné znaky. Neklikať, nahlásiť.') }}</span></p>
             </div>

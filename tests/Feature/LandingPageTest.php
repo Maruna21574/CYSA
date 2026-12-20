@@ -73,6 +73,21 @@ class LandingPageTest extends TestCase
         Mail::assertNothingQueued();
     }
 
+    public function test_access_request_page_sends_the_form_and_returns_to_itself(): void
+    {
+        Mail::fake();
+        config(['cysa.contact_email' => 'info@cysa.test']);
+
+        $this->get(route('login'))->assertSee(route('access.request'));
+        $this->get(route('access.request'))->assertOk()->assertSee(route('contact.store'));
+
+        $this->post(route('contact.store'), $this->message(['source' => 'access']))
+            ->assertRedirect(route('access.request'))
+            ->assertSessionHas('contact_sent');
+
+        Mail::assertQueued(ContactMessage::class);
+    }
+
     public function test_bots_filling_the_honeypot_are_ignored(): void
     {
         Mail::fake();

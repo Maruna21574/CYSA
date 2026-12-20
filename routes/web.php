@@ -30,6 +30,7 @@ use Illuminate\Support\Facades\Route;
 
 // Public landing page (about, course topics, services, contact form).
 Route::get('/', [LandingController::class, 'show'])->name('home');
+Route::view('/pristup', 'access-request')->name('access.request');
 Route::post('/kontakt', [LandingController::class, 'contact'])->middleware('throttle:5,10')->name('contact.store');
 
 // Public certificate verification (only validity, holder, course and date are shown).
