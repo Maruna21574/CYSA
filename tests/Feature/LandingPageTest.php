@@ -100,6 +100,6 @@ class LandingPageTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSeeInOrder(['Spoznáte podvod?', 'Je to podvod', 'Ako to funguje', 'Časté otázky', 'Ako pridáme zamestnancov?']);
+            ->assertSeeInOrder(['Spoznáte podvod?', 'Nahlásiť ako phishing', 'Ako to funguje', 'Časté otázky', 'Ako pridáme zamestnancov?']);
     }
 }

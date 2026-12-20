@@ -50,21 +50,21 @@
     <a href="#obsah" class="sr-only z-50 bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{{ __('Preskočiť na obsah') }}</a>
 
     <header class="fixed inset-x-0 top-3 z-40 px-4" x-data="{ open: false }" @keydown.escape.window="open = false">
-        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-lg shadow-brand-900/5 backdrop-blur sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
-            <a href="{{ route('home') }}" class="text-brand-600"><x-logo class="h-6" /></a>
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-brand-900 via-brand-700 to-brand-600 px-4 py-3 text-white shadow-xl ring-1 shadow-brand-900/30 ring-white/15 sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
+            <a href="{{ route('home') }}" class="text-white"><x-logo class="h-6" /></a>
 
-            <ul class="hidden items-center gap-6 text-sm font-semibold text-slate-700 lg:flex">
+            <ul class="hidden items-center gap-6 text-sm font-semibold text-brand-100 lg:flex">
                 @foreach ($nav as $anchor => $label)
-                    <li><a href="#{{ $anchor }}" class="transition hover:text-rose-600">{{ __($label) }}</a></li>
+                    <li><a href="#{{ $anchor }}" class="transition hover:text-white hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8">{{ __($label) }}</a></li>
                 @endforeach
-                <li><a href="{{ route('certificates.verify') }}" class="transition hover:text-rose-600">{{ __('Overiť certifikát') }}</a></li>
+                <li><a href="{{ route('certificates.verify') }}" class="transition hover:text-white hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8">{{ __('Overiť certifikát') }}</a></li>
             </ul>
 
             <div class="flex items-center gap-2">
-                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700">
                     <x-icon :name="auth()->check() ? 'home' : 'lock'" class="size-4" />{{ auth()->check() ? __('Do aplikácie') : __('Prihlásenie') }}
                 </a>
-                <button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
+                <button type="button" class="rounded-lg p-2 text-white hover:bg-white/10 lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
                     <span class="sr-only">{{ __('Menu') }}</span>
                     <x-icon name="menu" class="size-6" />
                 </button>
@@ -272,56 +272,132 @@
             </ul>
         </section>
 
-        {{-- Try it: three messages to judge, answered entirely in the browser --}}
+        {{-- Inbox simulation: three e-mails to assess, answered entirely in the browser --}}
+        @php
+            $mails = [
+                [
+                    'sender' => 'Mzdové oddelenie', 'address' => 'mzdy@vasafirma-portal.example', 'time' => '08:12',
+                    'subject' => 'Aktualizácia účtu pre výplatu',
+                    'body' => ['Dobrý deň,', 'z dôvodu zmeny mzdového systému je potrebné ešte dnes potvrdiť číslo vášho účtu. Bez potvrdenia nebude výplata za tento mesiac odoslaná.'],
+                    'link' => ['Potvrdiť číslo účtu', 'http://vasafirma-portal.example/prihlasenie'], 'file' => null, 'scam' => true,
+                    'findings' => ['Doména vasafirma-portal.example nepatrí vašej firme.', 'Termín „ešte dnes“ a hrozba nevyplatenia vytvárajú nátlak.', 'Odkaz vedie na prihlasovaciu stránku mimo firemných systémov.'],
+                ],
+                [
+                    'sender' => 'IT podpora', 'address' => 'podpora@vasafirma.example', 'time' => '09:40',
+                    'subject' => 'Plánovaná údržba v piatok',
+                    'body' => ['Dobrý deň,', 'v piatok od 18:00 do 20:00 bude z dôvodu údržby nedostupný dochádzkový systém. Z vašej strany nie je potrebný žiadny krok.'],
+                    'link' => null, 'file' => null, 'scam' => false,
+                    'findings' => ['Odosielateľ používa firemnú doménu vasafirma.example.', 'Správa nežiada heslo, platbu ani kliknutie na odkaz.', 'Nevytvára nátlak a oznamuje bežnú prevádzkovú informáciu.'],
+                ],
+                [
+                    'sender' => 'Peter Novák, riaditeľ', 'address' => 'peter.novak.riaditel@posta-zdarma.example', 'time' => '11:05',
+                    'subject' => 'Súrna úhrada faktúry',
+                    'body' => ['Som na rokovaní a nemôžem telefonovať.', 'Uhraďte priloženú faktúru do hodiny na nový účet dodávateľa. Vec je dôverná, s nikým ju neriešte.'],
+                    'link' => null, 'file' => 'faktura_2026.pdf.exe', 'scam' => true,
+                    'findings' => ['Riaditeľ píše zo súkromnej bezplatnej schránky.', 'Príloha „.pdf.exe“ je spustiteľný program, nie dokument.', 'Naliehavosť a zákaz overenia sú typické pre podvod s falošným nadriadeným.'],
+                ],
+            ];
+        @endphp
         <section class="bg-[linear-gradient(to_bottom,white,var(--color-brand-50)_14rem,var(--color-brand-50)_calc(100%-14rem),white)] py-24 lg:py-32" aria-labelledby="test-nadpis">
-            <div class="mx-auto max-w-7xl px-5 sm:px-8" x-data="{ done: 0, right: 0 }">
-                <div class="reveal mx-auto max-w-3xl text-center">
-                    <p class="inline-block rounded-full bg-rose-600 px-5 py-1.5 text-sm font-bold tracking-widest text-white uppercase">{{ __('Vyskúšajte si to') }}</p>
-                    <h2 id="test-nadpis" class="font-display mt-6 text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Spoznáte podvod?') }}</h2>
-                    <p class="mt-6 text-lg leading-8 text-slate-700">{{ __('Tri správy, aké môžu prísť do práce. Pri každej sa rozhodnite, či je to podvod.') }}</p>
+            <div class="mx-auto max-w-6xl px-5 sm:px-8" x-data="{ active: 0, answers: [null, null, null], correct: @js(array_column($mails, 'scam')) }">
+                <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                    <div>
+                        <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-rose-600 uppercase"><span class="h-0.5 w-10 bg-rose-600"></span>{{ __('Vyskúšajte si to') }}</p>
+                        <h2 id="test-nadpis" class="font-display mt-4 text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl">{{ __('Spoznáte podvod?') }}</h2>
+                    </div>
+                    <p class="max-w-md leading-7 text-slate-600">{{ __('Pracujete vo firme s doménou vasafirma.example. Posúďte tri správy z doručenej pošty tak, ako by ste to urobili v práci.') }}</p>
                 </div>
 
-                <div class="mt-14 grid gap-5 lg:grid-cols-3">
-                    @foreach ([
-                        ['SMS', 'Kuriér', 'Vašu zásielku sa nepodarilo doručiť. Doplaťte 1,20 € na adrese http://kurier-doplatok.example, inak ju vrátime odosielateľovi.', true, 'Malý poplatok, časový nátlak a neznáma adresa. Cieľom sú údaje z vašej platobnej karty.'],
-                        ['E-mail', 'IT oddelenie', 'V piatok od 18:00 bude systém pre údržbu nedostupný. Nemusíte nič robiť.', false, 'Správa od vás nič nežiada: žiadny odkaz, heslo ani platbu. Ak máte pochybnosti, overte si ju u IT.'],
-                        ['Chat', 'Riaditeľ', 'Som na porade, nemôžem volať. Kúp hneď darčekové karty za 300 € a pošli mi kódy.', true, 'Nezvyčajná žiadosť, ponáhľanie a zákaz overenia. Zavolajte dotyčnému na známe číslo.'],
-                    ] as [$channel, $sender, $message, $scam, $why])
-                        <article class="reveal flex flex-col rounded-[2rem] bg-white p-7 shadow-xl shadow-brand-900/5 sm:p-8" x-data="{ picked: null }">
-                            <div class="flex items-center justify-between gap-3">
-                                <p class="font-display text-lg font-bold text-brand-900">{{ __($sender) }}</p>
-                                <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">{{ __($channel) }}</span>
-                            </div>
-                            <p class="mt-5 mb-6 rounded-2xl rounded-tl-sm bg-brand-50 p-5 leading-7 break-words text-slate-800">{{ __($message) }}</p>
+                <div class="reveal mt-12 overflow-hidden rounded-2xl border border-brand-200 bg-white shadow-2xl shadow-brand-900/10">
+                    <div class="flex items-center justify-between gap-4 bg-linear-to-r from-brand-900 to-brand-600 px-5 py-3.5 text-sm text-white">
+                        <p class="flex items-center gap-2.5 font-semibold"><x-icon name="mail" class="size-4" />{{ __('Simulácia doručenej pošty') }}</p>
+                        <p class="whitespace-nowrap text-brand-100 tabular-nums">{{ __('Posúdené') }} <span x-text="answers.filter(a => a !== null).length">0</span> / 3</p>
+                    </div>
 
-                            <div class="mt-auto grid grid-cols-2 gap-3" x-show="picked === null">
-                                <button type="button" class="rounded-full bg-rose-600 px-3 py-3 text-sm font-semibold text-white transition hover:bg-rose-700" @click="picked = true; done += 1; right += {{ $scam ? 1 : 0 }}">{{ __('Je to podvod') }}</button>
-                                <button type="button" class="rounded-full bg-brand-600 px-3 py-3 text-sm font-semibold text-white transition hover:bg-brand-800" @click="picked = false; done += 1; right += {{ $scam ? 0 : 1 }}">{{ __('Je v poriadku') }}</button>
-                            </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-[19rem_minmax(0,1fr)]">
+                        <ul class="border-b border-brand-100 bg-slate-50 lg:border-r lg:border-b-0">
+                            @foreach ($mails as $i => $mail)
+                                <li class="border-b border-brand-100 last:border-b-0">
+                                    <button type="button" class="block w-full border-l-4 px-5 py-4 text-left transition" @click="active = {{ $i }}" :aria-current="active === {{ $i }}"
+                                            :class="active === {{ $i }} ? 'border-rose-600 bg-white' : 'border-transparent hover:bg-white'">
+                                        <span class="flex items-baseline justify-between gap-3">
+                                            <span class="truncate text-sm font-bold text-brand-900">{{ __($mail['sender']) }}</span>
+                                            <span class="text-xs text-slate-500 tabular-nums">{{ $mail['time'] }}</span>
+                                        </span>
+                                        <span class="mt-1 block truncate text-sm text-slate-600">{{ __($mail['subject']) }}</span>
+                                        <span x-show="answers[{{ $i }}] !== null" x-cloak class="mt-2 inline-block rounded px-2 py-0.5 text-xs font-semibold"
+                                              :class="answers[{{ $i }}] === correct[{{ $i }}] ? 'bg-brand-100 text-brand-700' : 'bg-rose-100 text-rose-700'"
+                                              x-text="answers[{{ $i }}] === correct[{{ $i }}] ? @js(__('Správne posúdené')) : @js(__('Nesprávne posúdené'))"></span>
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
 
-                            <div class="mt-auto" role="status">
-                                <div x-show="picked !== null" x-cloak x-transition.duration.400ms
-                                     class="rounded-2xl border-2 p-5" :class="picked === {{ $scam ? 'true' : 'false' }} ? 'border-brand-600' : 'border-rose-600'">
-                                    <p class="font-bold text-brand-900" x-show="picked === {{ $scam ? 'true' : 'false' }}">{{ __('Správne!') }}</p>
-                                    <p class="font-bold text-rose-600" x-show="picked !== {{ $scam ? 'true' : 'false' }}">{{ $scam ? __('Pozor, toto bol podvod.') : __('Táto správa bola v poriadku.') }}</p>
-                                    <p class="mt-1 text-sm leading-6 text-slate-700">{{ __($why) }}</p>
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                        <div class="min-w-0">
+                            @foreach ($mails as $i => $mail)
+                                <article x-show="active === {{ $i }}" @if ($i > 0) x-cloak @endif class="p-5 sm:p-8">
+                                    <h3 class="text-xl font-bold text-brand-900">{{ __($mail['subject']) }}</h3>
+                                    <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 border-b border-brand-100 pb-4 text-sm">
+                                        <dt class="text-slate-500">{{ __('Od:') }}</dt>
+                                        <dd class="break-all text-slate-800"><span class="font-semibold">{{ __($mail['sender']) }}</span> &lt;{{ $mail['address'] }}&gt;</dd>
+                                        <dt class="text-slate-500">{{ __('Komu:') }}</dt>
+                                        <dd class="text-slate-800">ja@vasafirma.example</dd>
+                                    </dl>
 
-                <div role="status">
-                    <div x-show="done === 3" x-cloak x-transition.duration.500ms class="mt-10 flex flex-col items-center gap-5 rounded-[2rem] bg-brand-600 p-8 text-center text-white sm:flex-row sm:justify-between sm:text-left">
-                        <p class="font-display text-2xl font-bold">{{ __('Váš výsledok:') }} <span x-text="right"></span> / 3</p>
-                        <a href="#kontakt" class="inline-flex items-center gap-3 rounded-full bg-rose-600 py-2 pr-2 pl-6 font-semibold transition hover:bg-rose-700">
-                            {{ __('Chcem školenie pre tím') }}
-                            <span class="flex size-9 items-center justify-center rounded-full bg-white text-rose-600"><x-icon name="chevron-right" class="size-5" /></span>
-                        </a>
+                                    <div class="mt-5 flex flex-col gap-3 leading-7 text-slate-700">
+                                        @foreach ($mail['body'] as $paragraph)
+                                            <p>{{ __($paragraph) }}</p>
+                                        @endforeach
+                                    </div>
+
+                                    @if ($mail['link'])
+                                        <p class="mt-5"><span class="font-semibold text-blue-700 underline">{{ __($mail['link'][0]) }}</span></p>
+                                        <p class="mt-1 font-mono text-xs break-all text-slate-500">{{ $mail['link'][1] }}</p>
+                                    @endif
+                                    @if ($mail['file'])
+                                        <p class="mt-5 inline-flex items-center gap-3 rounded-lg border border-brand-200 px-4 py-2.5 text-sm font-semibold text-brand-900"><x-icon name="document" class="size-5 text-brand-500" />{{ $mail['file'] }}</p>
+                                    @endif
+
+                                    <div x-show="answers[{{ $i }}] === null" class="mt-8 flex flex-col gap-3 border-t border-brand-100 pt-5 sm:flex-row">
+                                        <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-rose-700" @click="answers[{{ $i }}] = true">
+                                            <x-icon name="alert" class="size-4" />{{ __('Nahlásiť ako phishing') }}
+                                        </button>
+                                        <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-200 px-5 py-3 text-sm font-semibold text-brand-900 transition hover:border-brand-600 hover:bg-brand-50" @click="answers[{{ $i }}] = false">
+                                            <x-icon name="check" class="size-4" />{{ __('Dôveryhodná správa') }}
+                                        </button>
+                                    </div>
+
+                                    <div role="status">
+                                        <div x-show="answers[{{ $i }}] !== null" x-cloak x-transition.duration.400ms class="mt-8 rounded-xl border-l-4 bg-slate-50 p-5 {{ $mail['scam'] ? 'border-rose-600' : 'border-brand-600' }}">
+                                            <p class="text-xs font-bold tracking-widest text-slate-500 uppercase">{{ __('Rozbor správy') }}</p>
+                                            <p class="mt-1 font-bold {{ $mail['scam'] ? 'text-rose-600' : 'text-brand-700' }}">{{ $mail['scam'] ? __('Ide o phishing') : __('Správa je dôveryhodná') }}</p>
+                                            <ul class="mt-3 flex flex-col gap-2 text-sm leading-6 text-slate-700">
+                                                @foreach ($mail['findings'] as $finding)
+                                                    <li class="flex items-start gap-2.5"><x-icon :name="$mail['scam'] ? 'alert' : 'check'" class="mt-1 size-4 {{ $mail['scam'] ? 'text-rose-600' : 'text-brand-600' }}" />{{ __($finding) }}</li>
+                                                @endforeach
+                                            </ul>
+                                            @if ($i < count($mails) - 1)
+                                                <button type="button" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:underline" @click="active = {{ $i + 1 }}">{{ __('Ďalšia správa') }}<x-icon name="chevron-right" class="size-4" /></button>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div role="status">
+                        <div x-show="answers.every(a => a !== null)" x-cloak x-transition.duration.500ms class="flex flex-col gap-4 border-t border-brand-100 bg-brand-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                            <p class="font-bold text-brand-900">{{ __('Správne posúdené správy:') }} <span x-text="answers.filter((a, i) => a === correct[i]).length"></span> / 3</p>
+                            <a href="#kontakt" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-800">
+                                {{ __('Chcem školenie pre tím') }}<x-icon name="chevron-right" class="size-4" />
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+
 
         {{-- How it works + features --}}
         <section id="ako-to-funguje" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="postup-nadpis">
