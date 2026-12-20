@@ -8,7 +8,7 @@
 
     <x-analytics-filter :filter="$filter" :action="route('trainer.analytics.index')" :departments="$departments" :courses="$courses" :quizzes="$quizzes" />
 
-    <div class="stat-grid mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="stat-grid mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:max-2xl:[&>*:last-child]:col-span-2 2xl:grid-cols-5">
         <x-stat :label="__('Zamestnanci')" :value="$summary['employees']" icon="users" />
         <x-stat :label="__('Absolvované testy')" :value="$summary['attempts']" icon="shield" />
         <x-stat :label="__('Priemerná úspešnosť')" :value="Format::percent($summary['average'])" icon="chart" />

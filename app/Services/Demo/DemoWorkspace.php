@@ -244,7 +244,11 @@ class DemoWorkspace
             $this->attempts->saveAnswer($attempt, $answer->question_id, $this->response($answer, mt_rand(1, 100) <= (int) round($skill * 100)));
         }
 
-        $this->attempts->submit($attempt);
+        $attempt = $this->attempts->submit($attempt);
+
+        // Generated in an instant; a believable duration keeps the statistics meaningful.
+        $seconds = mt_rand(150, 540);
+        $attempt->forceFill(['started_at' => $attempt->finished_at->copy()->subSeconds($seconds), 'time_spent_seconds' => $seconds])->save();
     }
 
     /**

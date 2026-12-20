@@ -55,6 +55,19 @@ class DemoAccessTest extends TestCase
         $this->assertSame($visitor, auth()->id());
     }
 
+    public function test_buttons_on_the_public_page_keep_working_after_the_demo_opened_in_a_new_tab(): void
+    {
+        $this->get(route('site.demo'))->assertSee('target="_blank"', false);
+        $token = session()->token();
+
+        $this->post(route('demo.start', 'zamestnanec'));
+        $this->assertSame($token, session()->token());
+
+        $this->post(route('demo.leave'));
+        $this->assertSame($token, session()->token());
+        $this->assertGuest();
+    }
+
     public function test_signed_in_customer_is_not_moved_into_the_demo(): void
     {
         $user = User::factory()->employee()->create();

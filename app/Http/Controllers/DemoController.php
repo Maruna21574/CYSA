@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\AuditAction;
 use App\Services\Audit\AuditLogger;
 use App\Services\Demo\DemoWorkspace;
+use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -32,8 +33,10 @@ class DemoController extends Controller
             ? $demo->admin()
             : ($demo->ensure()->users()->whereKey($visitorId)->first() ?? $demo->createVisitor());
 
-        Auth::guard('web')->login($user);
-        $request->session()->regenerate();
+        $this->keepingFormToken($request, function () use ($request, $user): void {
+            Auth::guard('web')->login($user);
+            $request->session()->regenerate();
+        });
 
         if ($role === 'zamestnanec') {
             $request->session()->put('demo_visitor', $user->id);
@@ -48,10 +51,22 @@ class DemoController extends Controller
     {
         abort_unless((bool) $request->user()?->isDemo(), 403);
 
-        Auth::guard('web')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $this->keepingFormToken($request, function () use ($request): void {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+        });
 
         return redirect()->route('site.demo');
+    }
+
+    /**
+     * The demo opens in a new tab while the public page stays open in the old one. Its buttons
+     * must keep working, so the form token survives the new session ID. Demo accounts only.
+     */
+    private function keepingFormToken(Request $request, Closure $change): void
+    {
+        $token = $request->session()->token();
+        $change();
+        $request->session()->put('_token', $token);
     }
 }
