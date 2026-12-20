@@ -68,6 +68,7 @@ enum AuditAction: string
 
     case ImpersonationStarted = 'auth.impersonation_started';
     case ImpersonationStopped = 'auth.impersonation_stopped';
+    case DemoStarted = 'auth.demo_started';
 
     public function label(): string
     {
@@ -122,6 +123,7 @@ enum AuditAction: string
             self::AiQuestionsRequested => __('Generovanie otázok pomocou AI'),
             self::ImpersonationStarted => __('Prepnutie na iný účet'),
             self::ImpersonationStopped => __('Návrat na pôvodný účet'),
+            self::DemoStarted => __('Vstup do ukážky'),
         };
     }
 }

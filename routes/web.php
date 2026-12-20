@@ -6,6 +6,7 @@ use App\Http\Controllers\AttemptResultController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\Employee;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\LandingController;
@@ -33,6 +34,11 @@ Route::get('/', [LandingController::class, 'show'])->name('home');
 Route::view('/sluzby', 'site.services')->name('site.services');
 Route::get('/sluzby/{slug}', [LandingController::class, 'service'])->name('site.service');
 Route::view('/ukazka', 'site.demo')->name('site.demo');
+Route::post('/ukazka/odist', [DemoController::class, 'leave'])->name('demo.leave');
+Route::post('/ukazka/{role}', [DemoController::class, 'start'])
+    ->whereIn('role', ['zamestnanec', 'admin'])
+    ->middleware('throttle:20,10')
+    ->name('demo.start');
 Route::view('/o-nas', 'site.about')->name('site.about');
 Route::view('/kurzy', 'site.courses')->name('site.courses');
 Route::get('/kurzy/{slug}', [LandingController::class, 'topic'])->name('site.topic');

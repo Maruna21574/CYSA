@@ -101,6 +101,14 @@ class User extends Authenticatable
         return $this->is_active && ($this->organization === null || $this->organization->is_active);
     }
 
+    /**
+     * An account of the public demo company: it may study and take tests, nothing else.
+     */
+    public function isDemo(): bool
+    {
+        return (bool) $this->organization?->getAttributeValue('is_demo');
+    }
+
     public function hasRole(UserRole ...$roles): bool
     {
         return in_array($this->role, $roles, true);

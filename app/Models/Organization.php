@@ -25,6 +25,7 @@ class Organization extends Model
         return [
             'settings' => 'array',
             'is_active' => 'boolean',
+            'is_demo' => 'boolean',
         ];
     }
 

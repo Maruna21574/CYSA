@@ -18,4 +18,7 @@ Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')
 
 Schedule::command('quiz:expire-attempts')->everyMinute()->withoutOverlapping();
 
+// Public demo: creates the sample company and removes old visitor accounts.
+Schedule::command('app:demo')->hourly()->withoutOverlapping();
+
 Schedule::command('notifications:deadlines')->hourly()->withoutOverlapping();

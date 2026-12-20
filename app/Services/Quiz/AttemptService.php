@@ -58,7 +58,7 @@ class AttemptService
      */
     public function waitsForLessons(Quiz $quiz, User $user): bool
     {
-        return $quiz->chapter_id === null && $quiz->purpose->followsLessons() && $this->progress->hasLessonsLeft($user, $quiz->course);
+        return $quiz->chapter_id === null && $quiz->purpose->followsLessons() && $this->progress->hasLessonsLeft($user, $quiz->loadMissing('course')->course);
     }
 
     private function lessonsReason(): string

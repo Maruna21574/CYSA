@@ -32,6 +32,23 @@ class CourseLibrary
 
     public function __construct(private QuestionService $questions) {}
 
+    /**
+     * What the library contains, for the public demo page.
+     *
+     * @return list<array{slug: string, title: string, description: string, lessons: int}>
+     */
+    public function catalogue(): array
+    {
+        $library = require __DIR__.'/library.php';
+
+        return array_map(fn (array $data): array => [
+            'slug' => $data['slug'],
+            'title' => $data['title'],
+            'description' => $data['description'],
+            'lessons' => count($this->lessons($data['slug'])),
+        ], [$library['programme'], ...$library['courses']]);
+    }
+
     public function isInstalled(Organization $organization): bool
     {
         return Course::withTrashed()

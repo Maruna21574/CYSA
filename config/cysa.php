@@ -9,6 +9,9 @@ return [
     | "disk" must be a disk from config/filesystems.php. The upload limit is also bounded
     | by PHP's upload_max_filesize and post_max_size on the server.
     */
+    // Public one-click demo with a sample company (see App\Services\Demo\DemoWorkspace).
+    'demo' => (bool) env('DEMO_ENABLED', true),
+
     // Where messages from the public contact form are delivered.
     'contact_email' => env('CONTACT_EMAIL', env('MAIL_FROM_ADDRESS')),
 

@@ -113,7 +113,7 @@
                         <span class="block font-medium text-slate-900">{{ $user->name }}</span>
                         <span class="block truncate text-slate-500">{{ $user->email }}</span>
                     </div>
-                    @if ($realUser && $impersonation->canSwitch($realUser))
+                    @if ($realUser && ! $user->isDemo() && $impersonation->canSwitch($realUser))
                         <a href="{{ route('impersonation.index') }}" class="flex w-full items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
                             <x-icon name="switch" class="size-4" />
                             {{ __('Prepnúť účet') }}
@@ -133,6 +133,10 @@
                 </div>
             </div>
         </header>
+
+        @if ($user->isDemo())
+            <x-demo-bar :user="$user" />
+        @endif
 
         @if ($impersonation->isActive())
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2 bg-amber-100 px-4 py-2 text-sm text-amber-950 sm:px-6 lg:px-8" role="status">
