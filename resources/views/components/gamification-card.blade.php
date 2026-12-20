@@ -25,8 +25,8 @@
         <div class="flex items-center gap-2">
             <x-icon name="fire" class="size-7 text-amber-300" />
             <div>
-                <p class="text-xl font-bold tabular-nums">{{ $stats->current_streak }}</p>
-                <p class="text-xs text-brand-100">{{ trans_choice('{0} dní v rade|{1} deň v rade|[2,4] dni v rade|[5,*] dní v rade', $stats->current_streak) }}</p>
+                <p class="text-xl font-bold tabular-nums">{{ $stats->activeStreak() }}</p>
+                <p class="text-xs text-brand-100">{{ trans_choice('{0} dní v rade|{1} deň v rade|[2,4] dni v rade|[5,*] dní v rade', $stats->activeStreak()) }}</p>
             </div>
         </div>
     </div>

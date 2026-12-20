@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Certificate;
 use App\Models\Course;
+use App\Models\CourseProgress;
 use App\Services\Certificates\CertificatePdf;
 use App\Services\Certificates\CertificateService;
 use Illuminate\Http\RedirectResponse;
@@ -30,7 +31,9 @@ class CertificateController extends Controller
             ->get()
             ->map(fn (Course $course): array => ['course' => $course, 'result' => $certificates->evaluate($user, $course)]);
 
-        return view('certificates.index', ['certificates' => $owned, 'inProgress' => $inProgress]);
+        $progress = CourseProgress::where('user_id', $user->id)->pluck('percentage', 'course_id');
+
+        return view('certificates.index', ['certificates' => $owned, 'inProgress' => $inProgress, 'progress' => $progress]);
     }
 
     public function download(Certificate $certificate, CertificatePdf $pdf): Response

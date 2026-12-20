@@ -49,10 +49,10 @@ class DemoQuizSeeder extends Seeder
 
         $pick = fn (string ...$keys): array => array_values(array_intersect_key($questions, array_flip($keys)));
 
-        $pre = $this->quiz($course, 'Vstupný test – čo už vieš o bezpečnosti?', QuizPurpose::PreTest, null, array_values($questions), [
+        $pre = $this->quiz($course, 'Vstupný test – čo už viete o bezpečnosti?', QuizPurpose::PreTest, null, array_values($questions), [
             'max_attempts' => 1, 'show_correct_answers' => ResultVisibility::Never,
         ]);
-        $post = $this->quiz($course, 'Výstupný test – čo si sa naučil', QuizPurpose::PostTest, null, array_values($questions), [
+        $post = $this->quiz($course, 'Výstupný test – čo ste sa naučili', QuizPurpose::PostTest, null, array_values($questions), [
             'max_attempts' => 1, 'shuffle_questions' => true, 'paired_quiz_id' => $pre->id,
         ]);
         $pre->forceFill(['paired_quiz_id' => $post->id])->save();

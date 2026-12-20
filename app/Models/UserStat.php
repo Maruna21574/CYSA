@@ -37,4 +37,12 @@ class UserStat extends Model
             'last_activity_date' => 'date',
         ];
     }
+
+    /**
+     * The streak to show: the stored one is over once a whole day passed without learning.
+     */
+    public function activeStreak(): int
+    {
+        return $this->last_activity_date?->greaterThanOrEqualTo(now()->subDay()->startOfDay()) ? $this->current_streak : 0;
+    }
 }

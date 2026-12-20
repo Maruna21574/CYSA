@@ -15,10 +15,19 @@ class ResultController extends Controller
     public function index(Request $request): View
     {
         $attempts = QuizAttempt::where('user_id', $request->user()->id)
-            ->with('quiz.course:id,title')
+            ->with('quiz.course:id,title,cover_path')
             ->latest('started_at')
             ->paginate(20);
 
-        return view('employee.results.index', ['attempts' => $attempts]);
+        // Statistics and the chart cover every attempt whose score the employee may see, newest first.
+        $scored = QuizAttempt::where('user_id', $request->user()->id)
+            ->whereNotNull('finished_at')
+            ->with('quiz')
+            ->latest('started_at')
+            ->get()
+            ->filter(fn (QuizAttempt $attempt): bool => $attempt->scoreIsVisible())
+            ->values();
+
+        return view('employee.results.index', ['attempts' => $attempts, 'scored' => $scored]);
     }
 }
