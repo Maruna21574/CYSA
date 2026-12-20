@@ -17,7 +17,7 @@
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.4",
         "smalot/pdfparser": "^2.12",
-        "symfony/html-sanitizer": "^8.0"
+        "symfony/html-sanitizer": "^7.4.27 || ^8.1.15"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -28,6 +28,15 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "phpunit/phpunit": "^12.5.12"
+    },
+    "conflict": {
+        "symfony/error-handler": ">=8.0,<8.1.15",
+        "symfony/http-foundation": ">=8.0,<8.1.15",
+        "symfony/http-kernel": ">=8.0,<8.1.15",
+        "symfony/mailer": ">=8.0,<8.1.15",
+        "symfony/mime": ">=8.0,<8.1.15",
+        "symfony/routing": ">=8.0,<8.1.15",
+        "symfony/yaml": ">=8.0,<8.1.15"
     },
     "autoload": {
         "psr-4": {
