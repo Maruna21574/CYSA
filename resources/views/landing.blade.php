@@ -83,8 +83,8 @@
 
     <main id="obsah">
         {{-- Hero --}}
-        <section class="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-white pt-28 pb-20 text-brand-900">
-            <canvas data-hero-canvas class="absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
+        <section class="relative isolate flex min-h-[min(100svh,58rem)] items-center overflow-hidden bg-linear-to-b from-brand-100 via-brand-50 to-white pt-28 pb-20 text-brand-900">
+            <canvas data-hero-canvas class="absolute inset-0 -z-10 size-full [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" aria-hidden="true"></canvas>
 
             <div class="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
                 <div class="lg:col-span-6">
@@ -219,7 +219,7 @@
         </section>
 
         {{-- About: the lead as a large statement, the rest as two cards next to the numbers --}}
-        <section id="o-nas" class="scroll-mt-20 bg-brand-50 py-24 lg:py-32" aria-labelledby="o-nas-nadpis">
+        <section id="o-nas" class="scroll-mt-20 bg-[linear-gradient(to_bottom,white,var(--color-brand-50)_14rem,var(--color-brand-50)_calc(100%-14rem),white)] py-24 lg:py-32" aria-labelledby="o-nas-nadpis">
             <div class="mx-auto max-w-7xl px-5 sm:px-8">
                 <div class="reveal mx-auto max-w-4xl text-center">
                     <h2 id="o-nas-nadpis" class="inline-block rounded-full bg-rose-600 px-5 py-1.5 text-sm font-bold tracking-widest text-white uppercase">{{ __('O nás') }}</h2>
@@ -273,7 +273,7 @@
         </section>
 
         {{-- How it works + features --}}
-        <section id="ako-to-funguje" class="mx-auto max-w-7xl scroll-mt-20 border-t border-brand-100 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="postup-nadpis">
+        <section id="ako-to-funguje" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="postup-nadpis">
             <h2 id="postup-nadpis" class="reveal font-display text-center text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Ako to funguje') }}</h2>
 
             <ol class="relative mt-16 grid gap-10 lg:grid-cols-4 lg:gap-6">
