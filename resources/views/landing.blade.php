@@ -93,14 +93,17 @@
 
             <div class="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
                 <div class="lg:col-span-7">
-                    <h1 class="font-display text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl xl:text-[5.5rem]">
-                        <span class="rise block">{{ __('Útočníkovi') }}</span>
-                        <span class="rise block [--delay:.12s]">{{ __('stačí jeden klik.') }}</span>
-                        <span class="rise block text-slate-500 [--delay:.35s]">{{ __('Naučte tím,') }}</span>
-                        <span class="rise block text-slate-500 [--delay:.47s]">{{ __('ktorý neklikne.') }}</span>
+                    <p class="rise mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-sm font-semibold text-brand-100">
+                        <x-icon name="sparkles" class="size-4 text-accent" />{{ __('Pre firmy a organizácie') }}
+                    </p>
+                    <h1 class="font-display text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl xl:text-7xl">
+                        <span class="rise block [--delay:.1s]">{{ __('Kybernetická') }}</span>
+                        <span class="rise block [--delay:.22s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('bezpečnosť') }}</span> {{ __('pre') }}</span>
+                        <span class="rise block [--delay:.34s]"><span class="underline decoration-accent decoration-4 underline-offset-8">{{ __('firmy') }}</span></span>
                     </h1>
-                    <p class="rise mt-8 max-w-lg text-lg leading-8 text-slate-300 [--delay:.65s]">
-                        {{ __('Kurzy kybernetickej bezpečnosti pre firmy a organizácie. S testami, certifikátmi a prehľadom, kto má školenie za sebou.') }}
+                    <p class="rise mt-8 max-w-lg text-lg leading-8 text-slate-300 [--delay:.55s]">
+                        <strong class="font-semibold text-white">{{ __('Pre zamestnancov firiem a organizácií.') }}</strong>
+                        {{ __('Online kurzy kybernetickej bezpečnosti, testy s okamžitým vyhodnotením a certifikáty o absolvovaní.') }}
                     </p>
                     <div class="rise mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8 [--delay:.8s]">
                         <a href="#kontakt" class="{{ $primary }}">{{ __('Chcem ukážku') }}<x-icon name="chevron-right" class="size-4" /></a>
