@@ -164,211 +164,232 @@
             </div>
         </section>
 
-        {{-- Services --}}
-        <section id="sluzby" class="mx-auto max-w-6xl scroll-mt-28 px-4 pt-20 sm:px-6" aria-labelledby="sluzby-nadpis">
-            <div class="mx-auto max-w-2xl text-center">
-                <p class="text-sm font-bold tracking-wider text-brand-600 uppercase">{{ __('Služby') }}</p>
-                <h2 id="sluzby-nadpis" class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ __('Pre koho je CYSA') }}</h2>
-                <p class="mt-4 text-lg text-slate-600">{{ __('Jedna platforma pre vedenie, školiteľov aj zamestnancov.') }}</p>
+        {{-- Services: an asymmetric grid, each card with a small picture of what it is about --}}
+        <section id="sluzby" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="sluzby-nadpis">
+            <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                <div>
+                    <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-rose-600 uppercase"><span class="h-0.5 w-10 bg-rose-600"></span>{{ __('Služby') }}</p>
+                    <h2 id="sluzby-nadpis" class="font-display mt-4 text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Pre koho je CYSA') }}</h2>
+                </div>
+                <p class="max-w-sm text-lg leading-8 text-slate-600">{{ __('Jedna platforma pre vedenie, školiteľov aj zamestnancov.') }}</p>
             </div>
 
-            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-14 grid gap-5 lg:grid-cols-12">
                 @foreach ($services as [$icon, $audience, $title, $items])
-                    <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl">
-                        <span class="absolute inset-x-0 top-0 h-1 bg-brand-600 transition group-hover:bg-accent" aria-hidden="true"></span>
+                    @php
+                        $wide = $loop->first || $loop->last;
+                        $filled = $loop->first;
+                    @endphp
+                    <article @class([
+                        'reveal group relative flex flex-col gap-8 overflow-hidden rounded-[2rem] p-8 transition duration-300 hover:-translate-y-1 sm:p-10',
+                        'lg:col-span-7 sm:flex-row sm:items-stretch' => $wide,
+                        'lg:col-span-5' => ! $wide,
+                        'bg-brand-600 text-white shadow-2xl shadow-brand-900/25' => $filled,
+                        'bg-brand-50 hover:shadow-xl hover:shadow-brand-900/10' => ! $filled,
+                    ])>
+                        <div class="flex flex-1 flex-col">
+                            <p @class(['text-xs font-bold tracking-widest uppercase', 'text-rose-300' => $filled, 'text-rose-600' => ! $filled])>{{ __($audience) }}</p>
+                            <h3 @class(['font-display mt-2 text-3xl font-bold tracking-tight', 'text-brand-900' => ! $filled])>{{ __($title) }}</h3>
+                            <ul @class(['mt-6 flex flex-col gap-3', 'text-brand-100' => $filled, 'text-slate-700' => ! $filled])>
+                                @foreach ($items as $item)
+                                    <li class="flex items-start gap-3"><x-icon name="check" @class(['mt-1 size-4', 'text-rose-400' => $filled, 'text-rose-600' => ! $filled]) />{{ __($item) }}</li>
+                                @endforeach
+                            </ul>
+                            <a href="#kontakt" @class(['mt-auto inline-flex items-center gap-2 pt-8 font-semibold', 'text-white' => $filled, 'text-brand-600' => ! $filled])>
+                                {{ __('Mám záujem') }}<x-icon name="chevron-right" class="size-4 transition group-hover:translate-x-1.5" />
+                            </a>
+                        </div>
 
-                        <span class="flex size-12 items-center justify-center rounded-xl bg-brand-600 text-white transition group-hover:bg-accent">
-                            <x-icon :name="$icon" class="size-6" />
-                        </span>
-                        <p class="mt-5 text-xs font-bold tracking-wider text-slate-500 uppercase">{{ __($audience) }}</p>
-                        <h3 class="mt-1 text-xl font-extrabold text-brand-700">{{ __($title) }}</h3>
-
-                        <ul class="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-5 text-sm text-slate-700">
-                            @foreach ($items as $item)
-                                <li class="flex items-start gap-3">
-                                    <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-                                        <x-icon name="check" class="size-3.5" />
-                                    </span>
-                                    {{ __($item) }}
-                                </li>
-                            @endforeach
-                        </ul>
-
-                        <a href="#kontakt" class="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-brand-600 hover:text-brand-800">
-                            {{ __('Mám záujem') }}<x-icon name="chevron-right" class="size-4 transition group-hover:translate-x-1" />
-                        </a>
+                        @if ($loop->first)
+                            <div class="flex w-full shrink-0 flex-col justify-end gap-4 self-end rounded-2xl bg-white p-6 sm:w-56" aria-hidden="true">
+                                @foreach (['w-[92%] bg-brand-600', 'w-[78%] bg-accent', 'w-[64%] bg-brand-400', 'w-[38%] bg-rose-500'] as $bar)
+                                    <div class="h-3 rounded-full bg-brand-50"><div class="h-3 rounded-full {{ $bar }}"></div></div>
+                                @endforeach
+                            </div>
+                        @elseif ($loop->last)
+                            <div class="flex w-full shrink-0 rotate-3 flex-col items-center justify-center gap-3 self-center rounded-2xl border-4 border-double border-brand-200 bg-white p-6 text-center shadow-lg transition duration-300 group-hover:rotate-0 sm:w-52" aria-hidden="true">
+                                <span class="flex size-14 items-center justify-center rounded-full bg-rose-600 text-white"><x-icon name="badge" class="size-8" /></span>
+                                <p class="font-display font-bold text-brand-900">{{ __('Certifikát') }}</p>
+                                <span class="h-2 w-28 rounded-full bg-brand-100"></span>
+                                <span class="h-2 w-20 rounded-full bg-brand-100"></span>
+                            </div>
+                        @else
+                            <span class="absolute -top-6 -right-6 text-brand-100" aria-hidden="true"><x-icon :name="$icon" class="size-40" /></span>
+                        @endif
                     </article>
                 @endforeach
             </div>
         </section>
 
         {{-- About --}}
-        <section id="o-nas" class="mx-auto grid max-w-6xl scroll-mt-28 items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-2" aria-labelledby="o-nas-nadpis">
-            <div>
-                <h2 id="o-nas-nadpis" class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ __('O nás') }}</h2>
-                <p class="mt-6 text-lg text-slate-700">
-                    {{ __('CYSA pomáha firmám a organizáciám vzdelávať zamestnancov v kybernetickej bezpečnosti. Kurzy sa zameriavajú na situácie, s ktorými sa ľudia stretávajú pri každodennej práci.') }}
-                </p>
-                <p class="mt-4 text-slate-700">
-                    {{ __('Naším cieľom je, aby sa bezpečné správanie na internete učilo prakticky, na príkladoch z praxe – a aby firma vedela zmerať, čo sa zamestnanci naozaj naučili.') }}
-                </p>
-                <p class="mt-4 text-slate-700">
-                    {{ __('Rovnaké základy – rozpoznať phishing, chrániť heslá a osobné údaje – dnes potrebuje každý zamestnanec. Preto CYSA ponúka kurzy ako povinné bezpečnostné školenie s dokladom o absolvovaní.') }}
-                </p>
+        <section id="o-nas" class="scroll-mt-20 bg-brand-50 py-24 lg:py-32" aria-labelledby="o-nas-nadpis">
+            <div class="mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-12">
+                <div class="reveal lg:col-span-6">
+                    <h2 id="o-nas-nadpis" class="font-display text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('O nás') }}</h2>
+                    <p class="mt-8 border-l-4 border-rose-600 pl-6 text-xl leading-9 text-brand-900">
+                        {{ __('CYSA pomáha firmám a organizáciám vzdelávať zamestnancov v kybernetickej bezpečnosti. Kurzy sa zameriavajú na situácie, s ktorými sa ľudia stretávajú pri každodennej práci.') }}
+                    </p>
+                    <p class="mt-6 leading-8 text-slate-600">
+                        {{ __('Naším cieľom je, aby sa bezpečné správanie na internete učilo prakticky, na príkladoch z praxe – a aby firma vedela zmerať, čo sa zamestnanci naozaj naučili.') }}
+                    </p>
+                    <p class="mt-4 leading-8 text-slate-600">
+                        {{ __('Rovnaké základy – rozpoznať phishing, chrániť heslá a osobné údaje – dnes potrebuje každý zamestnanec. Preto CYSA ponúka kurzy ako povinné bezpečnostné školenie s dokladom o absolvovaní.') }}
+                    </p>
+                </div>
+
+                <dl class="reveal grid grid-cols-2 content-center lg:col-span-6">
+                    @foreach ([['8', 'tém kybernetickej bezpečnosti'], ['6', 'typov otázok v testoch'], ['24/7', 'prístup z počítača aj mobilu'], ['GDPR', 'bezpečné spracovanie údajov']] as [$value, $label])
+                        <div @class(['flex flex-col border-brand-200 p-6 sm:p-10', 'border-r' => $loop->odd, 'border-b' => $loop->index < 2])>
+                            <dt class="mt-3 text-slate-600">{{ __($label) }}</dt>
+                            <dd @class(['font-display order-first text-5xl font-bold tracking-tight sm:text-6xl', 'text-rose-600' => $loop->first || $loop->last, 'text-brand-600' => ! $loop->first && ! $loop->last])>{{ $value }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
             </div>
-            <dl class="grid grid-cols-2 gap-4">
-                @foreach ([['8', 'tém kybernetickej bezpečnosti'], ['6', 'typov otázok v testoch'], ['24/7', 'prístup z počítača aj mobilu'], ['GDPR', 'bezpečné spracovanie údajov']] as [$value, $label])
-                    <div class="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                        <dt class="text-sm text-slate-600">{{ __($label) }}</dt>
-                        <dd class="order-first text-3xl font-extrabold text-brand-700">{{ $value }}</dd>
-                    </div>
-                @endforeach
-            </dl>
         </section>
 
         {{-- Course topics --}}
-        <section id="kurzy" class="scroll-mt-28 bg-slate-50 py-24" aria-labelledby="kurzy-nadpis">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6">
-                <h2 id="kurzy-nadpis" class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ __('Aké kurzy u nás nájdete') }}</h2>
-                <p class="mt-3 max-w-2xl text-slate-700">{{ __('Každá téma obsahuje výklad, študijné materiály a krátke testy s vysvetlením správnych odpovedí. Firemní školitelia si môžu vytvárať vlastné kurzy.') }}</p>
+        <section id="kurzy" class="relative isolate scroll-mt-20 overflow-hidden bg-brand-950 py-24 text-white lg:py-32" aria-labelledby="kurzy-nadpis">
+            <div class="pointer-events-none absolute -top-72 -right-48 -z-10 size-[48rem] rounded-full border-[6rem] border-white/[0.03]" aria-hidden="true"></div>
 
-                <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($topics as [$icon, $title, $text])
-                        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
-                            <span class="mb-4 inline-flex rounded-xl bg-brand-50 p-3 text-brand-600"><x-icon :name="$icon" class="size-6" /></span>
-                            <h3 class="font-bold text-slate-900">{{ __($title) }}</h3>
-                            <p class="mt-2 text-sm text-slate-600">{{ __($text) }}</p>
-                        </article>
-                    @endforeach
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="reveal max-w-2xl">
+                    <h2 id="kurzy-nadpis" class="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{{ __('Aké kurzy u nás nájdete') }}</h2>
+                    <p class="mt-6 text-lg leading-8 text-brand-200">{{ __('Každá téma obsahuje výklad, študijné materiály a krátke testy s vysvetlením správnych odpovedí. Firemní školitelia si môžu vytvárať vlastné kurzy.') }}</p>
                 </div>
+
+                <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($topics as [$icon, $title, $text])
+                        <li class="reveal group relative overflow-hidden rounded-3xl bg-white/[0.06] p-7 ring-1 ring-white/10 transition duration-300 ring-inset hover:bg-white hover:text-brand-900">
+                            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-rose-600 transition duration-500 group-hover:scale-x-100" aria-hidden="true"></span>
+                            <div class="flex items-center justify-between">
+                                <span class="flex size-12 items-center justify-center rounded-2xl bg-accent/20 text-accent transition group-hover:bg-rose-600 group-hover:text-white"><x-icon :name="$icon" class="size-6" /></span>
+                                <span class="font-display text-4xl font-bold text-white/10 tabular-nums transition group-hover:text-brand-100" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            </div>
+                            <h3 class="mt-8 text-lg font-bold">{{ __($title) }}</h3>
+                            <p class="mt-2 text-sm leading-6 text-brand-200 transition group-hover:text-slate-600">{{ __($text) }}</p>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
         </section>
 
         {{-- How it works + features --}}
-        <section id="ako-to-funguje" class="mx-auto max-w-6xl scroll-mt-28 px-4 py-24 sm:px-6" aria-labelledby="postup-nadpis">
-            <h2 id="postup-nadpis" class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ __('Ako to funguje') }}</h2>
-            <ol class="mt-10 grid gap-6 md:grid-cols-4">
+        <section id="ako-to-funguje" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="postup-nadpis">
+            <h2 id="postup-nadpis" class="reveal font-display text-center text-4xl font-bold tracking-tight text-brand-900 sm:text-5xl lg:text-6xl">{{ __('Ako to funguje') }}</h2>
+
+            <ol class="relative mt-16 grid gap-10 lg:grid-cols-4 lg:gap-6">
+                <li class="absolute top-8 right-[12.5%] left-[12.5%] hidden h-0.5 bg-gradient-to-r from-brand-600 via-accent to-rose-600 lg:block" aria-hidden="true"></li>
                 @foreach ($steps as [$title, $text])
-                    <li class="relative rounded-2xl border border-slate-200 p-6">
-                        <span class="flex size-10 items-center justify-center rounded-full bg-accent text-lg font-bold text-white">{{ $loop->iteration }}</span>
-                        <h3 class="mt-4 font-bold text-slate-900">{{ __($title) }}</h3>
-                        <p class="mt-2 text-sm text-slate-600">{{ __($text) }}</p>
+                    <li class="reveal relative flex gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
+                        <span @class(['font-display flex size-16 shrink-0 items-center justify-center rounded-full text-2xl font-bold text-white ring-8 ring-white', 'bg-rose-600' => $loop->last, 'bg-brand-600' => ! $loop->last])>{{ $loop->iteration }}</span>
+                        <div class="lg:mt-6 lg:px-3">
+                            <h3 class="text-lg font-bold text-brand-900">{{ __($title) }}</h3>
+                            <p class="mt-2 leading-7 text-slate-600">{{ __($text) }}</p>
+                        </div>
                     </li>
                 @endforeach
             </ol>
 
-            <h3 class="mt-20 text-2xl font-extrabold text-slate-900">{{ __('Všetko, čo vaša firma potrebuje, na jednom mieste') }}</h3>
-            <ul class="mt-6 grid gap-x-8 gap-y-3 text-slate-700 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($features as $feature)
-                    <li class="flex items-start gap-2"><x-icon name="check-circle" class="mt-0.5 size-5 shrink-0 text-brand-600" />{{ __($feature) }}</li>
-                @endforeach
-            </ul>
+            <div class="reveal mt-24 rounded-[2rem] border border-brand-100 p-8 shadow-xl shadow-brand-900/5 sm:p-12">
+                <h3 class="font-display text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">{{ __('Všetko, čo vaša firma potrebuje, na jednom mieste') }}</h3>
+                <ul class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($features as $feature)
+                        <li class="flex items-center gap-4 text-slate-700">
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600"><x-icon name="check" class="size-4" /></span>{{ __($feature) }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </section>
 
         {{-- Contact --}}
-        <section id="kontakt" class="relative isolate scroll-mt-28 overflow-hidden bg-brand-600 py-24 text-white" aria-labelledby="kontakt-nadpis">
-            {{-- Decorative circles --}}
-            <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-                <div class="absolute -top-40 -left-40 size-[32rem] rounded-full border-[5rem] border-white/5"></div>
-                <div class="absolute -right-24 -bottom-48 size-[28rem] rounded-full bg-accent/20 blur-3xl"></div>
-            </div>
-
-            <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-5">
-                <div class="lg:col-span-2">
-                    <p class="text-sm font-bold tracking-wider text-brand-200 uppercase">{{ __('Kontakt') }}</p>
-                    <h2 id="kontakt-nadpis" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ __('Máte záujem alebo otázku?') }}</h2>
-                    <p class="mt-4 text-lg leading-8 text-brand-100">{{ __('Chcete platformu vyskúšať vo vašej firme alebo máte otázku ku kurzom? Napíšte nám – ozveme sa čo najskôr.') }}</p>
-
-                    <ul class="mt-10 flex flex-col gap-4">
-                        @if (config('cysa.contact_email'))
-                            <li>
-                                <a href="mailto:{{ config('cysa.contact_email') }}" class="group flex items-center gap-4 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 transition hover:bg-white/10">
-                                    <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-white"><x-icon name="mail" class="size-5" /></span>
-                                    <span>
-                                        <span class="block text-xs font-semibold tracking-wider text-brand-200 uppercase">{{ __('E-mail') }}</span>
-                                        <span class="block font-semibold group-hover:underline">{{ config('cysa.contact_email') }}</span>
-                                    </span>
-                                </a>
-                            </li>
-                        @endif
-                        <li>
-                            <a href="{{ route('certificates.verify') }}" class="group flex items-center gap-4 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 transition hover:bg-white/10">
-                                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-white"><x-icon name="badge" class="size-5" /></span>
-                                <span>
-                                    <span class="block text-xs font-semibold tracking-wider text-brand-200 uppercase">{{ __('Certifikáty') }}</span>
-                                    <span class="block font-semibold group-hover:underline">{{ __('Overenie certifikátu') }}</span>
-                                </span>
-                            </a>
-                        </li>
-                    </ul>
+        <section id="kontakt" class="scroll-mt-20 px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="kontakt-nadpis">
+            <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-brand-600 py-20 text-white lg:py-28">
+                <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+                    <div class="absolute -top-40 -left-40 size-[32rem] rounded-full border-[5rem] border-white/5"></div>
+                    <div class="absolute -right-32 -bottom-52 size-[34rem] rounded-full bg-rose-600/40 blur-3xl"></div>
                 </div>
 
-                <div class="rounded-3xl bg-white p-6 text-slate-900 shadow-2xl ring-1 ring-black/5 sm:p-10 lg:col-span-3">
-                    @if (session('contact_sent'))
-                        <div class="flex flex-col items-center py-10 text-center" role="status">
-                            <span class="rounded-full bg-accent/15 p-3 text-accent"><x-icon name="check" class="size-8" /></span>
-                            <p class="mt-4 text-xl font-bold">{{ __('Ďakujeme, správa bola odoslaná.') }}</p>
-                            <p class="mt-1 text-slate-600">{{ __('Ozveme sa vám čo najskôr.') }}</p>
-                        </div>
-                    @else
-                        <h3 class="text-xl font-extrabold text-brand-700">{{ __('Napíšte nám') }}</h3>
-                        <p class="mt-1 mb-6 text-sm text-slate-500">{{ __('Polia označené ako nepovinné nemusíte vypĺňať.') }}</p>
-                        @if (session('error'))
-                            <p class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{{ session('error') }}</p>
-                        @endif
-                        <form method="POST" action="{{ route('contact.store') }}" class="grid gap-4 sm:grid-cols-2">
-                            @csrf
-                            {{-- Honeypot for bots - hidden from people and screen readers --}}
-                            <div class="hidden" aria-hidden="true">
-                                <label for="website">Website</label>
-                                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-                            </div>
+                <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-5">
+                    <div class="reveal lg:col-span-2">
+                        <p class="flex items-center gap-3 text-sm font-bold tracking-widest text-rose-300 uppercase"><span class="h-0.5 w-10 bg-rose-400"></span>{{ __('Kontakt') }}</p>
+                        <h2 id="kontakt-nadpis" class="font-display mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl">{{ __('Máte záujem alebo otázku?') }}</h2>
+                        <p class="mt-6 text-lg leading-8 text-brand-100">{{ __('Chcete platformu vyskúšať vo vašej firme alebo máte otázku ku kurzom? Napíšte nám – ozveme sa čo najskôr.') }}</p>
 
-                            <x-form.input name="name" :label="__('Meno a priezvisko')" required maxlength="100" autocomplete="name" />
-                            <x-form.input name="email" type="email" :label="__('E-mail')" required maxlength="255" autocomplete="email" />
-                            <x-form.input name="organization" :label="__('Firma / organizácia (nepovinné)')" maxlength="150" autocomplete="organization" />
-                            <x-form.select name="subject" :label="__('Téma')" :options="collect($subjects)->map(fn ($label) => __($label))->all()" required />
-                            <div class="sm:col-span-2">
-                                <x-form.textarea name="message" :label="__('Správa')" rows="5" required maxlength="3000" />
+                        <ul class="mt-10 flex flex-col gap-4">
+                            @if (config('cysa.contact_email'))
+                                <li>
+                                    <a href="mailto:{{ config('cysa.contact_email') }}" class="group flex items-center gap-4 rounded-full bg-white/10 p-2 pr-6 transition hover:bg-white hover:text-brand-900">
+                                        <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white"><x-icon name="mail" class="size-5" /></span>
+                                        <span class="min-w-0 font-semibold break-all">{{ config('cysa.contact_email') }}</span>
+                                    </a>
+                                </li>
+                            @endif
+                            <li>
+                                <a href="{{ route('certificates.verify') }}" class="group flex items-center gap-4 rounded-full bg-white/10 p-2 pr-6 transition hover:bg-white hover:text-brand-900">
+                                    <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-white"><x-icon name="badge" class="size-5" /></span>
+                                    <span class="font-semibold">{{ __('Overenie certifikátu') }}</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="reveal rounded-[2rem] bg-white p-6 text-slate-900 shadow-2xl sm:p-10 lg:col-span-3">
+                        @if (session('contact_sent'))
+                            <div class="flex flex-col items-center py-10 text-center" role="status">
+                                <span class="rounded-full bg-brand-50 p-3 text-brand-600"><x-icon name="check" class="size-8" /></span>
+                                <p class="mt-4 text-xl font-bold">{{ __('Ďakujeme, správa bola odoslaná.') }}</p>
+                                <p class="mt-1 text-slate-600">{{ __('Ozveme sa vám čo najskôr.') }}</p>
                             </div>
-                            <div class="sm:col-span-2">
-                                <x-form.checkbox name="consent" :label="__('Súhlasím so spracovaním uvedených údajov na účel odpovede na moju správu.')" />
-                            </div>
-                            <div class="sm:col-span-2">
-                                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-auto">
-                                    <x-icon name="mail" class="size-5" />{{ __('Odoslať správu') }}
-                                </button>
-                            </div>
-                        </form>
-                    @endif
+                        @else
+                            <h3 class="font-display text-2xl font-bold text-brand-900">{{ __('Napíšte nám') }}</h3>
+                            <p class="mt-1 mb-6 text-sm text-slate-500">{{ __('Polia označené ako nepovinné nemusíte vypĺňať.') }}</p>
+                            @if (session('error'))
+                                <p class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{{ session('error') }}</p>
+                            @endif
+                            <form method="POST" action="{{ route('contact.store') }}" class="grid gap-4 sm:grid-cols-2">
+                                @csrf
+                                {{-- Honeypot for bots - hidden from people and screen readers --}}
+                                <div class="hidden" aria-hidden="true">
+                                    <label for="website">Website</label>
+                                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                                </div>
+
+                                <x-form.input name="name" :label="__('Meno a priezvisko')" required maxlength="100" autocomplete="name" />
+                                <x-form.input name="email" type="email" :label="__('E-mail')" required maxlength="255" autocomplete="email" />
+                                <x-form.input name="organization" :label="__('Firma / organizácia (nepovinné)')" maxlength="150" autocomplete="organization" />
+                                <x-form.select name="subject" :label="__('Téma')" :options="collect($subjects)->map(fn ($label) => __($label))->all()" required />
+                                <div class="sm:col-span-2">
+                                    <x-form.textarea name="message" :label="__('Správa')" rows="5" required maxlength="3000" />
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <x-form.checkbox name="consent" :label="__('Súhlasím so spracovaním uvedených údajov na účel odpovede na moju správu.')" />
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <button type="submit" class="group flex w-full items-center justify-between gap-4 rounded-full bg-brand-600 py-2 pr-2 pl-7 font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                                        {{ __('Odoslať správu') }}
+                                        <span class="flex size-11 items-center justify-center rounded-full bg-rose-600 transition group-hover:translate-x-0.5"><x-icon name="chevron-right" class="size-5" /></span>
+                                    </button>
+                                </div>
+                            </form>
+                        @endif
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="relative overflow-hidden border-t-4 border-brand-600 bg-brand-50 text-sm text-slate-700">
-        {{-- Decorative circles --}}
-        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div class="absolute -top-24 -right-24 size-80 rounded-full bg-brand-100"></div>
-            <div class="absolute -bottom-32 -left-20 size-72 rounded-full border-[2.5rem] border-white/70"></div>
-        </div>
-
-        <div class="relative mx-auto max-w-6xl px-4 pt-16 pb-8 sm:px-6">
+    <footer class="bg-white pt-16 pb-8 text-sm text-slate-600">
+        <div class="mx-auto max-w-7xl px-5 sm:px-8">
             <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-                <div class="lg:col-span-4">
-                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-brand-600">
-                        <x-logo class="h-7" />
-                    </a>
-                    <p class="mt-4 max-w-xs leading-6 text-slate-600">
-                        {{ __('Online vzdelávacia platforma kybernetickej bezpečnosti pre firmy a organizácie. Kurzy, testy a certifikáty pre zamestnancov na jednom mieste.') }}
-                    </p>
-                    <a href="#kontakt" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
-                        {{ __('Chcem ukážku') }}<x-icon name="chevron-right" class="size-4" />
-                    </a>
+                <div class="lg:col-span-5">
+                    <a href="{{ route('home') }}" class="inline-block text-brand-600"><x-logo class="h-8" /></a>
+                    <p class="mt-5 max-w-xs leading-6">{{ __('Online vzdelávacia platforma kybernetickej bezpečnosti pre firmy a organizácie. Kurzy, testy a certifikáty pre zamestnancov na jednom mieste.') }}</p>
                 </div>
 
                 <nav class="lg:col-span-2" aria-labelledby="footer-platforma">
-                    <h2 id="footer-platforma" class="text-xs font-bold tracking-wider text-brand-600 uppercase">{{ __('Platforma') }}</h2>
+                    <h2 id="footer-platforma" class="text-xs font-bold tracking-widest text-rose-600 uppercase">{{ __('Platforma') }}</h2>
                     <ul class="mt-4 flex flex-col gap-3">
                         @foreach (['o-nas' => 'O nás', 'sluzby' => 'Služby', 'ako-to-funguje' => 'Ako to funguje', 'kontakt' => 'Kontakt'] as $anchor => $label)
                             <li><a href="#{{ $anchor }}" class="hover:text-brand-600 hover:underline">{{ __($label) }}</a></li>
@@ -377,7 +398,7 @@
                 </nav>
 
                 <nav class="lg:col-span-3" aria-labelledby="footer-kurzy">
-                    <h2 id="footer-kurzy" class="text-xs font-bold tracking-wider text-brand-600 uppercase">{{ __('Témy kurzov') }}</h2>
+                    <h2 id="footer-kurzy" class="text-xs font-bold tracking-widest text-rose-600 uppercase">{{ __('Témy kurzov') }}</h2>
                     <ul class="mt-4 flex flex-col gap-3">
                         @foreach (array_slice($topics, 0, 5) as [$icon, $title])
                             <li><a href="#kurzy" class="hover:text-brand-600 hover:underline">{{ __($title) }}</a></li>
@@ -385,33 +406,21 @@
                     </ul>
                 </nav>
 
-                <div class="lg:col-span-3">
-                    <h2 class="text-xs font-bold tracking-wider text-brand-600 uppercase">{{ __('Kontakt a prístup') }}</h2>
+                <div class="lg:col-span-2">
+                    <h2 class="text-xs font-bold tracking-widest text-rose-600 uppercase">{{ __('Kontakt a prístup') }}</h2>
                     <ul class="mt-4 flex flex-col gap-3">
                         @if (config('cysa.contact_email'))
-                            <li>
-                                <a href="mailto:{{ config('cysa.contact_email') }}" class="inline-flex items-center gap-2 hover:text-brand-600 hover:underline">
-                                    <x-icon name="mail" class="size-5 text-brand-500" />{{ config('cysa.contact_email') }}
-                                </a>
-                            </li>
+                            <li><a href="mailto:{{ config('cysa.contact_email') }}" class="break-all hover:text-brand-600 hover:underline">{{ config('cysa.contact_email') }}</a></li>
                         @endif
-                        <li>
-                            <a href="{{ route('certificates.verify') }}" class="inline-flex items-center gap-2 hover:text-brand-600 hover:underline">
-                                <x-icon name="badge" class="size-5 text-brand-500" />{{ __('Overiť certifikát') }}
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 hover:text-brand-600 hover:underline">
-                                <x-icon name="lock" class="size-5 text-brand-500" />{{ __('Prihlásenie') }}
-                            </a>
-                        </li>
+                        <li><a href="{{ route('certificates.verify') }}" class="hover:text-brand-600 hover:underline">{{ __('Overiť certifikát') }}</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-brand-600 hover:underline">{{ __('Prihlásenie') }}</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-brand-200 pt-6 text-slate-600 sm:flex-row">
+            <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-brand-100 pt-6 sm:flex-row">
                 <p>© {{ now()->year }} {{ config('app.name') }} · {{ __('Kybernetická bezpečnosť pre firmy a organizácie') }}</p>
-                <a href="#obsah" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-semibold text-brand-600 shadow-xs ring-1 ring-brand-200 hover:bg-brand-100">
+                <a href="#obsah" class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 font-semibold text-brand-600 hover:bg-brand-100">
                     <x-icon name="arrow-up" class="size-4" />{{ __('Späť hore') }}
                 </a>
             </div>
