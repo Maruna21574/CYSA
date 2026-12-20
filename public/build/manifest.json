@@ -31,9 +31,9 @@
     "file": "assets/bricolage-grotesque-700-normal-gtcctNPv.woff2",
     "src": "_bricolage-grotesque-700-normal-gtcctNPv.woff2"
   },
-  "_fonts-BaCBxn3U.css": {
-    "file": "assets/fonts-BaCBxn3U.css",
-    "src": "_fonts-BaCBxn3U.css"
+  "_fonts-3uz6UnDp.css": {
+    "file": "assets/fonts-3uz6UnDp.css",
+    "src": "_fonts-3uz6UnDp.css"
   },
   "_instrument-sans-400-normal-D1W7dsQl.woff": {
     "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
@@ -83,8 +83,24 @@
     "file": "assets/instrument-sans-600-normal-DMks36a2.woff",
     "src": "_instrument-sans-600-normal-DMks36a2.woff"
   },
+  "_instrument-sans-700-normal-BQc-7cTM.woff": {
+    "file": "assets/instrument-sans-700-normal-BQc-7cTM.woff",
+    "src": "_instrument-sans-700-normal-BQc-7cTM.woff"
+  },
+  "_instrument-sans-700-normal-CYfAanHo.woff2": {
+    "file": "assets/instrument-sans-700-normal-CYfAanHo.woff2",
+    "src": "_instrument-sans-700-normal-CYfAanHo.woff2"
+  },
+  "_instrument-sans-700-normal-ClYbKGw-.woff2": {
+    "file": "assets/instrument-sans-700-normal-ClYbKGw-.woff2",
+    "src": "_instrument-sans-700-normal-ClYbKGw-.woff2"
+  },
+  "_instrument-sans-700-normal-DfAjL1vF.woff": {
+    "file": "assets/instrument-sans-700-normal-DfAjL1vF.woff",
+    "src": "_instrument-sans-700-normal-DfAjL1vF.woff"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-EOL-7AzL.css",
+    "file": "assets/app-QnzA4qvz.css",
     "name": "app",
     "names": [
       "app.css"
