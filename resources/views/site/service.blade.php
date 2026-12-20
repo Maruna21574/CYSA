@@ -1,4 +1,4 @@
-<x-site.layout :title="__($title).' – '.__($audience).' · '.config('app.name')" :description="__($guide['lead'])" class="pt-20">
+<x-site.layout :title="__($title).' – '.__($audience).' · '.config('app.name')" :description="__($guide['lead'])">
     <x-site.detail-hero parent-route="site.services" :parent-label="__('Služby')" :kicker="__($audience)" :title="__($title)" :lead="__($guide['lead'])" :icon="$icon"
         :tabs="['moznosti' => 'Čo získate', 'postup' => 'Ako to prebieha', 'otazky' => 'Otázky']">
         {{-- Illustration of the overview in the application, with made-up numbers. --}}

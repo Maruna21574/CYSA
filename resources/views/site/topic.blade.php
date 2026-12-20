@@ -1,4 +1,4 @@
-<x-site.layout :title="__($title).' – '.__('školenie pre zamestnancov').' · '.config('app.name')" :description="__($text)" class="pt-20">
+<x-site.layout :title="__($title).' – '.__('školenie pre zamestnancov').' · '.config('app.name')" :description="__($text)">
     <x-site.detail-hero parent-route="site.courses" :parent-label="__('Kurzy')" :kicker="__('Téma kurzu')" :title="__($title)" :lead="__($about)" :icon="$icon"
         :tabs="['priklad' => 'Príklad', 'znaky' => 'Varovné znaky', 'postup' => 'Čo urobiť', 'naucite' => 'Čo sa naučíte', 'otazky' => 'Otázky']">
         <div id="priklad" class="relative scroll-mt-40">

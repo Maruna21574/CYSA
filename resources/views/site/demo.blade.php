@@ -34,9 +34,8 @@
 <x-site.layout
     :title="__('Vyskúšajte si ukážku').' · '.config('app.name')"
     :description="__('Vstúpte jedným klikom do skutočnej aplikácie so vzorovou firmou: kurzy, testy a prehľady pre zamestnanca aj administrátora.')"
-    class="pt-20"
 >
-    <section class="relative isolate overflow-hidden bg-linear-to-b from-brand-100 via-brand-50 to-white px-5 pt-14 pb-20 sm:px-8 lg:pt-20 lg:pb-28">
+    <section class="relative isolate overflow-hidden bg-linear-to-b from-brand-100 via-brand-50 to-white px-5 pt-34 pb-20 sm:px-8 lg:pt-40 lg:pb-28">
         <div class="pointer-events-none absolute -top-40 -right-24 -z-10 size-[34rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute bottom-0 -left-40 -z-10 size-[28rem] rounded-full bg-rose-200/40 blur-3xl" aria-hidden="true"></div>
 

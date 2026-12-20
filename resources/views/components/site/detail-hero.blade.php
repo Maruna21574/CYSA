@@ -1,6 +1,6 @@
 @props(['parentRoute', 'parentLabel', 'kicker', 'title', 'lead', 'icon', 'tabs'])
 
-<section class="relative isolate overflow-hidden bg-linear-to-b from-brand-100 via-brand-50 to-white px-5 pt-14 pb-16 sm:px-8 lg:pb-20">
+<section class="relative isolate overflow-hidden bg-linear-to-b from-brand-100 via-brand-50 to-white px-5 pt-34 pb-16 sm:px-8 lg:pb-20">
     <div class="pointer-events-none absolute -top-40 -right-32 -z-10 size-[30rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
 
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
