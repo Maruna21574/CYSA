@@ -49,38 +49,34 @@
 <body class="bg-white font-sans text-slate-900 antialiased">
     <a href="#obsah" class="sr-only z-50 bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{{ __('Preskočiť na obsah') }}</a>
 
-    <header class="fixed inset-x-0 top-0 z-40 transition duration-300"
-            x-data="{ open: false, scrolled: false }"
-            x-init="scrolled = window.scrollY > 16"
-            @scroll.window="scrolled = window.scrollY > 16"
-            @keydown.escape.window="open = false"
-            :class="(scrolled || open) && 'bg-white/90 shadow-lg shadow-brand-900/5 backdrop-blur-md'">
-        <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8" aria-label="{{ __('Hlavná navigácia') }}">
+    <header class="fixed inset-x-0 top-3 z-40 px-4" x-data="{ open: false }" @keydown.escape.window="open = false">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-lg shadow-brand-900/5 backdrop-blur sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
             <a href="{{ route('home') }}" class="text-brand-600"><x-logo class="h-6" /></a>
 
-            <ul class="hidden items-center gap-9 text-sm font-semibold text-brand-800 lg:flex">
+            <ul class="hidden items-center gap-6 text-sm font-semibold text-slate-700 lg:flex">
                 @foreach ($nav as $anchor => $label)
-                    <li><a href="#{{ $anchor }}" class="border-b border-transparent py-1 transition hover:border-rose-600 hover:text-rose-600">{{ __($label) }}</a></li>
+                    <li><a href="#{{ $anchor }}" class="transition hover:text-rose-600">{{ __($label) }}</a></li>
                 @endforeach
+                <li><a href="{{ route('certificates.verify') }}" class="transition hover:text-rose-600">{{ __('Overiť certifikát') }}</a></li>
             </ul>
 
-            <div class="flex items-center gap-3">
-                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
-                    {{ auth()->check() ? __('Do aplikácie') : __('Prihlásenie') }}
+            <div class="flex items-center gap-2">
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800">
+                    <x-icon :name="auth()->check() ? 'home' : 'lock'" class="size-4" />{{ auth()->check() ? __('Do aplikácie') : __('Prihlásenie') }}
                 </a>
-                <button type="button" class="p-2 text-brand-900 lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
+                <button type="button" class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden" @click="open = ! open" :aria-expanded="open" aria-controls="mobile-menu">
                     <span class="sr-only">{{ __('Menu') }}</span>
                     <x-icon name="menu" class="size-6" />
                 </button>
             </div>
         </nav>
 
-        <div id="mobile-menu" x-show="open" x-cloak x-transition class="border-t border-brand-100 px-5 py-4 lg:hidden" @click="open = false">
-            <ul class="flex flex-col font-medium text-brand-900">
+        <div id="mobile-menu" x-show="open" x-cloak x-transition class="mx-auto mt-2 max-w-6xl rounded-2xl border border-slate-200 bg-white p-4 shadow-lg lg:hidden" @click="open = false">
+            <ul class="flex flex-col gap-1 font-semibold text-slate-700">
                 @foreach ($nav as $anchor => $label)
-                    <li><a href="#{{ $anchor }}" class="block py-2.5">{{ __($label) }}</a></li>
+                    <li><a href="#{{ $anchor }}" class="block rounded-lg px-3 py-2 hover:bg-slate-50">{{ __($label) }}</a></li>
                 @endforeach
-                <li><a href="{{ route('certificates.verify') }}" class="block py-2.5">{{ __('Overiť certifikát') }}</a></li>
+                <li><a href="{{ route('certificates.verify') }}" class="block rounded-lg px-3 py-2 hover:bg-slate-50">{{ __('Overiť certifikát') }}</a></li>
             </ul>
         </div>
     </header>
