@@ -15,7 +15,6 @@ document.addEventListener('alpine:init', () => {
         search: '',
         filter: 'all',
         newPerson: { name: '', department: data.departments[0] },
-        reminded: [],
         assigned: [[true, true, true, true], [true, true, true, true], [true, false, false, true]],
         toast: '',
         toastTimer: null,
@@ -222,11 +221,6 @@ document.addEventListener('alpine:init', () => {
             this.people.push({ name, department: this.newPerson.department, progress: 0, score: null, seen: 'pozvánka odoslaná' });
             this.newPerson.name = '';
             this.notify('Zamestnanec pridaný. V aplikácii by teraz dostal pozvánku e-mailom.');
-        },
-
-        remind(person) {
-            this.reminded.push(person.name);
-            this.notify('Pripomienka pre: ' + person.name);
         },
 
         assign(course, department) {

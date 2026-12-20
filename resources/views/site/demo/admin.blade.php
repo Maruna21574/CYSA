@@ -66,7 +66,7 @@
                     <span class="w-20 text-sm font-bold text-brand-900" x-text="person.score === null ? '—' : person.score + ' %'"></span>
                     <span class="w-28 text-right">
                         <span x-show="person.progress === 100" class="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">{{ __('Splnené') }}</span>
-                        <button type="button" x-show="person.progress < 100" :disabled="reminded.includes(person.name)" class="rounded-full border border-brand-200 px-3 py-1.5 text-xs font-bold text-brand-600 hover:border-brand-600 disabled:text-slate-400" @click="remind(person)" x-text="reminded.includes(person.name) ? @js(__('Odoslané')) : @js(__('Pripomenúť'))"></button>
+                        <span x-show="person.progress < 100" class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">{{ __('Nesplnené') }}</span>
                     </span>
                 </li>
             </template>
