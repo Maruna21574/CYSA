@@ -35,18 +35,35 @@ class AttemptService
         $used = $attempts->count();
         $left = $quiz->max_attempts !== null ? max(0, $quiz->max_attempts - $used) : null;
 
+        // Locks even an attempt already open, e.g. when a lesson was added after it was started.
+        if ($this->waitsForLessons($quiz, $user)) {
+            return new QuizAvailability(false, $this->lessonsReason(), $used, $left);
+        }
+
         $reason = match (true) {
             $inProgress !== null => null,
             ! $quiz->isPublished() => __('Test nie je zverejnený.'),
             $quiz->available_from !== null && now()->lessThan($quiz->available_from) => __('Test bude dostupný od :date.', ['date' => $quiz->available_from->translatedFormat('j. n. Y H:i')]),
             $quiz->due_at !== null && now()->greaterThan($quiz->due_at) => __('Termín na vypracovanie testu uplynul.'),
             $left === 0 => __('Využili ste všetky pokusy.'),
-            $quiz->chapter === null && $quiz->purpose->followsLessons() && $this->progress->hasLessonsLeft($user, $quiz->course) => __('Test sa odomkne po dokončení všetkých lekcií kurzu.'),
             $quiz->chapter !== null && ! $this->progress->isUnlocked($user, $quiz->chapter) => __('Najprv dokončite predchádzajúcu kapitolu.'),
             default => null,
         };
 
         return new QuizAvailability($reason === null, $reason, $used, $left, $inProgress);
+    }
+
+    /**
+     * A final test of a course stays closed until every lesson of the course is completed.
+     */
+    public function waitsForLessons(Quiz $quiz, User $user): bool
+    {
+        return $quiz->chapter_id === null && $quiz->purpose->followsLessons() && $this->progress->hasLessonsLeft($user, $quiz->course);
+    }
+
+    private function lessonsReason(): string
+    {
+        return __('Test sa odomkne po dokončení všetkých lekcií kurzu.');
     }
 
     /**
@@ -59,6 +76,10 @@ class AttemptService
         return DB::transaction(function () use ($quiz, $user): QuizAttempt {
             // Lock the employee's attempts of this quiz: two clicks / two tabs cannot start two attempts.
             $existing = QuizAttempt::where('quiz_id', $quiz->id)->where('user_id', $user->id)->lockForUpdate()->get();
+
+            if ($this->waitsForLessons($quiz, $user)) {
+                throw new QuizUnavailableException($this->lessonsReason());
+            }
 
             if ($inProgress = $existing->first(fn (QuizAttempt $attempt): bool => $attempt->isInProgress())) {
                 return $inProgress;

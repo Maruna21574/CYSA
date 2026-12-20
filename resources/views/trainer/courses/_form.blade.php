@@ -13,7 +13,7 @@
 
     <x-form.checkbox name="sequential_chapters" :checked="$course->sequential_chapters"
         :label="__('Kapitoly sa musia absolvovať postupne')"
-        :hint="__('Zamestnanec otvorí ďalšiu kapitolu až po dokončení predchádzajúcej a záverečný test až po všetkých.')" />
+        :hint="__('Zamestnanec otvorí ďalšiu kapitolu až po dokončení predchádzajúcej.')" />
 </x-card>
 
 <x-card :title="__('Obrázok kurzu')" class="mt-4 flex flex-col gap-4">

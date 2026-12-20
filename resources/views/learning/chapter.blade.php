@@ -30,7 +30,7 @@
             <div class="flex flex-wrap gap-2 text-sm font-semibold">
                 <span class="rounded-full bg-white px-4 py-1.5 text-brand-900">{{ __('Kapitola :current z :total', ['current' => $position, 'total' => $total]) }}</span>
                 @if ($chapter->estimated_minutes)
-                    <span class="flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur"><x-icon name="clock" class="size-4" />{{ __('Čítanie asi :minutes min', ['minutes' => $chapter->estimated_minutes]) }}</span>
+                    <span class="flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur"><x-icon name="clock" class="size-4" />{{ __('Čítanie: :minutes min', ['minutes' => $chapter->estimated_minutes]) }}</span>
                 @endif
                 @if ($isCompleted)
                     <span class="flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-1.5"><x-icon name="check" class="size-4" />{{ __('Dokončené') }}</span>

@@ -62,7 +62,7 @@ class CoursePath
         return [
             'kind' => 'lesson',
             'title' => $chapter->title,
-            'meta' => $chapter->estimated_minutes ? __('Lekcia · asi :min min', ['min' => $chapter->estimated_minutes]) : __('Lekcia'),
+            'meta' => $chapter->estimated_minutes ? __('Lekcia · :min min', ['min' => $chapter->estimated_minutes]) : __('Lekcia'),
             'state' => $done ? 'done' : ($open ? 'open' : 'locked'),
             'action' => match (true) {
                 ! $open => null,

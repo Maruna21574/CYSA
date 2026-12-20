@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\DepartmentRole;
 use App\Models\Chapter;
+use App\Models\ChapterProgress;
 use App\Models\Course;
 use App\Models\Department;
 use App\Models\Organization;
@@ -62,12 +63,25 @@ class CourseLibraryTest extends TestCase
             ->assertSee('Test sa odomkne po dokončení všetkých lekcií kurzu.');
         $this->assertFalse($attempts->availability($quiz, $employee)->canStart);
 
+        $course->update(['sequential_chapters' => false]);
+        $this->assertFalse($attempts->availability($quiz, $employee)->canStart);
+
         foreach ($course->orderedChapters(publishedOnly: true) as $chapter) {
             $this->post(route('employee.chapters.complete', [$course, $chapter]));
         }
 
         $this->assertTrue($attempts->availability($quiz, $employee)->canStart);
-        $this->get(route('courses.show', $course))->assertSee('Spustiť test');
+        $attempt = $attempts->start($quiz, $employee);
+
+        // A lesson that is no longer done closes even the attempt already open.
+        ChapterProgress::where('user_id', $employee->id)->delete();
+        $this->assertNull($attempts->availability($quiz, $employee)->inProgress);
+        $this->get(route('employee.attempts.play', $attempt))->assertRedirect(route('courses.show', $course));
+
+        foreach ($course->orderedChapters(publishedOnly: true) as $chapter) {
+            $this->post(route('employee.chapters.complete', [$course, $chapter]));
+        }
+        $this->get(route('courses.show', $course))->assertSee('Pokračovať v teste');
     }
 
     public function test_every_library_question_has_a_correct_and_a_wrong_answer(): void

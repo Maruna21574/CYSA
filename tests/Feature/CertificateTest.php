@@ -169,8 +169,9 @@ class CertificateTest extends TestCase
             ])
             ->assertSessionHasNoErrors();
 
-        // Only the required chapter is needed - the extra one may stay unfinished.
+        // The certificate needs only the required chapter, but the final test opens after all lessons.
         app(ProgressService::class)->markCompleted($this->employee, $this->chapter);
+        app(ProgressService::class)->markCompleted($this->employee, $extra);
         $this->passQuiz();
 
         $this->assertSame(1, Certificate::count());

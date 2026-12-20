@@ -40,11 +40,11 @@ class ProgressService
     }
 
     /**
-     * Must the employee still read something before the final test of a course taken in order?
+     * Must the employee still read something before the final test of the course?
      */
     public function hasLessonsLeft(User $user, Course $course): bool
     {
-        if (! $course->sequential_chapters || $user->can('update', $course)) {
+        if ($user->can('update', $course)) {
             return false;
         }
 

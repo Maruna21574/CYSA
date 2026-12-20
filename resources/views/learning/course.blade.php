@@ -38,7 +38,7 @@
             <ul class="flex flex-wrap gap-2 text-sm font-semibold">
                 <li class="flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5"><x-icon name="book" class="size-4" />{{ trans_choice('{1} :count lekcia|[2,4] :count lekcie|[0,*] :count lekcií', $lessons->count(), ['count' => $lessons->count()]) }}</li>
                 @if ($minutes)
-                    <li class="flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5"><x-icon name="clock" class="size-4" />{{ __('asi :min min', ['min' => $minutes]) }}</li>
+                    <li class="flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5"><x-icon name="clock" class="size-4" />{{ __(':min min', ['min' => $minutes]) }}</li>
                 @endif
                 @if ($tests->isNotEmpty())
                     <li class="flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5"><x-icon name="question" class="size-4" />{{ trans_choice('{1} :count test|[2,4] :count testy|[0,*] :count testov', $tests->count(), ['count' => $tests->count()]) }}</li>

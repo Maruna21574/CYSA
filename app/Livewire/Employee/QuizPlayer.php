@@ -43,6 +43,13 @@ class QuizPlayer extends Component
 
         $this->authorize('take', $attempt);
 
+        if ($service->waitsForLessons($attempt->quiz, $attempt->user)) {
+            session()->flash('error', __('Test sa odomkne po dokončení všetkých lekcií kurzu.'));
+            $this->redirectRoute('courses.show', $attempt->quiz->course);
+
+            return;
+        }
+
         foreach ($attempt->answers as $answer) {
             $this->responses[$answer->question_id] = $answer->response ?? $this->emptyResponse($answer);
         }
