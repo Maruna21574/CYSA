@@ -1,7 +1,39 @@
 {
-  "_fonts-C9MNnjVw.css": {
-    "file": "assets/fonts-C9MNnjVw.css",
-    "src": "_fonts-C9MNnjVw.css"
+  "_bricolage-grotesque-600-normal-Bw0J83-2.woff": {
+    "file": "assets/bricolage-grotesque-600-normal-Bw0J83-2.woff",
+    "src": "_bricolage-grotesque-600-normal-Bw0J83-2.woff"
+  },
+  "_bricolage-grotesque-600-normal-CN5JKkBm.woff2": {
+    "file": "assets/bricolage-grotesque-600-normal-CN5JKkBm.woff2",
+    "src": "_bricolage-grotesque-600-normal-CN5JKkBm.woff2"
+  },
+  "_bricolage-grotesque-600-normal-DF26P3Q7.woff": {
+    "file": "assets/bricolage-grotesque-600-normal-DF26P3Q7.woff",
+    "src": "_bricolage-grotesque-600-normal-DF26P3Q7.woff"
+  },
+  "_bricolage-grotesque-600-normal-nxTgbNFE.woff2": {
+    "file": "assets/bricolage-grotesque-600-normal-nxTgbNFE.woff2",
+    "src": "_bricolage-grotesque-600-normal-nxTgbNFE.woff2"
+  },
+  "_bricolage-grotesque-700-normal-BXpPFNFj.woff": {
+    "file": "assets/bricolage-grotesque-700-normal-BXpPFNFj.woff",
+    "src": "_bricolage-grotesque-700-normal-BXpPFNFj.woff"
+  },
+  "_bricolage-grotesque-700-normal-DvJDmrLu.woff": {
+    "file": "assets/bricolage-grotesque-700-normal-DvJDmrLu.woff",
+    "src": "_bricolage-grotesque-700-normal-DvJDmrLu.woff"
+  },
+  "_bricolage-grotesque-700-normal-fBkt-7fi.woff2": {
+    "file": "assets/bricolage-grotesque-700-normal-fBkt-7fi.woff2",
+    "src": "_bricolage-grotesque-700-normal-fBkt-7fi.woff2"
+  },
+  "_bricolage-grotesque-700-normal-gtcctNPv.woff2": {
+    "file": "assets/bricolage-grotesque-700-normal-gtcctNPv.woff2",
+    "src": "_bricolage-grotesque-700-normal-gtcctNPv.woff2"
+  },
+  "_fonts-BaCBxn3U.css": {
+    "file": "assets/fonts-BaCBxn3U.css",
+    "src": "_fonts-BaCBxn3U.css"
   },
   "_instrument-sans-400-normal-D1W7dsQl.woff": {
     "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
@@ -10,6 +42,22 @@
   "_instrument-sans-400-normal-DRC__1Mx.woff2": {
     "file": "assets/instrument-sans-400-normal-DRC__1Mx.woff2",
     "src": "_instrument-sans-400-normal-DRC__1Mx.woff2"
+  },
+  "_instrument-sans-400-normal-Q_nF8v4l.woff2": {
+    "file": "assets/instrument-sans-400-normal-Q_nF8v4l.woff2",
+    "src": "_instrument-sans-400-normal-Q_nF8v4l.woff2"
+  },
+  "_instrument-sans-400-normal-r32jotim.woff": {
+    "file": "assets/instrument-sans-400-normal-r32jotim.woff",
+    "src": "_instrument-sans-400-normal-r32jotim.woff"
+  },
+  "_instrument-sans-500-normal-CAxz3nsc.woff": {
+    "file": "assets/instrument-sans-500-normal-CAxz3nsc.woff",
+    "src": "_instrument-sans-500-normal-CAxz3nsc.woff"
+  },
+  "_instrument-sans-500-normal-CTEe1bJa.woff2": {
+    "file": "assets/instrument-sans-500-normal-CTEe1bJa.woff2",
+    "src": "_instrument-sans-500-normal-CTEe1bJa.woff2"
   },
   "_instrument-sans-500-normal-Dk9ku72i.woff2": {
     "file": "assets/instrument-sans-500-normal-Dk9ku72i.woff2",
@@ -27,8 +75,16 @@
     "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
+  "_instrument-sans-600-normal-BsaQcF38.woff2": {
+    "file": "assets/instrument-sans-600-normal-BsaQcF38.woff2",
+    "src": "_instrument-sans-600-normal-BsaQcF38.woff2"
+  },
+  "_instrument-sans-600-normal-DMks36a2.woff": {
+    "file": "assets/instrument-sans-600-normal-DMks36a2.woff",
+    "src": "_instrument-sans-600-normal-DMks36a2.woff"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-DpRM8lsk.css",
+    "file": "assets/app-EOL-7AzL.css",
     "name": "app",
     "names": [
       "app.css"
@@ -50,5 +106,11 @@
     "css": [
       "assets/editor-Bh2jpL6a.css"
     ]
+  },
+  "resources/js/hero.js": {
+    "file": "assets/hero-BRSL29y2.js",
+    "name": "hero",
+    "src": "resources/js/hero.js",
+    "isEntry": true
   }
 }

@@ -39,9 +39,8 @@
         aria-label="{{ __('Hlavné menu') }}"
     >
         <div class="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-2 text-brand-700">
-                <x-icon name="shield" class="size-7" />
-                <span class="text-lg font-bold tracking-tight">{{ config('app.name') }}</span>
+            <a href="{{ route('dashboard') }}" class="text-brand-700">
+                <x-logo />
             </a>
             <button type="button" class="rounded p-1 text-slate-500 hover:text-slate-700 lg:hidden" @click="sidebarOpen = false">
                 <span class="sr-only">{{ __('Zavrieť menu') }}</span>
