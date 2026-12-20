@@ -416,12 +416,14 @@
                 @endforeach
             </ol>
 
-            <div class="reveal mt-24 rounded-[2rem] border border-brand-100 p-8 shadow-xl shadow-brand-900/5 sm:p-12">
-                <h3 class="font-display text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">{{ __('Všetko, čo vaša firma potrebuje, na jednom mieste') }}</h3>
-                <ul class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="reveal mt-24 rounded-[2rem] bg-linear-to-br from-brand-900 via-brand-700 to-brand-600 p-5 shadow-2xl shadow-brand-900/25 sm:p-12">
+                <h3 class="font-display mx-auto mt-3 max-w-2xl text-center text-3xl font-bold tracking-tight text-balance text-white sm:mt-0 sm:text-4xl">{{ __('Všetko, čo vaša firma potrebuje, na jednom mieste') }}</h3>
+                <span class="mx-auto mt-5 block h-1 w-16 rounded-full bg-rose-500" aria-hidden="true"></span>
+                <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($features as $feature)
-                        <li class="flex items-center gap-4 text-slate-700">
-                            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600"><x-icon name="check" class="size-4" /></span>{{ __($feature) }}
+                        <li class="flex items-center gap-4 rounded-2xl bg-white p-5 text-base leading-6 font-semibold text-brand-900 sm:text-lg sm:leading-7">
+                            <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white"><x-icon :name="['arrow-up', 'check-circle', 'badge', 'clock', 'bell', 'chart', 'mail', 'users', 'shield'][$loop->index]" class="size-6" /></span>
+                            {{ __($feature) }}
                         </li>
                     @endforeach
                 </ul>
