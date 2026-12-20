@@ -33,8 +33,8 @@
                             <li class="flex items-start gap-3"><x-icon name="check" @class(['mt-1 size-4', 'text-rose-400' => $filled, 'text-rose-600' => ! $filled]) />{{ __($item) }}</li>
                         @endforeach
                     </ul>
-                    <a href="{{ route('site.contact') }}" aria-label="{{ __('Mám záujem') }}: {{ __($title) }}" class="mt-auto inline-flex items-center gap-3 rounded-full bg-rose-600 py-2 pr-2 pl-6 font-semibold text-white shadow-lg shadow-rose-600/30 transition group-hover:bg-rose-700 after:absolute after:inset-0 after:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                        {{ __('Mám záujem') }}
+                    <a href="{{ route('site.service', \App\Support\SiteContent::slug($audience)) }}" class="mt-auto inline-flex items-center gap-3 rounded-full bg-rose-600 py-2 pr-2 pl-6 font-semibold text-white shadow-lg shadow-rose-600/30 transition group-hover:bg-rose-700 after:absolute after:inset-0 after:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                        {{ __('Zistiť viac') }}<span class="sr-only">: {{ __($title) }}</span>
                         <span class="flex size-9 items-center justify-center rounded-full bg-white text-rose-600"><x-icon name="chevron-right" class="size-5 transition group-hover:translate-x-0.5" /></span>
                     </a>
                 </div>

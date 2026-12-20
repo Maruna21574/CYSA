@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\ContactMessage;
+use App\Support\ServiceGuides;
 use App\Support\SiteContent;
 use App\Support\TopicGuides;
 use Illuminate\Http\RedirectResponse;
@@ -41,10 +42,25 @@ class LandingController extends Controller
         return view('site.topic', compact('guide', 'icon', 'title', 'text', 'about', 'situations', 'skills', 'others'));
     }
 
+    public function service(string $slug): View
+    {
+        $services = SiteContent::services();
+        $index = array_find_key($services, fn (array $service): bool => SiteContent::slug($service[1]) === $slug);
+
+        abort_if($index === null, 404);
+
+        [$icon, $audience, $title] = $services[$index];
+        $guide = ServiceGuides::for($slug);
+        $others = array_values(array_filter($services, fn (array $service): bool => $service[1] !== $audience));
+
+        return view('site.service', compact('guide', 'icon', 'audience', 'title', 'others'));
+    }
+
     public function sitemap(): Response
     {
         $urls = [
             route('home'), route('site.services'), route('site.about'), route('site.courses'), route('site.how'), route('site.contact'),
+            ...array_map(fn (array $service): string => route('site.service', SiteContent::slug($service[1])), SiteContent::services()),
             ...array_map(fn (array $topic): string => route('site.topic', SiteContent::slug($topic[1])), SiteContent::topics()),
         ];
 

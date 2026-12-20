@@ -53,10 +53,27 @@ class LandingPageTest extends TestCase
             $url = route('site.topic', SiteContent::slug($title));
 
             $this->get($url)->assertOk()->assertSee($title)->assertSeeInOrder(['Príklad z praxe', 'Varovné znaky', 'Čo urobiť', 'Časté otázky']);
+            $this->get(route('home'))->assertSee($url);
             $sitemap->assertSee($url);
         }
 
         $this->get(route('site.topic', 'neexistuje'))->assertNotFound();
+    }
+
+    public function test_every_service_has_its_own_page_in_the_menu_and_sitemap(): void
+    {
+        $home = $this->get(route('home'));
+        $sitemap = $this->get(route('sitemap'));
+
+        foreach (SiteContent::services() as [$icon, $audience, $title]) {
+            $url = route('site.service', SiteContent::slug($audience));
+
+            $this->get($url)->assertOk()->assertSeeInOrder([$title, 'Čo získate', 'Ako to prebieha', 'Časté otázky']);
+            $home->assertSee($url);
+            $sitemap->assertSee($url);
+        }
+
+        $this->get(route('site.service', 'neexistuje'))->assertNotFound();
     }
 
     public function test_signed_in_user_gets_link_to_the_app(): void

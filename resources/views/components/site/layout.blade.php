@@ -6,7 +6,15 @@
         'site.how' => 'Ako to funguje', 'site.contact' => 'Kontakt', 'certificates.verify' => 'Overiť certifikát',
     ];
     $topics = \App\Support\SiteContent::topics();
-    $isCurrent = fn (string $route): bool => request()->routeIs($route) || ($route === 'site.courses' && request()->routeIs('site.topic'));
+    $isCurrent = fn (string $route): bool => request()->routeIs($route)
+        || ($route === 'site.courses' && request()->routeIs('site.topic'))
+        || ($route === 'site.services' && request()->routeIs('site.service'));
+
+    // Pages listed under a menu item: [address, icon, name].
+    $children = [
+        'site.services' => array_map(fn (array $service): array => [route('site.service', \App\Support\SiteContent::slug($service[1])), $service[0], $service[1]], \App\Support\SiteContent::services()),
+        'site.courses' => array_map(fn (array $topic): array => [route('site.topic', \App\Support\SiteContent::slug($topic[1])), $topic[0], $topic[1]], $topics),
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="sk" class="scroll-smooth">
@@ -42,7 +50,32 @@
 
         <ul class="hidden items-center gap-6 text-sm font-semibold text-slate-700 lg:flex">
             @foreach ($nav as $route => $label)
-                <li><a href="{{ route($route) }}" @if ($isCurrent($route)) aria-current="page" @endif class="transition hover:text-rose-600 hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8 aria-[current=page]:text-rose-600 aria-[current=page]:underline aria-[current=page]:decoration-rose-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8">{{ __($label) }}</a></li>
+                @if (isset($children[$route]))
+                    {{-- Opens on hover with a mouse, on the arrow button by keyboard or touch. --}}
+                    <li class="relative flex items-center gap-0.5" x-data="{ menu: false }"
+                        @pointerenter="if ($event.pointerType === 'mouse') menu = true" @pointerleave="if ($event.pointerType === 'mouse') menu = false"
+                        @focusout="if (! $el.contains($event.relatedTarget)) menu = false" @keydown.escape="menu = false" @click.outside="menu = false">
+                        <a href="{{ route($route) }}" @if ($isCurrent($route)) aria-current="page" @endif class="transition hover:text-rose-600 hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8 aria-[current=page]:text-rose-600 aria-[current=page]:underline aria-[current=page]:decoration-rose-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8">{{ __($label) }}</a>
+                        <button type="button" class="rounded p-1 text-slate-500 hover:text-rose-600" @click="menu = ! menu" :aria-expanded="menu">
+                            <span class="sr-only">{{ __('Zobraziť podstránky') }}: {{ __($label) }}</span>
+                            <x-icon name="chevron-right" class="size-3.5 rotate-90 transition" ::class="menu && '-rotate-90'" />
+                        </button>
+
+                        <div x-show="menu" x-cloak x-transition.opacity class="absolute top-full left-1/2 -translate-x-1/2 pt-6">
+                            <ul @class(['grid gap-1 rounded-2xl border border-brand-100 bg-white p-3 shadow-[0_24px_60px_-12px_rgb(13_27_50/0.35)]', 'w-[34rem] grid-cols-2' => $route === 'site.courses', 'w-72' => $route !== 'site.courses'])>
+                                @foreach ($children[$route] as [$url, $icon, $name])
+                                    <li>
+                                        <a href="{{ $url }}" @if (url()->current() === $url) aria-current="page" @endif class="group flex items-center gap-3 rounded-xl p-2 leading-5 text-brand-900 transition hover:bg-brand-50 aria-[current=page]:bg-brand-50">
+                                            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white transition group-hover:bg-rose-600"><x-icon :name="$icon" class="size-4" /></span>{{ __($name) }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </li>
+                @else
+                    <li><a href="{{ route($route) }}" @if ($isCurrent($route)) aria-current="page" @endif class="transition hover:text-rose-600 hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8 aria-[current=page]:text-rose-600 aria-[current=page]:underline aria-[current=page]:decoration-rose-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8">{{ __($label) }}</a></li>
+                @endif
             @endforeach
         </ul>
 
@@ -57,10 +90,27 @@
         </div>
     </nav>
 
-    <div id="mobile-menu" x-show="open" x-cloak x-transition class="mx-auto mt-2 max-w-6xl rounded-2xl border border-slate-200 bg-white p-4 shadow-lg lg:hidden" @click="open = false">
+    <div id="mobile-menu" x-show="open" x-cloak x-transition class="mx-auto mt-2 max-h-[calc(100svh-7rem)] max-w-6xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-lg lg:hidden">
         <ul class="flex flex-col gap-1 font-semibold text-slate-700">
             @foreach ($nav as $route => $label)
-                <li><a href="{{ route($route) }}" @if ($isCurrent($route)) aria-current="page" @endif class="block rounded-lg px-3 py-2 hover:bg-slate-50 aria-[current=page]:bg-brand-50 aria-[current=page]:text-rose-600">{{ __($label) }}</a></li>
+                <li x-data="{ sub: false }">
+                    <div class="flex items-center gap-1">
+                        <a href="{{ route($route) }}" @if ($isCurrent($route)) aria-current="page" @endif class="block grow rounded-lg px-3 py-2.5 hover:bg-slate-50 aria-[current=page]:bg-brand-50 aria-[current=page]:text-rose-600">{{ __($label) }}</a>
+                        @isset($children[$route])
+                            <button type="button" class="flex size-11 shrink-0 items-center justify-center rounded-lg text-brand-900 hover:bg-slate-50" @click="sub = ! sub" :aria-expanded="sub">
+                                <span class="sr-only">{{ __('Zobraziť podstránky') }}: {{ __($label) }}</span>
+                                <x-icon name="chevron-right" class="size-5 rotate-90 transition" ::class="sub && '-rotate-90'" />
+                            </button>
+                        @endisset
+                    </div>
+                    @isset($children[$route])
+                        <ul x-show="sub" x-cloak class="mt-1 mb-2 ml-3 flex flex-col border-l-2 border-brand-100 pl-2 text-sm">
+                            @foreach ($children[$route] as [$url, $icon, $name])
+                                <li><a href="{{ $url }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-slate-50"><x-icon :name="$icon" class="size-4 text-rose-600" />{{ __($name) }}</a></li>
+                            @endforeach
+                        </ul>
+                    @endisset
+                </li>
             @endforeach
         </ul>
     </div>
