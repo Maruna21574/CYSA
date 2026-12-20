@@ -82,6 +82,43 @@
 
             <ol class="flex flex-col gap-3">
                 @forelse ($steps as $step)
+                    {{-- A test is not one more lesson: it gets its own heading and a dark card. --}}
+                    @if ($step['kind'] === 'quiz')
+                        <li class="mt-6 first:mt-0">
+                            <div class="mb-3 flex items-center gap-3 text-xs font-bold tracking-widest text-brand-700 uppercase" aria-hidden="true">
+                                <span class="h-0.5 flex-1 rounded-full bg-brand-200"></span>{{ __('Overenie vedomostí') }}<span class="h-0.5 flex-1 rounded-full bg-brand-200"></span>
+                            </div>
+                            <div @class([
+                                'relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl bg-linear-to-br from-brand-950 via-brand-800 to-brand-600 p-7 text-center text-white shadow-2xl shadow-brand-900/30 sm:p-9',
+                                'ring-4 ring-rose-600' => $step['state'] === 'current',
+                            ])>
+                                <span class="absolute -top-12 -right-12 size-48 rounded-full border-[18px] border-white/5" aria-hidden="true"></span>
+                                <span class="absolute -bottom-16 -left-10 size-44 rounded-full border-[18px] border-white/5" aria-hidden="true"></span>
+
+                                <span @class(['flex size-20 items-center justify-center rounded-full shadow-lg', 'bg-emerald-500' => $step['state'] === 'done', 'bg-rose-600' => in_array($step['state'], ['current', 'open'], true), 'bg-white/15' => $step['state'] === 'locked']) aria-hidden="true">
+                                    <x-icon :name="$step['state'] === 'locked' ? 'lock' : ($step['state'] === 'done' ? 'check' : 'trophy')" class="size-10" />
+                                </span>
+
+                                <div class="relative">
+                                    <p class="text-xs font-bold tracking-wide text-brand-200 uppercase">{{ __('Krok :n', ['n' => $loop->iteration]) }} · {{ $step['meta'] }}</p>
+                                    <h3 class="mt-1 text-2xl font-bold">{{ $step['title'] }}</h3>
+                                    @if ($step['note'])
+                                        <p class="mx-auto mt-3 w-fit rounded-full bg-amber-300 px-4 py-1.5 text-sm font-bold text-amber-950">{{ $step['note'] }}</p>
+                                    @endif
+                                </div>
+
+                                @if ($step['result'] && $step['result']->scoreIsVisible())
+                                    <x-score :attempt="$step['result']" />
+                                @endif
+
+                                @if ($step['url'])
+                                    <a href="{{ $step['url'] }}" class="relative w-full rounded-2xl bg-white px-10 py-4 text-lg font-bold text-brand-900 shadow-lg transition hover:-translate-y-0.5 sm:w-auto">{{ $step['action'] }} →</a>
+                                @endif
+                            </div>
+                        </li>
+                        @continue
+                    @endif
+
                     <li @class([
                         'flex flex-col gap-4 rounded-3xl border-2 p-5 sm:flex-row sm:items-center',
                         'border-rose-600 bg-white shadow-xl shadow-rose-900/10' => $step['state'] === 'current',
@@ -98,7 +135,6 @@
                         ]) aria-hidden="true">
                             @if ($step['state'] === 'done') <x-icon name="check" class="size-6" />
                             @elseif ($step['state'] === 'locked') <x-icon name="lock" class="size-6" />
-                            @elseif ($step['kind'] === 'quiz') <x-icon name="question" class="size-6" />
                             @else {{ $loop->iteration }}
                             @endif
                         </span>
