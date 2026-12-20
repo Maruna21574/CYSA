@@ -26,6 +26,12 @@ class Question extends Model
     /** Placeholder of a blank in fill-in-the-blank questions: [[1]], [[2]], ... */
     public const BLANK_PATTERN = '/\[\[(\d{1,2})\]\]/';
 
+    /** Question text for lists and reports: blank placeholders are drawn as a gap. */
+    public static function withBlanksShown(string $body): string
+    {
+        return preg_replace(self::BLANK_PATTERN, '_____', $body);
+    }
+
     protected $attributes = [
         'status' => 'approved',
         'source' => 'manual',

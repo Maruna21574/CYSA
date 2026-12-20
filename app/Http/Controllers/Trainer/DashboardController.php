@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Trainer;
 
 use App\Enums\QuizStatus;
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Department;
 use App\Models\Quiz;
+use App\Models\User;
 use App\Services\Analytics\AnalyticsFilter;
 use App\Services\Analytics\QuizAnalytics;
 use Illuminate\Http\Request;
@@ -18,13 +20,20 @@ class DashboardController extends Controller
     {
         $user = $request->user();
         $filter = new AnalyticsFilter($user);
-        $departments = Department::whereHas('trainers', fn ($query) => $query->whereKey($user->id))->withCount('employees')->orderBy('name')->get();
+        // Administrators oversee the whole organization, trainers only the departments they teach.
+        $oversees = $user->role === UserRole::OrganizationAdmin;
+        $departments = Department::query()
+            ->when($oversees, fn ($query) => $query->where('organization_id', $user->organization_id), fn ($query) => $query->whereHas('trainers', fn ($trainers) => $trainers->whereKey($user->id)))
+            ->withCount('employees')->orderBy('name')->get();
 
         return view('trainer.dashboard', [
             'coursesCount' => Course::manageableBy($user)->count(),
             'publishedCourses' => Course::manageableBy($user)->where('status', 'published')->count(),
             'departments' => $departments,
-            'employeesCount' => $departments->sum('employees_count'),
+            'oversees' => $oversees,
+            'employeesCount' => $oversees
+                ? User::where('organization_id', $user->organization_id)->where('role', UserRole::Employee)->count()
+                : $departments->sum('employees_count'),
             'summary' => $analytics->summary($filter),
             'recentAttempts' => $analytics->attempts($filter)->with(['user:id,first_name,last_name', 'quiz:id,title'])->latest('finished_at')->limit(8)->get(),
             'struggling' => $analytics->employeeStats($filter)->where('struggling', true)->take(5),

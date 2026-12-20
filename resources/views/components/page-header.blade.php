@@ -1,20 +1,20 @@
 @props(['title', 'description' => null, 'breadcrumbs' => []])
 
-{{-- $breadcrumbs: list of ['label' => ..., 'url' => ...]; the last item is the current page. --}}
-<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-    <div>
+{{-- Navy banner at the top of a page. $breadcrumbs: list of ['label' => ..., 'url' => ...]; the last item is the current page. --}}
+<header class="page-hero">
+    <div class="min-w-0">
         @if ($breadcrumbs)
             <nav aria-label="{{ __('Navigačná cesta') }}" class="mb-2">
-                <ol class="flex flex-wrap items-center gap-1 text-sm text-slate-500">
+                <ol class="flex flex-wrap items-center gap-1.5 text-sm text-brand-200">
                     @foreach ($breadcrumbs as $crumb)
-                        <li class="flex items-center gap-1">
+                        <li class="flex items-center gap-1.5">
                             @if (! $loop->first)
-                                <span aria-hidden="true">/</span>
+                                <span aria-hidden="true" class="text-brand-400">/</span>
                             @endif
                             @if ($loop->last || empty($crumb['url']))
-                                <span @if ($loop->last) aria-current="page" @endif class="text-slate-700">{{ $crumb['label'] }}</span>
+                                <span @if ($loop->last) aria-current="page" @endif class="text-white">{{ $crumb['label'] }}</span>
                             @else
-                                <a href="{{ $crumb['url'] }}" class="hover:text-brand-700 hover:underline">{{ $crumb['label'] }}</a>
+                                <a href="{{ $crumb['url'] }}" class="hover:text-white hover:underline">{{ $crumb['label'] }}</a>
                             @endif
                         </li>
                     @endforeach
@@ -22,15 +22,14 @@
             </nav>
         @endif
 
-        <h1 class="text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">{{ $title }}</h1>
-        <span class="mt-3 block h-1 w-12 rounded-full bg-rose-600" aria-hidden="true"></span>
+        <h1 class="text-2xl font-bold tracking-tight text-balance text-white sm:text-3xl">{{ $title }}</h1>
 
         @if ($description)
-            <p class="mt-3 text-base text-slate-600">{{ $description }}</p>
+            <p class="mt-2 text-base text-brand-100">{{ $description }}</p>
         @endif
     </div>
 
     @isset($actions)
-        <div class="flex flex-wrap gap-2">{{ $actions }}</div>
+        <div class="page-hero-actions">{{ $actions }}</div>
     @endisset
-</div>
+</header>

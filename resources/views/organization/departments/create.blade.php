@@ -4,7 +4,7 @@
         ['label' => __('Nové oddelenie')],
     ]" />
 
-    <form method="POST" action="{{ route('organization.departments.store') }}" class="max-w-2xl">
+    <form method="POST" action="{{ route('organization.departments.store') }}" class="mx-auto w-full max-w-3xl">
         @include('organization.departments._form')
 
         <div class="mt-4 flex gap-2">

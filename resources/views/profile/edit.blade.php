@@ -1,7 +1,7 @@
 <x-layouts::app :title="__('Môj profil')">
     <x-page-header :title="__('Môj profil')" />
 
-    <div class="flex max-w-2xl flex-col gap-6">
+    <div class="grid items-start gap-6 lg:grid-cols-2">
         <x-card :title="__('Údaje o účte')">
             <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
                 <dt class="text-slate-500">{{ __('Meno') }}</dt><dd class="font-medium">{{ $user->name }}</dd>

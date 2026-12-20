@@ -1,11 +1,11 @@
 {{-- Shared header of the course management pages: title, status actions and tabs. --}}
 @php
     $tabs = [
-        'structure' => [__('Obsah kurzu'), route('trainer.courses.show', $course)],
-        'assignments' => [__('Priradenie'), route('trainer.courses.assignments', $course)],
-        'announcements' => [__('Oznámenia'), route('trainer.courses.announcements.index', $course)],
-        'certificate' => [__('Certifikát'), route('trainer.courses.certificate.edit', $course)],
-        'edit' => [__('Nastavenia'), route('trainer.courses.edit', $course)],
+        'structure' => [__('Obsah kurzu'), route('trainer.courses.show', $course), 'book'],
+        'assignments' => [__('Priradenie'), route('trainer.courses.assignments', $course), 'users'],
+        'announcements' => [__('Oznámenia'), route('trainer.courses.announcements.index', $course), 'bell'],
+        'certificate' => [__('Certifikát'), route('trainer.courses.certificate.edit', $course), 'trophy'],
+        'edit' => [__('Nastavenia'), route('trainer.courses.edit', $course), 'adjustments'],
     ];
 @endphp
 
@@ -38,12 +38,4 @@
     </x-slot:actions>
 </x-page-header>
 
-<nav class="mb-6 flex gap-1 overflow-x-auto border-b border-slate-200" aria-label="{{ __('Sekcie kurzu') }}">
-    @foreach ($tabs as $key => [$label, $url])
-        <a href="{{ $url }}" @if ($active === $key) aria-current="page" @endif @class([
-            '-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium',
-            'border-brand-600 text-brand-700' => $active === $key,
-            'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900' => $active !== $key,
-        ])>{{ $label }}</a>
-    @endforeach
-</nav>
+<x-tabs :tabs="$tabs" :active="$active" :label="__('Sekcie kurzu')" />

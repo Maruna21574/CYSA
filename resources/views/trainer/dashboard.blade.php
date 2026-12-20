@@ -9,15 +9,16 @@
             [route('trainer.questions.create'), 'question', __('Nová otázka')],
             [route('trainer.courses.index'), 'upload', __('Nahrať materiál')],
         ] as [$url, $icon, $label])
-            <a href="{{ $url }}" class="flex items-center gap-3 rounded-2xl border border-brand-100 bg-white p-4 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-brand-600">
-                <span class="rounded-lg bg-brand-50 p-2 text-brand-700"><x-icon :name="$icon" /></span>{{ $label }}
+            <a href="{{ $url }}" class="group flex items-center gap-3 rounded-2xl border border-brand-100 bg-white p-3 text-sm font-bold text-brand-900 shadow-md shadow-brand-900/5 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-600">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-rose-600 group-hover:text-white"><x-icon :name="$icon" class="size-5" /></span>
+                {{ $label }}
             </a>
         @endforeach
     </nav>
 
     <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat :label="__('Kurzy')" :value="$coursesCount" :hint="__(':n publikovaných', ['n' => $publishedCourses])" icon="book" />
-        <x-stat :label="__('Zamestnanci v mojich oddeleniach')" :value="$employeesCount" :hint="trans_choice('{0} žiadne oddelenie|{1} :count oddelenie|[2,4] :count oddelenia|[5,*] :count oddelení', $departments->count(), ['count' => $departments->count()])" icon="users" />
+        <x-stat :label="$oversees ? __('Zamestnanci vo firme') : __('Zamestnanci v mojich oddeleniach')" :value="$employeesCount" :hint="trans_choice('{0} žiadne oddelenie|{1} :count oddelenie|[2,4] :count oddelenia|[5,*] :count oddelení', $departments->count(), ['count' => $departments->count()])" icon="users" />
         <x-stat :label="__('Priemerná úspešnosť')" :value="Format::percent($summary['average'])" :hint="__(':n odovzdaných testov', ['n' => $summary['attempts']])" icon="chart" />
         <x-stat :label="__('Úspešné pokusy')" :value="Format::percent($summary['pass_rate'])" icon="check-circle" />
     </div>
@@ -60,14 +61,14 @@
                 @endforelse
             </x-card>
 
-            <x-card :title="__('Moje oddelenia')">
+            <x-card :title="$oversees ? __('Oddelenia firmy') : __('Moje oddelenia')">
                 @forelse ($departments as $department)
                     <div class="flex justify-between border-b border-slate-100 py-2 text-sm last:border-0">
                         <span class="font-medium">{{ $department->name }}</span>
                         <span class="text-slate-500">{{ trans_choice('{1} :count zamestnanec|[2,4] :count zamestnanci|[0,*] :count zamestnancov', $department->employees_count, ['count' => $department->employees_count]) }}</span>
                     </div>
                 @empty
-                    <p class="text-sm text-slate-500">{{ __('Zatiaľ vás administrátor firmy nepriradil do žiadneho oddelenia.') }}</p>
+                    <p class="text-sm text-slate-500">{{ $oversees ? __('Zatiaľ nie je vytvorené žiadne oddelenie.') : __('Zatiaľ vás administrátor firmy nepriradil do žiadneho oddelenia.') }}</p>
                 @endforelse
             </x-card>
         </div>

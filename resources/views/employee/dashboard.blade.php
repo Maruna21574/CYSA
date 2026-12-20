@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Môj prehľad')">
-    <x-page-header :title="__('Ahoj, :name!', ['name' => auth()->user()->first_name])" :description="__('Tu nájdete svoje kurzy, testy a výsledky.')" />
+    <x-page-header :title="__('Vitajte, :name', ['name' => auth()->user()->first_name])" :description="__('Tu nájdete svoje kurzy, testy a výsledky.')" />
 
     @if ($gamification)
         <x-gamification-card :stats="$gamification['stats']" :badges="$gamification['badges']" class="mb-6" />

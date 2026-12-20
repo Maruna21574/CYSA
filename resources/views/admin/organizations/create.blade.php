@@ -8,7 +8,7 @@
         ['label' => $title],
     ]" />
 
-    <form method="POST" action="{{ route('admin.organizations.store') }}" class="max-w-2xl">
+    <form method="POST" action="{{ route('admin.organizations.store') }}" class="mx-auto w-full max-w-3xl">
         @include('admin.organizations._form')
 
         <div class="mt-4 flex gap-2">

@@ -9,7 +9,7 @@
 @endphp
 
 {{-- Livewire adds data-loading to the element that triggered a request, which dims the button meanwhile. --}}
-<button type="{{ $type }}" {{ $attributes->class([
+<button type="{{ $type }}" data-variant="{{ $variant }}" {{ $attributes->class([
     'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-md transition',
     'focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 data-loading:opacity-60',
     $variants[$variant] ?? $variants['primary'],

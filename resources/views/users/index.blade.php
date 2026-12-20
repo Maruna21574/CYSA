@@ -6,7 +6,7 @@
 <x-layouts::app :title="$title">
     <x-page-header
         :title="$title"
-        :description="$isOrganization ? __('Zamestnanci organizácie :organization.', ['organization' => $organization->name]) : (auth()->user()->isSuperAdmin() ? __('Všetky účty v systéme.') : __('Školitelia a zamestnanci firmy :organization.', ['organization' => auth()->user()->organization?->name]))"
+        :description="$isOrganization ? __('Zamestnanci firmy :organization', ['organization' => $organization->name]) : (auth()->user()->isSuperAdmin() ? __('Všetky účty v systéme.') : __('Školitelia a zamestnanci firmy :organization', ['organization' => auth()->user()->organization?->name]))"
     >
         <x-slot:actions>
             @if (Route::has('organization.employees.import') && auth()->user()->can('create', \App\Models\User::class) && ! auth()->user()->isSuperAdmin())

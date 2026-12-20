@@ -1,7 +1,7 @@
 <x-layouts::app :title="__('Nastavenia testu')">
     @include('trainer.quizzes._header', ['active' => 'edit'])
 
-    <form method="POST" action="{{ route('trainer.quizzes.update', $quiz) }}" class="max-w-3xl">
+    <form method="POST" action="{{ route('trainer.quizzes.update', $quiz) }}" class="mx-auto w-full max-w-3xl">
         @method('PUT')
         @include('trainer.quizzes._form')
 
@@ -11,7 +11,7 @@
         </div>
     </form>
 
-    <x-card :title="__('Odstránenie testu')" class="mt-8 max-w-3xl border-red-200">
+    <x-card :title="__('Odstránenie testu')" class="mt-8 mx-auto w-full max-w-3xl border-red-200">
         <form method="POST" action="{{ route('trainer.quizzes.destroy', $quiz) }}"
               x-data @submit="if (! confirm(@js(__('Naozaj odstrániť tento test?')))) $event.preventDefault()">
             @csrf

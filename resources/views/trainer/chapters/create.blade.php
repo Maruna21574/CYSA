@@ -5,7 +5,7 @@
         ['label' => __('Nová kapitola')],
     ]" />
 
-    <form method="POST" action="{{ route('trainer.courses.chapters.store', $course) }}" class="max-w-4xl">
+    <form method="POST" action="{{ route('trainer.courses.chapters.store', $course) }}" class="mx-auto w-full max-w-3xl">
         @include('trainer.chapters._form')
 
         <div class="mt-4 flex gap-2">

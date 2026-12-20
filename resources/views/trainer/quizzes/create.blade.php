@@ -9,7 +9,7 @@
             <x-link-button :href="route('trainer.courses.create')">{{ __('Vytvoriť kurz') }}</x-link-button>
         </x-empty-state>
     @else
-        <form method="POST" action="{{ route('trainer.quizzes.store') }}" class="max-w-3xl">
+        <form method="POST" action="{{ route('trainer.quizzes.store') }}" class="mx-auto w-full max-w-3xl">
             @include('trainer.quizzes._form')
 
             <div class="mt-4 flex gap-2">

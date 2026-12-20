@@ -29,8 +29,13 @@
                 @foreach ($quizzes as $quiz)
                     <tr>
                         <td class="px-4 py-3">
+                            <div class="flex items-center gap-3">
+                            <span @class(['flex size-10 shrink-0 items-center justify-center rounded-xl text-white', 'bg-rose-600' => $quiz->purpose->isResearch(), 'bg-brand-600' => ! $quiz->purpose->isResearch()]) aria-hidden="true"><x-icon name="shield" class="size-5" /></span>
+                            <div>
                             <a href="{{ route('trainer.quizzes.show', $quiz) }}" class="font-medium text-slate-900 hover:text-brand-700 hover:underline">{{ $quiz->title }}</a>
                             <span class="block text-xs text-slate-500">{{ $quiz->course->title }}@if ($quiz->chapter) · {{ $quiz->chapter->title }}@endif</span>
+                            </div>
+                            </div>
                         </td>
                         <td class="px-4 py-3 text-slate-700">
                             <x-badge :color="$quiz->purpose->isResearch() ? 'brand' : 'slate'">{{ $quiz->purpose->label() }}</x-badge>

@@ -55,7 +55,7 @@
             <x-card :title="__('Úspešnosť otázok')">
                 @forelse ($questions as $question)
                     <div class="border-b border-slate-100 py-2 last:border-0">
-                        <p class="mb-1 text-sm text-slate-800">{{ \Illuminate\Support\Str::limit($question->body, 110) }}</p>
+                        <p class="mb-1 text-sm text-slate-800">{{ \Illuminate\Support\Str::limit(\App\Models\Question::withBlanksShown($question->body), 110) }}</p>
                         <x-meter :value="$question->success" :label="__('Úspešnosť otázky')" />
                     </div>
                 @empty

@@ -1,11 +1,11 @@
 @php
     $tabs = [
-        'questions' => [__('Otázky'), route('trainer.quizzes.show', $quiz)],
-        'edit' => [__('Nastavenia'), route('trainer.quizzes.edit', $quiz)],
+        'questions' => [__('Otázky'), route('trainer.quizzes.show', $quiz), 'question'],
+        'edit' => [__('Nastavenia'), route('trainer.quizzes.edit', $quiz), 'adjustments'],
     ];
 
     if (Route::has('trainer.quizzes.results')) {
-        $tabs['results'] = [__('Výsledky'), route('trainer.quizzes.results', $quiz)];
+        $tabs['results'] = [__('Výsledky'), route('trainer.quizzes.results', $quiz), 'chart'];
     }
 @endphp
 
@@ -34,12 +34,4 @@
     </x-slot:actions>
 </x-page-header>
 
-<nav class="mb-6 flex gap-1 overflow-x-auto border-b border-slate-200" aria-label="{{ __('Sekcie testu') }}">
-    @foreach ($tabs as $key => [$label, $url])
-        <a href="{{ $url }}" @if ($active === $key) aria-current="page" @endif @class([
-            '-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium',
-            'border-brand-600 text-brand-700' => $active === $key,
-            'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900' => $active !== $key,
-        ])>{{ $label }}</a>
-    @endforeach
-</nav>
+<x-tabs :tabs="$tabs" :active="$active" :label="__('Sekcie testu')" />

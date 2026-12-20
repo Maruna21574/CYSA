@@ -18,8 +18,13 @@
                 @foreach ($organizations as $organization)
                     <tr wire:key="organization-{{ $organization->id }}">
                         <td class="px-4 py-3">
-                            <span class="block font-medium text-slate-900">{{ $organization->name }}</span>
-                            <span class="text-slate-500">{{ $organization->city }}</span>
+                            <div class="flex items-center gap-3">
+                                <x-avatar :name="$organization->name" />
+                                <div>
+                                    <span class="block font-semibold text-slate-900">{{ $organization->name }}</span>
+                                    <span class="text-slate-500">{{ $organization->city }}</span>
+                                </div>
+                            </div>
                         </td>
                         <td class="px-4 py-3 text-right tabular-nums">{{ $organization->users_count }}</td>
                         <td class="px-4 py-3 text-right tabular-nums">{{ $organization->departments_count }}</td>

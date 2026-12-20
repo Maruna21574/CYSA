@@ -1,7 +1,7 @@
 <x-layouts::app :title="__('Nastavenia kurzu')">
     @include('trainer.courses._header', ['active' => 'edit'])
 
-    <form method="POST" action="{{ route('trainer.courses.update', $course) }}" enctype="multipart/form-data" class="max-w-3xl">
+    <form method="POST" action="{{ route('trainer.courses.update', $course) }}" enctype="multipart/form-data" class="mx-auto w-full max-w-3xl">
         @method('PUT')
         @include('trainer.courses._form')
 
@@ -11,7 +11,7 @@
         </div>
     </form>
 
-    <x-card :title="__('Odstránenie kurzu')" class="mt-8 max-w-3xl border-red-200">
+    <x-card :title="__('Odstránenie kurzu')" class="mt-8 mx-auto w-full max-w-3xl border-red-200">
         <p class="text-sm text-slate-600">{{ __('Kurz zmizne zamestnancom aj školiteľom. Ak ho chcete len skryť a zachovať výsledky, radšej ho archivujte.') }}</p>
         <form method="POST" action="{{ route('trainer.courses.destroy', $course) }}" class="mt-3"
               x-data @submit="if (! confirm(@js(__('Naozaj odstrániť tento kurz?')))) $event.preventDefault()">

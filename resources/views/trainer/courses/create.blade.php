@@ -4,7 +4,7 @@
         ['label' => __('Nový kurz')],
     ]" />
 
-    <form method="POST" action="{{ route('trainer.courses.store') }}" enctype="multipart/form-data" class="max-w-3xl">
+    <form method="POST" action="{{ route('trainer.courses.store') }}" enctype="multipart/form-data" class="mx-auto w-full max-w-3xl">
         @include('trainer.courses._form')
 
         <div class="mt-4 flex gap-2">

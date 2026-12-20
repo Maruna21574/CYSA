@@ -3,9 +3,12 @@
         <x-card :title="__('Školitelia') . ' (' . $trainers->count() . ')'">
             @forelse ($trainers as $trainer)
                 <div wire:key="trainer-{{ $trainer->id }}" class="flex items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-0">
-                    <div>
-                        <span class="block text-sm font-medium text-slate-900">{{ $trainer->name }}</span>
-                        <span class="text-xs text-slate-500">{{ $trainer->email }}</span>
+                    <div class="flex min-w-0 items-center gap-3">
+                        <x-avatar :name="$trainer->name" />
+                        <div class="min-w-0">
+                            <span class="block truncate text-sm font-semibold text-slate-900">{{ $trainer->name }}</span>
+                            <span class="block truncate text-xs text-slate-500">{{ $trainer->email }}</span>
+                        </div>
                     </div>
                     @if ($canManage)
                         <button type="button" wire:click="remove({{ $trainer->id }})" wire:confirm="{{ __('Odobrať :name z oddelenia?', ['name' => $trainer->name]) }}" class="text-sm font-medium text-red-700 hover:underline">
@@ -21,9 +24,12 @@
         <x-card :title="__('Zamestnanci') . ' (' . $employees->count() . ')'">
             @forelse ($employees as $employee)
                 <div wire:key="employee-{{ $employee->id }}" class="flex items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-0">
-                    <div>
-                        <span class="block text-sm font-medium text-slate-900">{{ $employee->name }}</span>
-                        <span class="text-xs text-slate-500">{{ $employee->email }}</span>
+                    <div class="flex min-w-0 items-center gap-3">
+                        <x-avatar :name="$employee->name" />
+                        <div class="min-w-0">
+                            <span class="block truncate text-sm font-semibold text-slate-900">{{ $employee->name }}</span>
+                            <span class="block truncate text-xs text-slate-500">{{ $employee->email }}</span>
+                        </div>
                     </div>
                     @if ($canManage)
                         <button type="button" wire:click="remove({{ $employee->id }})" wire:confirm="{{ __('Odobrať :name z oddelenia?', ['name' => $employee->name]) }}" class="text-sm font-medium text-red-700 hover:underline">

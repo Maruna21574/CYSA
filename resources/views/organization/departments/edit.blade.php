@@ -5,7 +5,7 @@
         ['label' => __('Upraviť')],
     ]" />
 
-    <form method="POST" action="{{ route('organization.departments.update', $department) }}" class="max-w-2xl">
+    <form method="POST" action="{{ route('organization.departments.update', $department) }}" class="mx-auto w-full max-w-3xl">
         @method('PUT')
         @include('organization.departments._form')
 
@@ -15,7 +15,7 @@
         </div>
     </form>
 
-    <x-card :title="__('Odstránenie oddelenia')" class="mt-8 max-w-2xl border-red-200">
+    <x-card :title="__('Odstránenie oddelenia')" class="mt-8 mx-auto w-full max-w-3xl border-red-200">
         <p class="text-sm text-slate-600">{{ __('Účty zamestnancov a školiteľov zostanú zachované, zruší sa iba oddelenie.') }}</p>
         <form method="POST" action="{{ route('organization.departments.destroy', $department) }}" class="mt-3"
               x-data @submit="if (! confirm(@js(__('Naozaj odstrániť toto oddelenie?')))) $event.preventDefault()">

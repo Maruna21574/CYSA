@@ -18,7 +18,7 @@
                         </button>
                         <span class="mt-0.5 w-6 shrink-0 text-sm font-semibold text-slate-400">{{ $loop->iteration }}.</span>
                         <div class="min-w-0 flex-1">
-                            <a href="{{ route('trainer.questions.edit', $question) }}" class="text-sm font-medium text-slate-900 hover:text-brand-700 hover:underline">{{ \Illuminate\Support\Str::limit($question->body, 160) }}</a>
+                            <a href="{{ route('trainer.questions.edit', $question) }}" class="text-sm font-medium text-slate-900 hover:text-brand-700 hover:underline">{{ \Illuminate\Support\Str::limit(\App\Models\Question::withBlanksShown($question->body), 160) }}</a>
                             <div class="mt-1 flex flex-wrap gap-1">
                                 <x-badge>{{ $question->type->label() }}</x-badge>
                                 @foreach ($question->topics as $topic)
@@ -84,7 +84,7 @@
                 @forelse ($this->bank as $candidate)
                     <li wire:key="bank-{{ $candidate->id }}" class="flex items-start gap-2 py-2">
                         <div class="min-w-0 flex-1 text-sm">
-                            <span class="block text-slate-800">{{ \Illuminate\Support\Str::limit($candidate->body, 120) }}</span>
+                            <span class="block text-slate-800">{{ \Illuminate\Support\Str::limit(\App\Models\Question::withBlanksShown($candidate->body), 120) }}</span>
                             <span class="text-xs text-slate-500">{{ $candidate->type->label() }}</span>
                         </div>
                         <button type="button" wire:click="add({{ $candidate->id }})" class="shrink-0 rounded-md bg-brand-50 px-2 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-100">

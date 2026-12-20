@@ -6,7 +6,7 @@
         ['label' => $title],
     ]" />
 
-    <form method="POST" action="{{ route('users.store') }}" class="max-w-2xl">
+    <form method="POST" action="{{ route('users.store') }}" class="mx-auto w-full max-w-3xl">
         @include('users._form')
 
         <div class="mt-4 flex gap-2">

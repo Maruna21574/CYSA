@@ -32,7 +32,7 @@
         <x-card :title="__('Najčastejšie chybné odpovede')">
             @forelse ($wrongAnswers as $wrong)
                 <div class="border-b border-slate-100 py-2 text-sm last:border-0">
-                    <p class="text-slate-500">{{ \Illuminate\Support\Str::limit($wrong->question, 100) }}</p>
+                    <p class="text-slate-500">{{ \Illuminate\Support\Str::limit(\App\Models\Question::withBlanksShown($wrong->question), 100) }}</p>
                     <p class="font-medium text-red-700">„{{ $wrong->option }}“ <span class="font-normal text-slate-500">· {{ $wrong->picks }}×</span></p>
                 </div>
             @empty
@@ -44,7 +44,7 @@
             <x-card :title="$title">
                 @forelse ($list as $question)
                     <div class="border-b border-slate-100 py-2 last:border-0">
-                        <p class="mb-1 text-sm text-slate-800">{{ \Illuminate\Support\Str::limit($question->body, 110) }}</p>
+                        <p class="mb-1 text-sm text-slate-800">{{ \Illuminate\Support\Str::limit(\App\Models\Question::withBlanksShown($question->body), 110) }}</p>
                         <x-meter :value="$question->success" />
                     </div>
                 @empty

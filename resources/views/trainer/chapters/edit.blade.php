@@ -12,7 +12,7 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="flex max-w-4xl flex-col gap-6">
+    <div class="flex mx-auto w-full max-w-3xl flex-col gap-6">
         <form method="POST" action="{{ route('trainer.courses.chapters.update', [$course, $chapter]) }}">
             @method('PUT')
             @include('trainer.chapters._form')

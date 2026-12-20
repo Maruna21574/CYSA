@@ -251,3 +251,18 @@ html:has(dialog[open]) {
 .app-shell :is(h1, h2) {
     font-family: 'Bricolage Grotesque', var(--font-sans);
 }
+
+/* Navy banner of management pages (x-page-header) */
+.page-hero {
+    @apply mb-8 flex flex-col gap-5 rounded-3xl bg-linear-to-br from-brand-900 via-brand-700 to-brand-600 px-6 py-7 shadow-xl shadow-brand-900/20 sm:flex-row sm:items-center sm:justify-between sm:px-8;
+    background-image: radial-gradient(28rem 14rem at 92% -20%, rgb(58 153 249 / 0.35), transparent 70%), linear-gradient(to bottom right, var(--color-brand-900), var(--color-brand-700), var(--color-brand-600));
+}
+.page-hero-actions {
+    @apply flex shrink-0 flex-wrap items-center gap-2;
+}
+.page-hero-actions [data-variant='primary'] {
+    @apply bg-rose-600 text-white shadow-rose-950/40 hover:bg-rose-700;
+}
+.page-hero [data-variant]:focus-visible {
+    outline-color: #fff;
+}

@@ -1,7 +1,7 @@
 <x-layouts::app :title="__('Nastavenia firmy')">
     <x-page-header :title="__('Nastavenia firmy')" :description="$organization->name" />
 
-    <form method="POST" action="{{ route('organization.settings.update') }}" class="max-w-2xl">
+    <form method="POST" action="{{ route('organization.settings.update') }}" class="mx-auto w-full max-w-3xl">
         @csrf
         @method('PUT')
         <x-card :title="__('Gamifikácia')" class="flex flex-col gap-4">

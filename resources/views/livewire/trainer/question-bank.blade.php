@@ -46,7 +46,7 @@
                     <tr wire:key="question-{{ $question->id }}">
                         <td class="max-w-xl px-4 py-3">
                             <a href="{{ route('trainer.questions.edit', $question) }}" class="font-medium text-slate-900 hover:text-brand-700 hover:underline">
-                                {{ \Illuminate\Support\Str::limit($question->body, 140) }}
+                                {{ \Illuminate\Support\Str::limit(\App\Models\Question::withBlanksShown($question->body), 140) }}
                             </a>
                             <div class="mt-1 flex flex-wrap gap-1">
                                 @if ($question->status === \App\Enums\QuestionStatus::Draft)

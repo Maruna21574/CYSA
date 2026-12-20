@@ -26,7 +26,7 @@
                 @foreach ($departments as $department)
                     <tr>
                         <td class="px-4 py-3">
-                            <a href="{{ route('organization.departments.show', $department) }}" class="font-medium text-slate-900 hover:text-brand-700 hover:underline">{{ $department->name }}</a>
+                            <a href="{{ route('organization.departments.show', $department) }}" class="flex items-center gap-3 font-semibold text-slate-900 hover:text-brand-700 hover:underline"><x-avatar :name="$department->name" />{{ $department->name }}</a>
                         </td>
                         <td class="px-4 py-3 text-right tabular-nums">{{ $department->trainers_count }}</td>
                         <td class="px-4 py-3 text-right tabular-nums">{{ $department->employees_count }}</td>

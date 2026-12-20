@@ -7,7 +7,7 @@
     ];
 @endphp
 
-<a href="{{ $href }}" {{ $attributes->class([
+<a href="{{ $href }}" data-variant="{{ $variant }}" {{ $attributes->class([
     'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-md transition',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
     $variants[$variant] ?? $variants['primary'],

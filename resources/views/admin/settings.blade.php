@@ -1,7 +1,7 @@
 <x-layouts::app :title="__('Systémové nastavenia')">
     <x-page-header :title="__('Systémové nastavenia')" />
 
-    <form method="POST" action="{{ route('admin.settings.update') }}" class="flex max-w-2xl flex-col gap-6">
+    <form method="POST" action="{{ route('admin.settings.update') }}" class="flex mx-auto w-full max-w-3xl flex-col gap-6">
         @csrf
         @method('PUT')
 
