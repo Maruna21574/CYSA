@@ -10,10 +10,10 @@
         || ($route === 'site.courses' && request()->routeIs('site.topic'))
         || ($route === 'site.services' && request()->routeIs('site.service'));
 
-    // Pages listed under a menu item: [address, icon, name].
+    // Pages listed under a menu item: [address, name, note].
     $children = [
-        'site.services' => array_map(fn (array $service): array => [route('site.service', \App\Support\SiteContent::slug($service[1])), $service[0], $service[1]], \App\Support\SiteContent::services()),
-        'site.courses' => array_map(fn (array $topic): array => [route('site.topic', \App\Support\SiteContent::slug($topic[1])), $topic[0], $topic[1]], $topics),
+        'site.services' => array_map(fn (array $service): array => [route('site.service', \App\Support\SiteContent::slug($service[1])), $service[1], $service[2]], \App\Support\SiteContent::services()),
+        'site.courses' => array_map(fn (array $topic): array => [route('site.topic', \App\Support\SiteContent::slug($topic[1])), $topic[1], null], $topics),
     ];
 @endphp
 <!DOCTYPE html>
@@ -48,7 +48,7 @@
     <nav class="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl border border-brand-100 bg-white px-3 py-3 sm:gap-4 shadow-[0_14px_40px_-8px_rgb(13_27_50/0.28)] sm:px-6" aria-label="{{ __('Hlavná navigácia') }}">
         <a href="{{ route('home') }}" class="text-brand-600"><x-logo class="h-6" /></a>
 
-        <ul class="hidden items-center gap-6 text-sm font-semibold text-slate-700 lg:flex">
+        <ul class="-my-3 hidden self-stretch text-sm font-semibold text-slate-700 lg:flex lg:gap-6">
             @foreach ($nav as $route => $label)
                 @if (isset($children[$route]))
                     {{-- Opens on hover with a mouse, on the arrow button by keyboard or touch. --}}
@@ -61,12 +61,15 @@
                             <x-icon name="chevron-right" class="size-3.5 rotate-90 transition" ::class="menu && '-rotate-90'" />
                         </button>
 
-                        <div x-show="menu" x-cloak x-transition.opacity class="absolute top-full left-1/2 -translate-x-1/2 pt-6">
-                            <ul @class(['grid gap-1 rounded-2xl border border-brand-100 bg-white p-3 shadow-[0_24px_60px_-12px_rgb(13_27_50/0.35)]', 'w-[34rem] grid-cols-2' => $route === 'site.courses', 'w-72' => $route !== 'site.courses'])>
-                                @foreach ($children[$route] as [$url, $icon, $name])
-                                    <li>
-                                        <a href="{{ $url }}" @if (url()->current() === $url) aria-current="page" @endif class="group flex items-center gap-3 rounded-xl p-2 leading-5 text-brand-900 transition hover:bg-brand-50 aria-[current=page]:bg-brand-50">
-                                            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white transition group-hover:bg-rose-600"><x-icon :name="$icon" class="size-4" /></span>{{ __($name) }}
+                        <div x-show="menu" x-cloak x-transition.opacity class="absolute top-full -left-6">
+                            <ul @class(['grid gap-x-8 rounded-b-2xl border border-t-2 border-brand-100 border-t-rose-600 bg-white px-6 py-3 shadow-[0_24px_40px_-16px_rgb(13_27_50/0.3)]', 'w-[34rem] grid-cols-2' => $route === 'site.courses', 'w-72' => $route !== 'site.courses'])>
+                                @foreach ($children[$route] as [$url, $name, $note])
+                                    <li @class(['border-b border-brand-100', 'last:border-b-0' => $route !== 'site.courses', 'nth-last-[-n+2]:border-b-0' => $route === 'site.courses'])>
+                                        <a href="{{ $url }}" @if (url()->current() === $url) aria-current="page" @endif class="block py-3 leading-5 text-brand-900 transition hover:translate-x-1 hover:text-rose-600 aria-[current=page]:text-rose-600">
+                                            {{ __($name) }}
+                                            @if ($note)
+                                                <span class="block text-xs font-normal text-slate-500">{{ __($note) }}</span>
+                                            @endif
                                         </a>
                                     </li>
                                 @endforeach
@@ -74,7 +77,7 @@
                         </div>
                     </li>
                 @else
-                    <li><a href="{{ route($route) }}" @if ($isCurrent($route)) aria-current="page" @endif class="transition hover:text-rose-600 hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8 aria-[current=page]:text-rose-600 aria-[current=page]:underline aria-[current=page]:decoration-rose-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8">{{ __($label) }}</a></li>
+                    <li class="flex items-center"><a href="{{ route($route) }}" @if ($isCurrent($route)) aria-current="page" @endif class="transition hover:text-rose-600 hover:underline hover:decoration-rose-500 hover:decoration-2 hover:underline-offset-8 aria-[current=page]:text-rose-600 aria-[current=page]:underline aria-[current=page]:decoration-rose-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8">{{ __($label) }}</a></li>
                 @endif
             @endforeach
         </ul>
@@ -105,8 +108,8 @@
                     </div>
                     @isset($children[$route])
                         <ul x-show="sub" x-cloak class="mt-1 mb-2 ml-3 flex flex-col border-l-2 border-brand-100 pl-2 text-sm">
-                            @foreach ($children[$route] as [$url, $icon, $name])
-                                <li><a href="{{ $url }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-slate-50"><x-icon :name="$icon" class="size-4 text-rose-600" />{{ __($name) }}</a></li>
+                            @foreach ($children[$route] as [$url, $name])
+                                <li><a href="{{ $url }}" class="flex min-h-11 items-center rounded-lg px-3 hover:bg-slate-50">{{ __($name) }}</a></li>
                             @endforeach
                         </ul>
                     @endisset
