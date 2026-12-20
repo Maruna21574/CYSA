@@ -12,14 +12,14 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Demo course "Základy kybernetickej bezpečnosti" with five chapters, assigned to class 4.A.
+ * Demo course "Základy kybernetickej bezpečnosti" with five chapters, assigned to the sales department.
  */
 class DemoCourseSeeder extends Seeder
 {
     public function run(): void
     {
-        $teacher = User::where('email', 'ucitel@cysa.test')->firstOrFail();
-        $classroom = Classroom::where('school_id', $teacher->school_id)->where('name', '4.A')->firstOrFail();
+        $teacher = User::where('email', 'skolitel@cysa.test')->firstOrFail();
+        $classroom = Classroom::where('school_id', $teacher->school_id)->where('name', 'Obchodné oddelenie')->firstOrFail();
 
         $course = Course::where('school_id', $teacher->school_id)->where('slug', 'zaklady-kybernetickej-bezpecnosti')->first();
 
@@ -109,7 +109,7 @@ class DemoCourseSeeder extends Seeder
             <h2>Varovné signály</h2>
             <ul><li>naliehavosť: „Váš účet bude do 24 hodín zablokovaný!“,</li><li>adresa odosielateľa alebo odkazu, ktorá sa len podobá na skutočnú (napr. <code>faceb00k-login.com</code>),</li><li>žiadosť o heslo, kód z SMS alebo platobné údaje,</li><li>nečakaná výhra alebo balík, ktorý si neobjednal,</li><li>gramatické chyby a neosobné oslovenie.</li></ul>
             <h2>Čo robiť</h2>
-            <p>Na odkaz neklikaj. Stránku otvor sám cez známu adresu alebo aplikáciu. Podozrivú správu ukáž učiteľovi alebo rodičom a nahlás ju.</p>
+            <p>Na odkaz neklikaj. Stránku otvor sám cez známu adresu alebo aplikáciu. Podozrivú správu ukáž IT oddeleniu a nahlás ju.</p>
             HTML;
     }
 
@@ -119,7 +119,7 @@ class DemoCourseSeeder extends Seeder
             <h1>Sociálne inžinierstvo</h1>
             <p>Útočník nemusí prelomiť počítač – často stačí presvedčiť človeka. Využíva dôveru, strach, zvedavosť alebo ochotu pomôcť.</p>
             <h2>Typické triky</h2>
-            <ul><li><strong>Vydávanie sa za autoritu</strong> – „Volám z banky / zo školy / z IT oddelenia.“</li><li><strong>Návnada</strong> – nájdený USB kľúč s nápisom „Známky 2026“.</li><li><strong>Protislužba</strong> – „Pomôžem ti s účtom, len mi povedz kód, ktorý ti prišiel.“</li></ul>
+            <ul><li><strong>Vydávanie sa za autoritu</strong> – „Volám z banky / od vedenia / z IT oddelenia.“</li><li><strong>Návnada</strong> – nájdený USB kľúč s nápisom „Mzdy 2026“.</li><li><strong>Protislužba</strong> – „Pomôžem ti s účtom, len mi povedz kód, ktorý ti prišiel.“</li></ul>
             <p>Zlaté pravidlo: <strong>over si, kto je na druhej strane</strong>, cez iný kanál, než ktorým ťa kontaktoval.</p>
             HTML;
     }
@@ -129,7 +129,7 @@ class DemoCourseSeeder extends Seeder
         return <<<'HTML'
             <h1>Bezpečnosť na sociálnych sieťach</h1>
             <p>Čo raz zverejníš, už nemusíš dostať späť. Fotky a príspevky môžu vidieť aj ľudia, ktorým nie sú určené.</p>
-            <ul><li>nastav si <strong>súkromný profil</strong> a skontroluj, kto vidí tvoje príspevky,</li><li>nezverejňuj adresu, školu, rozvrh ani polohu v reálnom čase,</li><li>prijímaj žiadosti o priateľstvo len od ľudí, ktorých poznáš,</li><li>pri nepríjemnej správe alebo šikane urob snímku obrazovky, zablokuj a povedz to dospelému.</li></ul>
+            <ul><li>nastav si <strong>súkromný profil</strong> a skontroluj, kto vidí tvoje príspevky,</li><li>nezverejňuj adresu, zamestnávateľa, pracovné cesty ani polohu v reálnom čase,</li><li>prijímaj žiadosti o priateľstvo len od ľudí, ktorých poznáš,</li><li>pri nepríjemnej správe alebo šikane urob snímku obrazovky, zablokuj a nahlás to nadriadenému alebo HR.</li></ul>
             HTML;
     }
 

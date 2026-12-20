@@ -8,7 +8,7 @@
 
             <x-card class="flex flex-col gap-4">
                 <x-form.checkbox name="certificate_enabled" :checked="$course->certificate_enabled" :label="__('Kurz vydáva certifikát')"
-                    :hint="__('Certifikát sa študentovi vydá automaticky hneď po splnení podmienok.')" />
+                    :hint="__('Certifikát sa zamestnancovi vydá automaticky hneď po splnení podmienok.')" />
                 <x-form.input name="certificate_min_percentage" type="number" min="0" max="100" :label="__('Minimálna priemerná úspešnosť v testoch (%)')" :value="$course->certificate_min_percentage" class="max-w-40" />
             </x-card>
 

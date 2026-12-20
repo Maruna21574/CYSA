@@ -4,7 +4,7 @@
     <x-form.input name="title" :label="__('Názov kurzu')" :value="$course->title" required maxlength="255" />
 
     <x-form.textarea name="description" :label="__('Popis')" :value="$course->description" rows="4" maxlength="5000"
-        :hint="__('Krátko opíšte, čo sa študenti v kurze naučia.')" />
+        :hint="__('Krátko opíšte, čo sa zamestnanci v kurze naučia.')" />
 
     <div class="grid gap-4 sm:grid-cols-2">
         <x-form.select name="category_id" :label="__('Kategória')" :options="$categories" :selected="$course->category_id" :placeholder="__('— bez kategórie —')" />
@@ -13,7 +13,7 @@
 
     <x-form.checkbox name="sequential_chapters" :checked="$course->sequential_chapters"
         :label="__('Kapitoly sa musia absolvovať postupne')"
-        :hint="__('Študent otvorí ďalšiu kapitolu až po dokončení predchádzajúcej.')" />
+        :hint="__('Zamestnanec otvorí ďalšiu kapitolu až po dokončení predchádzajúcej.')" />
 </x-card>
 
 <x-card :title="__('Obrázok kurzu')" class="mt-4 flex flex-col gap-4">

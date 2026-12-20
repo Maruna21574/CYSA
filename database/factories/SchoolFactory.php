@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Enums\SchoolType;
 use App\Models\School;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -19,12 +18,11 @@ class SchoolFactory extends Factory
      */
     public function definition(): array
     {
-        $name = 'Stredná škola '.fake()->unique()->city();
+        $name = 'Firma '.fake()->unique()->city();
 
         return [
             'name' => $name,
             'slug' => Str::slug($name),
-            'type' => SchoolType::Secondary,
             'city' => fake()->city(),
             'settings' => [],
             'is_active' => true,

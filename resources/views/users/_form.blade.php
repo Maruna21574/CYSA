@@ -21,7 +21,7 @@
                 <p class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-700">{{ $organization->name }}</p>
             </div>
         @elseif ($schools)
-            <x-form.select name="school_id" :label="__('Škola / organizácia')" :options="$schools" :selected="$user->school_id" :placeholder="__('— bez školy (iba super admin) —')" />
+            <x-form.select name="school_id" :label="__('Organizácia')" :options="$schools" :selected="$user->school_id" :placeholder="__('— bez organizácie (iba super admin) —')" />
         @endif
     </div>
 </x-card>

@@ -127,7 +127,7 @@ return [
         'title' => 'názov',
         'description' => 'popis',
         'role' => 'rola',
-        'school_id' => 'škola',
+        'school_id' => 'organizácia',
     ],
 
 ];

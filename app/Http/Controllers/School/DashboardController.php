@@ -26,7 +26,7 @@ class DashboardController extends Controller
             'admins' => User::where('school_id', $school->id)->where('role', UserRole::SchoolAdmin)->count(),
             'students' => User::where('school_id', $school->id)->where('role', UserRole::Student)->count(),
             'activeStudents' => User::where('school_id', $school->id)->where('role', UserRole::Student)->where('last_login_at', '>=', now()->subDays(30))->count(),
-            'classrooms' => Classroom::where('school_id', $school->id)->withCount('students')->orderByDesc('school_year')->orderBy('name')->limit(10)->get(),
+            'classrooms' => Classroom::where('school_id', $school->id)->withCount('students')->orderBy('name')->limit(10)->get(),
             'courses' => Course::where('school_id', $school->id)->count(),
             'publishedCourses' => Course::where('school_id', $school->id)->where('status', 'published')->count(),
             'summary' => $analytics->summary($filter),

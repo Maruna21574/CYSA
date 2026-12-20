@@ -7,7 +7,7 @@
 <div class="flex flex-col gap-4" x-data="{ course: @js((string) old('course_id', $quiz->course_id)), chapters: @js($chapters), purpose: @js(old('purpose', $quiz->purpose?->value ?? 'practice')) }">
     <x-card class="flex flex-col gap-4">
         <x-form.input name="title" :label="__('Názov testu')" :value="$quiz->title" required maxlength="255" />
-        <x-form.textarea name="description" :label="__('Pokyny pre študentov')" :value="$quiz->description" rows="3" maxlength="5000" />
+        <x-form.textarea name="description" :label="__('Pokyny pre zamestnancov')" :value="$quiz->description" rows="3" maxlength="5000" />
 
         <div class="grid gap-4 sm:grid-cols-2">
             <x-form.select name="course_id" :label="__('Kurz')" :options="$courses" :selected="$quiz->course_id" :placeholder="__('— vyberte kurz —')" required x-model="course" />
@@ -48,7 +48,7 @@
 
     <x-card :title="__('Zobrazenie a poradie')" class="flex flex-col gap-4">
         <div class="grid gap-4 sm:grid-cols-2">
-            <x-form.select name="show_result" :label="__('Kedy študent uvidí výsledok')" :options="\App\Enums\ResultVisibility::options()" :selected="$quiz->show_result" />
+            <x-form.select name="show_result" :label="__('Kedy zamestnanec uvidí výsledok')" :options="\App\Enums\ResultVisibility::options()" :selected="$quiz->show_result" />
             <x-form.select name="show_correct_answers" :label="__('Kedy uvidí správne odpovede')" :options="\App\Enums\ResultVisibility::options()" :selected="$quiz->show_correct_answers" />
         </div>
         <x-form.checkbox name="shuffle_questions" :checked="$quiz->shuffle_questions" :label="__('Náhodné poradie otázok')" />

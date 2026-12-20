@@ -18,13 +18,9 @@ class ClassroomFactory extends Factory
      */
     public function definition(): array
     {
-        $grade = fake()->numberBetween(1, 4);
-
         return [
             'school_id' => School::factory(),
-            'name' => $grade.'.'.fake()->unique()->randomLetter(),
-            'grade_level' => $grade,
-            'school_year' => Classroom::currentSchoolYear(),
+            'name' => 'Oddelenie '.fake()->unique()->numberBetween(1, 100000),
         ];
     }
 }

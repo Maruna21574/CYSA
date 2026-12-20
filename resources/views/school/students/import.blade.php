@@ -1,7 +1,7 @@
-<x-layouts::app :title="__('Import študentov')">
-    <x-page-header :title="__('Import študentov z CSV')" :breadcrumbs="[
+<x-layouts::app :title="__('Import zamestnancov')">
+    <x-page-header :title="__('Import zamestnancov z CSV')" :breadcrumbs="[
         ['label' => __('Používatelia'), 'url' => route('users.index')],
-        ['label' => __('Import študentov')],
+        ['label' => __('Import zamestnancov')],
     ]" />
 
     <div class="grid gap-6 lg:grid-cols-3">
@@ -9,13 +9,13 @@
             @csrf
 
             <x-card class="flex flex-col gap-4">
-                <x-form.input name="file" type="file" :label="__('CSV súbor')" accept=".csv,text/csv" :hint="__('Najviac 1 MB a 1000 študentov.')" required
+                <x-form.input name="file" type="file" :label="__('CSV súbor')" accept=".csv,text/csv" :hint="__('Najviac 1 MB a 1000 zamestnancov.')" required
                     class="file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-brand-700" />
 
-                <x-form.select name="classroom_id" :label="__('Zaradiť do triedy')" :options="$classrooms" :placeholder="__('— nezaradiť —')" />
+                <x-form.select name="classroom_id" :label="__('Zaradiť do oddelenia')" :options="$classrooms" :placeholder="__('— nezaradiť —')" />
 
-                <x-form.checkbox name="send_invitation" :checked="true" :label="__('Poslať študentom pozvánku e-mailom')"
-                    :hint="__('Pozvánka obsahuje odkaz na nastavenie hesla, platný 7 dní. Bez nej si študent heslo nastaví cez „Zabudnuté heslo“.')" />
+                <x-form.checkbox name="send_invitation" :checked="true" :label="__('Poslať zamestnancom pozvánku e-mailom')"
+                    :hint="__('Pozvánka obsahuje odkaz na nastavenie hesla, platný 7 dní. Bez nej si zamestnanec heslo nastaví cez „Zabudnuté heslo“.')" />
             </x-card>
 
             @if (session('import_errors'))

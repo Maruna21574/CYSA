@@ -14,7 +14,7 @@
             <input id="audit-search" type="search" wire:model.live.debounce.400ms="search" class="mt-1 block w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm">
         </div>
         <div>
-            <label for="audit-school" class="block text-xs font-medium text-slate-600">{{ __('Škola') }}</label>
+            <label for="audit-school" class="block text-xs font-medium text-slate-600">{{ __('Organizácia') }}</label>
             <select id="audit-school" wire:model.live="schoolId" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm">
                 <option value="">{{ __('Všetky') }}</option>
                 @foreach ($schools as $id => $name)

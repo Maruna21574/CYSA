@@ -30,6 +30,6 @@ class SettingsController extends Controller
 
         $audit->log(AuditAction::SchoolUpdated, $school, ['settings' => $old], ['settings' => $school->settings]);
 
-        return back()->with('success', __('Nastavenia školy boli uložené.'));
+        return back()->with('success', __('Nastavenia firmy boli uložené.'));
     }
 }

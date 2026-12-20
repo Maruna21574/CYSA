@@ -54,7 +54,7 @@ class CourseStatusController extends Controller
         }
 
         return back()->with('success', match ($status) {
-            CourseStatus::Published => __('Kurz bol publikovaný. Študenti, ktorým je priradený, ho už vidia.'),
+            CourseStatus::Published => __('Kurz bol publikovaný. Zamestnanci, ktorým je priradený, ho už vidia.'),
             CourseStatus::Archived => __('Kurz bol archivovaný.'),
             CourseStatus::Draft => __('Kurz bol vrátený do konceptu.'),
         });

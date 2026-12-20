@@ -28,31 +28,20 @@ class ClassroomManagementTest extends TestCase
     public function test_school_admin_can_create_classroom(): void
     {
         $this->actingAs($this->schoolAdmin)
-            ->post(route('school.classrooms.store'), ['name' => '4.A', 'grade_level' => 4, 'school_year' => '2026/2027'])
+            ->post(route('school.classrooms.store'), ['name' => '4.A'])
             ->assertRedirect();
 
         $this->assertDatabaseHas(Classroom::class, ['name' => '4.A', 'school_id' => $this->schoolAdmin->school_id]);
         $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::ClassroomCreated->value]);
     }
 
-    public function test_classroom_name_is_unique_within_school_year(): void
+    public function test_classroom_name_is_unique_within_organization(): void
     {
-        Classroom::factory()->for($this->schoolAdmin->school)->create(['name' => '4.A', 'school_year' => '2026/2027']);
+        Classroom::factory()->for($this->schoolAdmin->school)->create(['name' => '4.A']);
 
         $this->actingAs($this->schoolAdmin)
-            ->post(route('school.classrooms.store'), ['name' => '4.A', 'school_year' => '2026/2027'])
+            ->post(route('school.classrooms.store'), ['name' => '4.A'])
             ->assertSessionHasErrors('name');
-
-        $this->actingAs($this->schoolAdmin)
-            ->post(route('school.classrooms.store'), ['name' => '4.A', 'school_year' => '2027/2028'])
-            ->assertSessionHasNoErrors();
-    }
-
-    public function test_school_year_must_be_consecutive_years(): void
-    {
-        $this->actingAs($this->schoolAdmin)
-            ->post(route('school.classrooms.store'), ['name' => '1.B', 'school_year' => '2026/2030'])
-            ->assertSessionHasErrors('school_year');
     }
 
     public function test_school_admin_cannot_open_classroom_of_another_school(): void
@@ -60,7 +49,7 @@ class ClassroomManagementTest extends TestCase
         $foreign = Classroom::factory()->create();
 
         $this->actingAs($this->schoolAdmin)->get(route('school.classrooms.show', $foreign))->assertForbidden();
-        $this->actingAs($this->schoolAdmin)->put(route('school.classrooms.update', $foreign), ['name' => 'X', 'school_year' => '2026/2027'])->assertForbidden();
+        $this->actingAs($this->schoolAdmin)->put(route('school.classrooms.update', $foreign), ['name' => 'X'])->assertForbidden();
         $this->actingAs($this->schoolAdmin)->delete(route('school.classrooms.destroy', $foreign))->assertForbidden();
     }
 

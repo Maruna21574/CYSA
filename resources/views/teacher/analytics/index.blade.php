@@ -1,6 +1,6 @@
 @php use App\Support\Format; @endphp
 <x-layouts::app :title="__('Analytika')">
-    <x-page-header :title="__('Analytika')" :description="__('Výsledky študentov vo vašich testoch.')">
+    <x-page-header :title="__('Analytika')" :description="__('Výsledky zamestnancov vo vašich testoch.')">
         <x-slot:actions>
             <x-link-button variant="secondary" :href="route('teacher.research.index')"><x-icon name="chart" class="size-4" />{{ __('Výskum: pred / po') }}</x-link-button>
         </x-slot:actions>
@@ -9,7 +9,7 @@
     <x-analytics-filter :filter="$filter" :action="route('teacher.analytics.index')" :classrooms="$classrooms" :courses="$courses" :quizzes="$quizzes" />
 
     <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <x-stat :label="__('Študenti')" :value="$summary['students']" icon="users" />
+        <x-stat :label="__('Zamestnanci')" :value="$summary['students']" icon="users" />
         <x-stat :label="__('Absolvované testy')" :value="$summary['attempts']" icon="shield" />
         <x-stat :label="__('Priemerná úspešnosť')" :value="Format::percent($summary['average'])" icon="chart" />
         <x-stat :label="__('Úspešní (pokusy)')" :value="Format::percent($summary['pass_rate'])" icon="check-circle" />
@@ -55,14 +55,14 @@
     </div>
 
     <section class="mt-6" aria-labelledby="students-heading">
-        <h2 id="students-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Študenti') }}</h2>
+        <h2 id="students-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Zamestnanci') }}</h2>
         @if ($students->isEmpty())
             <x-empty-state icon="users" :title="__('Bez výsledkov')" />
         @else
             <x-table.wrapper>
                 <thead class="bg-slate-50">
                     <tr>
-                        <x-table.th>{{ __('Študent') }}</x-table.th>
+                        <x-table.th>{{ __('Zamestnanec') }}</x-table.th>
                         <x-table.th class="text-right">{{ __('Pokusy') }}</x-table.th>
                         <x-table.th class="text-right">{{ __('Úspešné') }}</x-table.th>
                         <x-table.th class="w-64">{{ __('Priemer') }}</x-table.th>
@@ -92,12 +92,12 @@
     <section class="mt-6" aria-labelledby="progress-heading">
         <h2 id="progress-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Progres v kurzoch') }}</h2>
         @if ($progress->isEmpty())
-            <x-empty-state icon="book" :title="__('Študenti zatiaľ nezačali žiadny kurz')" />
+            <x-empty-state icon="book" :title="__('Zamestnanci zatiaľ nezačali žiadny kurz')" />
         @else
             <x-table.wrapper>
                 <thead class="bg-slate-50">
                     <tr>
-                        <x-table.th>{{ __('Študent') }}</x-table.th>
+                        <x-table.th>{{ __('Zamestnanec') }}</x-table.th>
                         <x-table.th>{{ __('Kurz') }}</x-table.th>
                         <x-table.th class="text-right">{{ __('Kapitoly') }}</x-table.th>
                         <x-table.th class="w-64">{{ __('Progres') }}</x-table.th>

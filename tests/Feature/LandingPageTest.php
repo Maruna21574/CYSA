@@ -19,11 +19,11 @@ class LandingPageTest extends TestCase
     private function message(array $overrides = []): array
     {
         return [
-            'name' => 'Jana Učiteľová',
+            'name' => 'Jana Nováková',
             'email' => 'jana@skola.sk',
             'school' => 'ZŠ Hlavná',
             'subject' => 'demo',
-            'message' => 'Máme záujem o ukážku platformy pre 8. ročník.',
+            'message' => 'Máme záujem o ukážku platformy pre naše oddelenie.',
             'consent' => '1',
             ...$overrides,
         ];
@@ -59,7 +59,7 @@ class LandingPageTest extends TestCase
 
         Mail::assertQueued(ContactMessage::class, fn (ContactMessage $mail) => $mail->hasTo('info@cysa.test')
             && $mail->hasReplyTo('jana@skola.sk')
-            && $mail->data['subject'] === 'Ukážka platformy pre školu');
+            && $mail->data['subject'] === 'Ukážka platformy');
     }
 
     public function test_contact_form_is_validated_and_requires_consent(): void

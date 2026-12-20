@@ -132,7 +132,7 @@
                     </p>
                     <p x-show="error" x-text="error" class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert"></p>
                     <p x-show="! completed && ! error" class="mt-3 text-xs text-slate-500">
-                        {{ $isPreview ? \App\Support\Terms::of('Náhľad PDF pre učiteľa.') : __('Prejdi každú stranu pomocou tlačidla Ďalšia strana. Kapitolu bude možné dokončiť až po prečítaní celého PDF.') }}
+                        {{ $isPreview ? __('Náhľad PDF pre školiteľa.') : __('Prejdi každú stranu pomocou tlačidla Ďalšia strana. Kapitolu bude možné dokončiť až po prečítaní celého PDF.') }}
                     </p>
                 </div>
             @else

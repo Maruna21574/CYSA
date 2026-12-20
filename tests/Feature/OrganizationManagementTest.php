@@ -2,10 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Enums\SchoolType;
+use App\Enums\AuditAction;
 use App\Enums\UserRole;
 use App\Livewire\Admin\SchoolTable;
 use App\Livewire\Users\UserTable;
+use App\Models\AuditLog;
 use App\Models\School;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -30,41 +31,15 @@ class OrganizationManagementTest extends TestCase
 
         $this->assertDatabaseHas(School::class, [
             'name' => 'Cyber firma',
-            'type' => SchoolType::Company->value,
             'slug' => 'cyber-firma',
         ]);
-    }
 
-    public function test_school_and_organization_sections_are_separated(): void
-    {
-        $admin = User::factory()->superAdmin()->create();
-        $school = School::factory()->create(['name' => 'Testovacia škola']);
-        $organization = School::factory()->create(['name' => 'Testovacia firma', 'type' => SchoolType::Company]);
-
-        $this->actingAs($admin)
-            ->get(route('admin.organizations.index'))
-            ->assertOk()
-            ->assertSee('Testovacia firma')
-            ->assertDontSee('Testovacia škola');
-
-        $this->actingAs($admin)
-            ->get(route('admin.schools.index'))
-            ->assertOk()
-            ->assertSee('Testovacia škola')
-            ->assertDontSee('Testovacia firma');
-
-        Livewire::actingAs($admin)
-            ->test(SchoolTable::class, ['companies' => true])
-            ->assertSee('Testovacia firma')
-            ->assertDontSee('Testovacia škola');
-
-        $this->actingAs($admin)->get(route('admin.schools.edit', $organization))->assertNotFound();
-        $this->actingAs($admin)->get(route('admin.organizations.edit', $school))->assertNotFound();
+        $this->assertDatabaseHas(AuditLog::class, ['action' => AuditAction::SchoolCreated->value, 'user_id' => $admin->id]);
     }
 
     public function test_organization_admin_can_create_employee_from_the_form(): void
     {
-        $organization = School::factory()->create(['type' => SchoolType::Company]);
+        $organization = School::factory()->create();
         $admin = User::factory()->schoolAdmin()->for($organization)->create();
 
         // The form must not send the organization - a school admin is bound to their own on the server.
@@ -78,25 +53,9 @@ class OrganizationManagementTest extends TestCase
         $this->assertSame($organization->id, User::where('email', 'eva@firma.sk')->value('school_id'));
     }
 
-    public function test_company_users_see_company_wording_everywhere(): void
-    {
-        $company = School::factory()->create(['type' => SchoolType::Company]);
-        $trainer = User::factory()->teacher()->for($company)->create();
-        $teacher = User::factory()->teacher()->create();
-
-        $this->actingAs($trainer);
-        $this->assertSame('Priradiť oddeleniu', __('Priradiť triede'));
-        $this->assertSame('Zamestnanci', __('Študenti'));
-        $this->assertSame('Oddelenie IT', __('Trieda :name', ['name' => 'IT']));
-
-        $this->actingAs($teacher);
-        $this->assertSame('Priradiť triede', __('Priradiť triede'));
-        $this->assertSame('Študenti', __('Študenti'));
-    }
-
     public function test_organization_dashboard_counts_only_its_own_trainers(): void
     {
-        $organization = School::factory()->create(['type' => SchoolType::Company]);
+        $organization = School::factory()->create();
         $admin = User::factory()->schoolAdmin()->for($organization)->create();
         User::factory()->teacher()->for($organization)->create();
         User::factory()->teacher()->count(3)->create();
@@ -111,8 +70,8 @@ class OrganizationManagementTest extends TestCase
     public function test_organization_employee_list_is_scoped_to_the_selected_organization(): void
     {
         $admin = User::factory()->superAdmin()->create();
-        $organization = School::factory()->create(['type' => SchoolType::Company]);
-        $otherOrganization = School::factory()->create(['type' => SchoolType::Company]);
+        $organization = School::factory()->create();
+        $otherOrganization = School::factory()->create();
         $employee = User::factory()->student()->for($organization)->create(['first_name' => 'Anna', 'last_name' => 'Firma']);
         $otherEmployee = User::factory()->student()->for($otherOrganization)->create(['first_name' => 'Peter', 'last_name' => 'InáFirma']);
 
@@ -141,5 +100,55 @@ class OrganizationManagementTest extends TestCase
 
         $this->assertDatabaseHas(User::class, ['email' => 'novy@firma.test', 'school_id' => $organization->id]);
 
+    }
+
+    public function test_super_admin_can_deactivate_organization(): void
+    {
+        $admin = User::factory()->superAdmin()->create();
+        $school = School::factory()->create();
+
+        $this->actingAs($admin)
+            ->put(route('admin.organizations.update', $school), [
+                'name' => $school->name,
+                'is_active' => '0',
+            ])
+            ->assertRedirect(route('admin.organizations.index'));
+
+        $this->assertFalse($school->fresh()->is_active);
+    }
+
+    public function test_organization_with_users_cannot_be_deleted(): void
+    {
+        $admin = User::factory()->superAdmin()->create();
+        $school = School::factory()->create();
+        User::factory()->for($school)->create();
+
+        $this->actingAs($admin)
+            ->delete(route('admin.organizations.destroy', $school))
+            ->assertSessionHas('error');
+
+        $this->assertNotSoftDeleted($school);
+    }
+
+    public function test_organization_admin_cannot_manage_organizations(): void
+    {
+        $schoolAdmin = User::factory()->schoolAdmin()->create();
+
+        $this->actingAs($schoolAdmin)->get(route('admin.organizations.index'))->assertForbidden();
+        $this->actingAs($schoolAdmin)->post(route('admin.organizations.store'), ['name' => 'X'])->assertForbidden();
+        $this->actingAs($schoolAdmin)->get(route('admin.organizations.edit', $schoolAdmin->school))->assertForbidden();
+    }
+
+    public function test_organization_list_can_be_searched(): void
+    {
+        $admin = User::factory()->superAdmin()->create();
+        School::factory()->create(['name' => 'Firma Martin']);
+        School::factory()->create(['name' => 'Firma Nitra']);
+
+        Livewire::actingAs($admin)
+            ->test(SchoolTable::class)
+            ->set('search', 'Martin')
+            ->assertSee('Firma Martin')
+            ->assertDontSee('Firma Nitra');
     }
 }

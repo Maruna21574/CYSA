@@ -22,9 +22,9 @@ class AdminPagesRenderTest extends TestCase
         $user = User::factory()->for($school)->create();
 
         foreach ([
-            route('admin.schools.index'),
-            route('admin.schools.create'),
-            route('admin.schools.edit', $school),
+            route('admin.organizations.index'),
+            route('admin.organizations.create'),
+            route('admin.organizations.edit', $school),
             route('users.index'),
             route('users.create'),
             route('users.edit', $user),

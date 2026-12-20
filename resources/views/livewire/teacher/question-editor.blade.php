@@ -104,7 +104,7 @@
                         <div class="mt-4"><x-form.checkbox name="caseSensitive" id="case-sensitive" wire:model="caseSensitive" :label="__('Rozlišovať veľké a malé písmená')" /></div>
                     @endif
                     @if (in_array($currentType, [\App\Enums\QuestionType::MultipleChoice, \App\Enums\QuestionType::FillBlank, \App\Enums\QuestionType::Matching], true))
-                        <div class="mt-3"><x-form.checkbox name="partialCredit" id="partial-credit" wire:model="partialCredit" :label="__('Čiastočné bodovanie')" :hint="__('Študent dostane pomernú časť bodov za čiastočne správnu odpoveď.')" /></div>
+                        <div class="mt-3"><x-form.checkbox name="partialCredit" id="partial-credit" wire:model="partialCredit" :label="__('Čiastočné bodovanie')" :hint="__('Zamestnanec dostane pomernú časť bodov za čiastočne správnu odpoveď.')" /></div>
                     @endif
                 @endif
             </x-card>
@@ -132,7 +132,7 @@
             </x-card>
 
             <x-card :title="__('Témy')">
-                <p class="mb-2 text-xs text-slate-500">{{ __('Témy slúžia na vyhodnotenie, v ktorých oblastiach majú študenti problémy.') }}</p>
+                <p class="mb-2 text-xs text-slate-500">{{ __('Témy slúžia na vyhodnotenie, v ktorých oblastiach majú zamestnanci problémy.') }}</p>
                 <div class="flex flex-col gap-2">
                     @foreach ($topics as $id => $name)
                         <label wire:key="topic-{{ $id }}" class="flex items-center gap-2 text-sm">

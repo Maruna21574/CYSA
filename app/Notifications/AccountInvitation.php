@@ -34,8 +34,8 @@ class AccountInvitation extends Notification implements ShouldQueue
             ->subject(__('Pozvánka do platformy :app', ['app' => config('app.name')]))
             ->greeting(__('Dobrý deň, :name,', ['name' => $notifiable->first_name]))
             ->line($school
-                ? __('škola :school vám vytvorila účet vo vzdelávacej platforme :app.', ['school' => $school, 'app' => config('app.name')])
-                : __('bol vám vytvorený účet vo vzdelávacej platforme :app.', ['app' => config('app.name')]))
+                ? __('Firma :school vám vytvorila účet vo vzdelávacej platforme :app.', ['school' => $school, 'app' => config('app.name')])
+                : __('Bol vám vytvorený účet vo vzdelávacej platforme :app.', ['app' => config('app.name')]))
             ->line(__('Na aktiváciu účtu si nastavte heslo:'))
             ->action(__('Nastaviť heslo'), $url)
             ->line(__('Odkaz je platný :days dní. Ak ste pozvánku nečakali, e-mail ignorujte.', [

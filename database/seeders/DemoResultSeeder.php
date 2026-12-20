@@ -23,12 +23,12 @@ class DemoResultSeeder extends Seeder
 {
     /** Probability of a correct answer before / after the course, per demo student. */
     private const SKILL = [
-        'student1@cysa.test' => [0.45, 0.90],
-        'student2@cysa.test' => [0.30, 0.75],
-        'student3@cysa.test' => [0.60, 0.95],
-        'student4@cysa.test' => [0.25, 0.55],
-        'student5@cysa.test' => [0.50, 0.80],
-        'student6@cysa.test' => [0.35, null], // has not finished the course yet
+        'zamestnanec1@cysa.test' => [0.45, 0.90],
+        'zamestnanec2@cysa.test' => [0.30, 0.75],
+        'zamestnanec3@cysa.test' => [0.60, 0.95],
+        'zamestnanec4@cysa.test' => [0.25, 0.55],
+        'zamestnanec5@cysa.test' => [0.50, 0.80],
+        'zamestnanec6@cysa.test' => [0.35, null], // has not finished the course yet
     ];
 
     public function run(AttemptService $attempts, ProgressService $progress): void

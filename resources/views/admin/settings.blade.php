@@ -12,8 +12,8 @@
                 :hint="__('Napríklad: V sobotu od 8:00 do 10:00 bude platforma nedostupná z dôvodu údržby.')" />
         </x-card>
 
-        <x-card :title="__('Nové školy')">
-            <x-form.checkbox name="default_gamification" :checked="$settings['default_gamification'] ?? true" :label="__('Gamifikácia je pre nové školy predvolene zapnutá')" />
+        <x-card :title="__('Nové organizácie')">
+            <x-form.checkbox name="default_gamification" :checked="$settings['default_gamification'] ?? true" :label="__('Gamifikácia je pre nové organizácie predvolene zapnutá')" />
         </x-card>
 
         <div><x-button>{{ __('Uložiť') }}</x-button></div>

@@ -5,7 +5,7 @@
     <x-analytics-filter :filter="$filter" :action="route('teacher.quizzes.results', $quiz)" :classrooms="$classrooms" />
 
     <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <x-stat :label="__('Študenti')" :value="$summary['students']" icon="users" />
+        <x-stat :label="__('Zamestnanci')" :value="$summary['students']" icon="users" />
         <x-stat :label="__('Odovzdané pokusy')" :value="$summary['attempts']" icon="shield" />
         <x-stat :label="__('Priemerná úspešnosť')" :value="Format::percent($summary['average'])" icon="chart" />
         <x-stat :label="__('Úspešné pokusy')" :value="Format::percent($summary['pass_rate'])" icon="check-circle" />
@@ -20,14 +20,14 @@
 
     <div class="grid gap-6 xl:grid-cols-5">
         <section class="xl:col-span-3" aria-labelledby="attempts-heading">
-            <h2 id="attempts-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Pokusy študentov') }}</h2>
+            <h2 id="attempts-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Pokusy zamestnancov') }}</h2>
             @if ($attempts->isEmpty())
                 <x-empty-state icon="chart" :title="__('Zatiaľ žiadne odovzdané pokusy')" />
             @else
                 <x-table.wrapper>
                     <thead class="bg-slate-50">
                         <tr>
-                            <x-table.th>{{ __('Študent') }}</x-table.th>
+                            <x-table.th>{{ __('Zamestnanec') }}</x-table.th>
                             <x-table.th>{{ __('Odovzdané') }}</x-table.th>
                             <x-table.th>{{ __('Čas') }}</x-table.th>
                             <x-table.th>{{ __('Výsledok') }}</x-table.th>

@@ -58,7 +58,7 @@ class UserController extends Controller
     {
         Gate::authorize('update', $user);
 
-        $organization = $user->school?->isCompany() ? $user->school : null;
+        $organization = $user->school;
 
         return view('users.edit', ['user' => $user, 'organization' => $organization, ...$this->formOptions($request->user(), $organization)]);
     }
@@ -112,8 +112,7 @@ class UserController extends Controller
         return [
             'roles' => collect(UserRole::assignableBy($actor->role))
                 ->mapWithKeys(fn (UserRole $role): array => [
-                    // Outside an organization the super admin picks the school or company below the role.
-                    $role->value => $actor->isSuperAdmin() && ! $organization ? $role->genericLabel() : $role->label($organization),
+                    $role->value => $role->label(),
                 ])
                 ->all(),
             'schools' => $actor->isSuperAdmin() && ! $organization
@@ -125,11 +124,11 @@ class UserController extends Controller
     private function organizationContext(Request $request): ?School
     {
         if (! $request->user()->isSuperAdmin()) {
-            return $request->user()->school?->isCompany() ? $request->user()->school : null;
+            return $request->user()->school;
         }
 
         $schoolId = (int) $request->query('school');
 
-        return $schoolId > 0 ? School::companies()->find($schoolId) : null;
+        return $schoolId > 0 ? School::find($schoolId) : null;
     }
 }

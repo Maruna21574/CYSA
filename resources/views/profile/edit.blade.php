@@ -8,10 +8,10 @@
                 <dt class="text-slate-500">{{ __('E-mail') }}</dt><dd class="font-medium">{{ $user->email }}</dd>
                 <dt class="text-slate-500">{{ __('Rola') }}</dt><dd class="font-medium">{{ $user->role->label() }}</dd>
                 @if ($user->school)
-                    <dt class="text-slate-500">{{ __('Škola') }}</dt><dd class="font-medium">{{ $user->school->name }}</dd>
+                    <dt class="text-slate-500">{{ __('Organizácia') }}</dt><dd class="font-medium">{{ $user->school->name }}</dd>
                 @endif
             </dl>
-            <p class="mt-3 text-xs text-slate-500">{{ __('Meno a e-mail spravuje administrátor školy.') }}</p>
+            <p class="mt-3 text-xs text-slate-500">{{ __('Meno a e-mail spravuje administrátor firmy.') }}</p>
         </x-card>
 
         <form method="POST" action="{{ route('profile.preferences') }}">
@@ -20,7 +20,7 @@
             <x-card :title="__('Upozornenia')" class="flex flex-col gap-4">
                 <x-form.checkbox name="email_notifications" :checked="$user->email_notifications"
                     :label="__('Posielať upozornenia aj e-mailom')"
-                    :hint="\App\Support\Terms::of('Nový kurz, nový test, blížiaci sa termín, certifikát a oznámenia učiteľa. V aplikácii ich uvidíte vždy.')" />
+                    :hint="__('Nový kurz, nový test, blížiaci sa termín, certifikát a oznámenia školiteľa. V aplikácii ich uvidíte vždy.')" />
                 <div><x-button>{{ __('Uložiť') }}</x-button></div>
             </x-card>
         </form>
@@ -37,7 +37,7 @@
         </form>
 
         <x-card :title="__('Moje údaje (GDPR)')">
-            <p class="text-sm text-slate-600">{{ \App\Support\Terms::of('Stiahnite si všetky údaje, ktoré o vás platforma uchováva (účet, triedy, progres, výsledky testov, certifikáty, notifikácie). Ak chcete účet vymazať, obráťte sa na administrátora školy.') }}</p>
+            <p class="text-sm text-slate-600">{{ __('Stiahnite si všetky údaje, ktoré o vás platforma uchováva (účet, oddelenia, progres, výsledky testov, certifikáty, notifikácie). Ak chcete účet vymazať, obráťte sa na administrátora firmy.') }}</p>
             <x-link-button variant="secondary" class="mt-3" :href="route('profile.export')"><x-icon name="download" class="size-4" />{{ __('Stiahnuť moje údaje (JSON)') }}</x-link-button>
         </x-card>
     </div>

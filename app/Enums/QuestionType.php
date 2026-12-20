@@ -26,12 +26,12 @@ enum QuestionType: string
     public function hint(): string
     {
         return match ($this) {
-            self::SingleChoice => __('Študent vyberie práve jednu možnosť.'),
-            self::MultipleChoice => __('Študent označí všetky správne možnosti.'),
-            self::TrueFalse => __('Študent rozhodne, či je tvrdenie pravdivé.'),
-            self::ShortAnswer => __('Študent napíše odpoveď; zadajte všetky akceptované znenia.'),
+            self::SingleChoice => __('Zamestnanec vyberie práve jednu možnosť.'),
+            self::MultipleChoice => __('Zamestnanec označí všetky správne možnosti.'),
+            self::TrueFalse => __('Zamestnanec rozhodne, či je tvrdenie pravdivé.'),
+            self::ShortAnswer => __('Zamestnanec napíše odpoveď; zadajte všetky akceptované znenia.'),
             self::FillBlank => __('V texte označte medzery ako [[1]], [[2]]… a ku každej zadajte akceptované odpovede.'),
-            self::Matching => __('Študent priradí každej položke vľavo správnu položku vpravo.'),
+            self::Matching => __('Zamestnanec priradí každej položke vľavo správnu položku vpravo.'),
         };
     }
 

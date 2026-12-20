@@ -98,8 +98,6 @@ class ResearchService
                 foreach ($answers[$attempt->id] ?? [] as $answer) {
                     yield [
                         $group?->code,
-                        $group?->school_type,
-                        $group?->grade,
                         $group?->classroom,
                         $attempt->quiz_id === $pre->id ? 'pre' : 'post',
                         $attempt->quiz_id,
@@ -125,7 +123,7 @@ class ResearchService
     public static function exportHeader(): array
     {
         return [
-            'research_code', 'school_type', 'grade_level', 'classroom', 'phase', 'quiz_id', 'finished_on',
+            'research_code', 'department', 'phase', 'quiz_id', 'finished_on',
             'attempt_seconds', 'attempt_percentage', 'question_id', 'question_type', 'topics', 'answered',
             'is_correct', 'points', 'max_points',
         ];
@@ -151,10 +149,10 @@ class ResearchService
     }
 
     /**
-     * Pseudonym and grouping variables per student (first classroom, grade, school type).
+     * Pseudonym and grouping variables per student (first department).
      *
      * @param  list<int>  $userIds
-     * @return Collection<int, object{code: string, classroom: string|null, grade: int|null, school_type: string|null}>
+     * @return Collection<int, object{code: string, classroom: string|null}>
      */
     private function groupLabels(array $userIds): Collection
     {
@@ -167,19 +165,16 @@ class ResearchService
             ->whereIn('classroom_user.user_id', $userIds)
             ->where('classroom_user.role', 'student')
             ->orderBy('classrooms.id')
-            ->get(['classroom_user.user_id', 'classrooms.name', 'classrooms.grade_level'])
+            ->get(['classroom_user.user_id', 'classrooms.name'])
             ->unique('user_id')
             ->keyBy('user_id');
 
         return DB::table('users')
-            ->leftJoin('schools', 'schools.id', '=', 'users.school_id')
             ->whereIn('users.id', $userIds)
-            ->get(['users.id', 'users.research_code', 'schools.type'])
+            ->get(['users.id', 'users.research_code'])
             ->mapWithKeys(fn (object $row): array => [(int) $row->id => (object) [
                 'code' => $row->research_code,
                 'classroom' => $classrooms[$row->id]->name ?? null,
-                'grade' => isset($classrooms[$row->id]) ? $classrooms[$row->id]->grade_level : null,
-                'school_type' => $row->type,
             ]]);
     }
 

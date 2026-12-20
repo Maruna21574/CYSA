@@ -25,7 +25,7 @@
                 <p class="mt-1 text-sm text-slate-600">
                     {{ $attempt->quiz->show_result === \App\Enums\ResultVisibility::AfterDue && $attempt->quiz->due_at
                         ? __('Výsledok uvidíš po termíne :date.', ['date' => $attempt->quiz->due_at->translatedFormat('j. n. Y H:i')])
-                        : __('Výsledok ti oznámi učiteľ.') }}
+                        : __('Výsledok ti oznámi školiteľ.') }}
                 </p>
             </x-card>
         @endif

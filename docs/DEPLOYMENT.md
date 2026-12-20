@@ -91,8 +91,8 @@ php artisan app:create-super-admin
 Migrácie vytvoria aj predvolené kategórie, témy kybernetickej bezpečnosti a odznaky.
 **Demo dáta (`db:seed`) sa na produkcii spustiť nedajú** – seeder to zablokuje.
 
-Potom sa prihláste ako super administrátor, vytvorte školu a jej administrátora. Ten založí
-učiteľov, triedy a importuje študentov (CSV).
+Potom sa prihláste ako super administrátor, vytvorte organizáciu a jej administrátora. Ten založí
+školiteľov, oddelenia a importuje zamestnancov (CSV).
 
 ## 7. Cron (povinné)
 
@@ -152,12 +152,12 @@ ANTHROPIC_API_KEY=sk-ant-…
 AI_PROVIDER=anthropic
 AI_MODEL=claude-opus-5      # iný model Claude podľa rozpočtu, napr. claude-sonnet-5
 AI_EFFORT=high              # low | medium | high | xhigh | max
-AI_DAILY_LIMIT=20           # generovaní na učiteľa za deň
+AI_DAILY_LIMIT=20           # generovaní na školiteľa za deň
 ```
 
-- Generovanie beží vo fronte (cron), výsledok učiteľ uvidí do 1–2 minút a dostane notifikáciu.
-- Posiela sa iba text študijného materiálu, nikdy údaje o študentoch.
-- Návrhy sú vždy koncepty – do testu sa dostanú až po schválení učiteľom.
+- Generovanie beží vo fronte (cron), výsledok školiteľ uvidí do 1–2 minút a dostane notifikáciu.
+- Posiela sa iba text študijného materiálu, nikdy údaje o zamestnancoch.
+- Návrhy sú vždy koncepty – do testu sa dostanú až po schválení školiteľom.
 - Pri modeloch Claude Opus 5 / Fable 5 je zapnutý serverový fallback pri odmietnutí požiadavky.
 
 ## 13. Presun materiálov na S3 (voliteľné)

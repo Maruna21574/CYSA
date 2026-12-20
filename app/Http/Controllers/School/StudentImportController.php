@@ -20,10 +20,9 @@ class StudentImportController extends Controller
         Gate::authorize('create', User::class);
 
         $classrooms = Classroom::visibleTo($request->user())
-            ->orderByDesc('school_year')
             ->orderBy('name')
             ->get()
-            ->mapWithKeys(fn (Classroom $classroom): array => [$classroom->id => $classroom->name.' ('.$classroom->school_year.')'])
+            ->mapWithKeys(fn (Classroom $classroom): array => [$classroom->id => $classroom->name])
             ->all();
 
         return view('school.students.import', ['classrooms' => $classrooms]);
@@ -53,6 +52,6 @@ class StudentImportController extends Controller
         }
 
         return redirect()->route('users.index', ['role' => 'student'])
-            ->with('success', trans_choice('{1} Bol importovaný :count študent.|[2,4] Boli importovaní :count študenti.|[5,*] Bolo importovaných :count študentov.', $result->created, ['count' => $result->created]));
+            ->with('success', trans_choice('{1} Bol importovaný :count zamestnanec.|[2,4] Boli importovaní :count zamestnanci.|[5,*] Bolo importovaných :count zamestnancov.', $result->created, ['count' => $result->created]));
     }
 }

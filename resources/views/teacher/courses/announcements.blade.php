@@ -7,7 +7,7 @@
             <x-card :title="__('Nové oznámenie')" class="flex flex-col gap-4">
                 <x-form.input name="title" :label="__('Nadpis')" required maxlength="255" />
                 <x-form.textarea name="body" :label="__('Text')" rows="6" required maxlength="5000" />
-                <p class="text-xs text-slate-500">{{ __('Oznámenie dostanú všetci študenti, ktorým je kurz priradený, ako notifikáciu.') }}</p>
+                <p class="text-xs text-slate-500">{{ __('Oznámenie dostanú všetci zamestnanci, ktorým je kurz priradený, ako notifikáciu.') }}</p>
                 <div><x-button>{{ __('Odoslať oznámenie') }}</x-button></div>
             </x-card>
         </form>

@@ -1,7 +1,7 @@
 <x-layouts::app :title="__('Prepnúť účet')">
     <x-page-header
         :title="__('Prepnúť účet')"
-        :description="__('Pozrite sa na aplikáciu očami učiteľa, študenta alebo administrátora. Späť sa vrátite tlačidlom „Vrátiť sa na môj účet“ v hornej lište.')"
+        :description="__('Pozrite sa na aplikáciu očami školiteľa, zamestnanca alebo administrátora. Späť sa vrátite tlačidlom „Vrátiť sa na môj účet“ v hornej lište.')"
     />
 
     <form method="GET" action="{{ route('impersonation.index') }}" class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end" role="search">
@@ -15,7 +15,7 @@
             <select id="switch-role" name="role" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30">
                 <option value="">{{ __('Všetky roly') }}</option>
                 @foreach ($roles as $option)
-                    <option value="{{ $option->value }}" @selected($role === $option)>{{ $realUser->isSuperAdmin() ? $option->genericLabel() : $option->label($realUser->school) }}</option>
+                    <option value="{{ $option->value }}" @selected($role === $option)>{{ $option->label() }}</option>
                 @endforeach
             </select>
         </div>
@@ -30,7 +30,7 @@
                 <tr>
                     <x-table.th>{{ __('Meno') }}</x-table.th>
                     <x-table.th>{{ __('Rola') }}</x-table.th>
-                    <x-table.th>{{ __('Škola / organizácia') }}</x-table.th>
+                    <x-table.th>{{ __('Organizácia') }}</x-table.th>
                     <x-table.th><span class="sr-only">{{ __('Akcie') }}</span></x-table.th>
                 </tr>
             </thead>

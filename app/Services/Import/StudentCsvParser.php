@@ -58,7 +58,7 @@ class StudentCsvParser
             if (count($rows) >= self::MAX_ROWS) {
                 fclose($stream);
 
-                throw new CsvImportException(__('Súbor môže obsahovať najviac :max študentov.', ['max' => self::MAX_ROWS]));
+                throw new CsvImportException(__('Súbor môže obsahovať najviac :max zamestnancov.', ['max' => self::MAX_ROWS]));
             }
 
             $row = ['line' => $line];
@@ -74,7 +74,7 @@ class StudentCsvParser
         fclose($stream);
 
         if ($rows === []) {
-            throw new CsvImportException(__('Súbor neobsahuje žiadnych študentov.'));
+            throw new CsvImportException(__('Súbor neobsahuje žiadnych zamestnancov.'));
         }
 
         return $rows;

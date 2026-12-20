@@ -40,8 +40,8 @@ class AnnouncementController extends Controller
         $notifier->announcement($announcement);
 
         return back()->with('success', $course->isPublished()
-            ? __('Oznámenie bolo odoslané študentom kurzu.')
-            : __('Oznámenie bolo uložené. Študenti ho uvidia po publikovaní kurzu.'));
+            ? __('Oznámenie bolo odoslané zamestnancom kurzu.')
+            : __('Oznámenie bolo uložené. Zamestnanci ho uvidia po publikovaní kurzu.'));
     }
 
     public function destroy(Course $course, Announcement $announcement): RedirectResponse

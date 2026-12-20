@@ -38,9 +38,9 @@
 
         <x-card :title="__('Ako to funguje')" class="h-fit text-sm text-slate-700">
             <ol class="list-decimal space-y-2 pl-5">
-                <li>{{ __('Text materiálu sa odošle AI službe. Neposielajú sa žiadne údaje o študentoch.') }}</li>
+                <li>{{ __('Text materiálu sa odošle AI službe. Neposielajú sa žiadne údaje o zamestnancoch.') }}</li>
                 <li>{{ __('AI navrhne otázky – trvá to zvyčajne do jednej minúty.') }}</li>
-                <li>{{ __('Návrhy sa uložia ako koncepty. Študenti ich neuvidia.') }}</li>
+                <li>{{ __('Návrhy sa uložia ako koncepty. Zamestnanci ich neuvidia.') }}</li>
                 <li>{{ __('Každú otázku skontrolujte, upravte alebo zamietnite a schváľte.') }}</li>
                 <li>{{ __('Až schválené otázky môžete pridať do testu.') }}</li>
             </ol>

@@ -4,7 +4,7 @@
 **{{ __('Meno') }}:** {{ $data['name'] }}
 **{{ __('E-mail') }}:** {{ $data['email'] }}
 @if ($data['school'])
-**{{ __('Škola / firma') }}:** {{ $data['school'] }}
+**{{ __('Firma / organizácia') }}:** {{ $data['school'] }}
 @endif
 **{{ __('Téma') }}:** {{ $data['subject'] }}
 

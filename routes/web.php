@@ -87,8 +87,6 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('admin')->name('admin.')->middleware('role:super_admin')->group(function () {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
-        Route::resource('schools', SchoolController::class)->except('show');
-        // Companies are schools of type "company" - same controller, own section.
         Route::resource('organizations', SchoolController::class)->except('show')->parameters(['organizations' => 'school']);
         Route::view('/audit-logs', 'admin.audit-logs')->name('audit-logs.index');
         Route::get('/settings', [Admin\SettingsController::class, 'edit'])->name('settings.edit');

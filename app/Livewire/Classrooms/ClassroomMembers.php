@@ -50,7 +50,7 @@ class ClassroomMembers extends Component
         $audit->log(AuditAction::ClassroomMemberAdded, $this->classroom, newValues: ['user_id' => $user->id, 'role' => $role->value]);
 
         unset($this->candidates);
-        $this->dispatch('toast', message: __(':name bol(a) pridaný(á) do triedy.', ['name' => $user->name]));
+        $this->dispatch('toast', message: __(':name bol(a) pridaný(á) do oddelenia.', ['name' => $user->name]));
     }
 
     public function remove(int $userId, AuditLogger $audit): void
@@ -62,7 +62,7 @@ class ClassroomMembers extends Component
         $this->classroom->members()->detach($member->id);
         $audit->log(AuditAction::ClassroomMemberRemoved, $this->classroom, oldValues: ['user_id' => $member->id, 'role' => $member->pivot->role]);
 
-        $this->dispatch('toast', message: __(':name bol(a) odobratý(á) z triedy.', ['name' => $member->name]));
+        $this->dispatch('toast', message: __(':name bol(a) odobratý(á) z oddelenia.', ['name' => $member->name]));
     }
 
     /**

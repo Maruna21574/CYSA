@@ -33,6 +33,6 @@ class StudentImportRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return ['file' => __('súbor'), 'classroom_id' => __('trieda')];
+        return ['file' => __('súbor'), 'classroom_id' => __('oddelenie')];
     }
 }

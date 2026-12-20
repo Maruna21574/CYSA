@@ -12,23 +12,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['name', 'grade_level', 'school_year'])]
+#[Fillable(['name'])]
 class Classroom extends Model
 {
     /** @use HasFactory<ClassroomFactory> */
     use HasFactory, SoftDeletes;
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'grade_level' => 'integer',
-        ];
-    }
 
     /**
      * @return BelongsTo<School, $this>
@@ -72,15 +60,5 @@ class Classroom extends Model
         if (! $user->isSuperAdmin()) {
             $query->where('school_id', $user->school_id);
         }
-    }
-
-    /**
-     * School year in the "2026/2027" format; a new year starts in September.
-     */
-    public static function currentSchoolYear(): string
-    {
-        $start = now()->month >= 9 ? now()->year : now()->year - 1;
-
-        return $start.'/'.($start + 1);
     }
 }

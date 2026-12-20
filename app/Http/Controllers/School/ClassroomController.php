@@ -27,7 +27,6 @@ class ClassroomController extends Controller
             ->visibleTo($request->user())
             ->when($search !== '', fn ($query) => $query->where('name', 'like', '%'.addcslashes($search, '%_\\').'%'))
             ->withCount(['students', 'teachers'])
-            ->orderByDesc('school_year')
             ->orderBy('name')
             ->paginate(25)
             ->withQueryString();
@@ -39,7 +38,7 @@ class ClassroomController extends Controller
     {
         Gate::authorize('create', Classroom::class);
 
-        return view('school.classrooms.create', ['classroom' => new Classroom(['school_year' => Classroom::currentSchoolYear()])]);
+        return view('school.classrooms.create', ['classroom' => new Classroom]);
     }
 
     public function store(ClassroomRequest $request): RedirectResponse
@@ -48,7 +47,7 @@ class ClassroomController extends Controller
 
         $this->audit->log(AuditAction::ClassroomCreated, $classroom, newValues: $request->validated());
 
-        return redirect()->route('school.classrooms.show', $classroom)->with('success', __('Trieda bola vytvorená. Teraz do nej pridajte učiteľov a študentov.'));
+        return redirect()->route('school.classrooms.show', $classroom)->with('success', __('Oddelenie bolo vytvorené. Teraz doň pridajte školiteľov a zamestnancov.'));
     }
 
     public function show(Classroom $classroom): View
@@ -76,7 +75,7 @@ class ClassroomController extends Controller
             $this->audit->log(AuditAction::ClassroomUpdated, $classroom, $old, $changes);
         }
 
-        return redirect()->route('school.classrooms.show', $classroom)->with('success', __('Trieda bola uložená.'));
+        return redirect()->route('school.classrooms.show', $classroom)->with('success', __('Oddelenie bolo uložené.'));
     }
 
     public function destroy(Classroom $classroom): RedirectResponse
@@ -86,6 +85,6 @@ class ClassroomController extends Controller
         $classroom->delete();
         $this->audit->log(AuditAction::ClassroomDeleted, $classroom);
 
-        return redirect()->route('school.classrooms.index')->with('success', __('Trieda bola odstránená.'));
+        return redirect()->route('school.classrooms.index')->with('success', __('Oddelenie bolo odstránené.'));
     }
 }

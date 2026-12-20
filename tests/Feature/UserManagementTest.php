@@ -115,25 +115,25 @@ class UserManagementTest extends TestCase
             ->assertDontSee('Cudzí');
     }
 
-    public function test_super_admin_role_filter_names_student_as_employee_too(): void
+    public function test_super_admin_role_filter_offers_company_roles(): void
     {
         $superAdmin = User::factory()->superAdmin()->create();
 
         Livewire::actingAs($superAdmin)
             ->test(UserTable::class)
-            ->assertSee('Študent / zamestnanec');
+            ->assertSee('Zamestnanec');
     }
 
-    public function test_super_admin_create_form_offers_roles_for_schools_and_companies(): void
+    public function test_super_admin_create_form_offers_company_roles(): void
     {
         $superAdmin = User::factory()->superAdmin()->create();
 
         $this->actingAs($superAdmin)
             ->get(route('users.create'))
             ->assertOk()
-            ->assertSee('Administrátor školy / firmy')
-            ->assertSee('Učiteľ / školiteľ')
-            ->assertSee('Študent / zamestnanec');
+            ->assertSee('Administrátor firmy')
+            ->assertSee('Školiteľ')
+            ->assertSee('Zamestnanec');
     }
 
     public function test_deactivation_of_foreign_user_through_livewire_is_refused(): void

@@ -15,7 +15,7 @@
     @else
         <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="note">
             <p class="font-semibold">{{ __('Toto sú iba návrhy umelej inteligencie.') }}</p>
-            <p class="mt-1">{{ __('Skontrolujte správnosť, formulácie aj správne odpovede. Študenti uvidia iba otázky, ktoré schválite a pridáte do testu.') }}</p>
+            <p class="mt-1">{{ __('Skontrolujte správnosť, formulácie aj správne odpovede. Zamestnanci uvidia iba otázky, ktoré schválite a pridáte do testu.') }}</p>
         </div>
 
         @if ($generation->warnings)

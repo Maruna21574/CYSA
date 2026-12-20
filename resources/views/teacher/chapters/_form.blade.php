@@ -14,5 +14,5 @@
     <x-form.checkbox name="requires_previous" :checked="$chapter->requires_previous"
         :label="__('Vyžaduje dokončenie predchádzajúcej kapitoly')" />
     <x-form.checkbox name="is_published" :checked="$chapter->is_published"
-        :label="__('Kapitola je viditeľná pre študentov')" />
+        :label="__('Kapitola je viditeľná pre zamestnancov')" />
 </x-card>

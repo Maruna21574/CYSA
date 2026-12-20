@@ -12,7 +12,7 @@
     </form>
 
     <x-card :title="__('Odstránenie kurzu')" class="mt-8 max-w-3xl border-red-200">
-        <p class="text-sm text-slate-600">{{ __('Kurz zmizne študentom aj učiteľom. Ak ho chcete len skryť a zachovať výsledky, radšej ho archivujte.') }}</p>
+        <p class="text-sm text-slate-600">{{ __('Kurz zmizne zamestnancom aj školiteľom. Ak ho chcete len skryť a zachovať výsledky, radšej ho archivujte.') }}</p>
         <form method="POST" action="{{ route('teacher.courses.destroy', $course) }}" class="mt-3"
               x-data @submit="if (! confirm(@js(__('Naozaj odstrániť tento kurz?')))) $event.preventDefault()">
             @csrf

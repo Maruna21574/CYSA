@@ -43,7 +43,7 @@ class CourseAssignments extends Component
         $this->validate([
             'classroomId' => ['required', 'integer'],
             ...$this->dateRules(),
-        ], attributes: ['classroomId' => __('trieda')]);
+        ], attributes: ['classroomId' => __('oddelenie')]);
 
         $classroom = Classroom::where('school_id', $this->course->school_id)->findOrFail((int) $this->classroomId);
 
@@ -142,9 +142,8 @@ class CourseAssignments extends Component
                 ->sortBy(fn (CourseAssignment $assignment): string => $assignment->classroom_id ? '0'.$assignment->classroom?->name : '1'.$assignment->user?->last_name),
             'classrooms' => Classroom::where('school_id', $this->course->school_id)
                 ->whereNotIn('id', $this->course->assignments()->whereNotNull('classroom_id')->select('classroom_id'))
-                ->orderByDesc('school_year')
                 ->orderBy('name')
-                ->get(['id', 'name', 'school_year']),
+                ->get(['id', 'name']),
         ]);
     }
 }

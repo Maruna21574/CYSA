@@ -48,16 +48,16 @@ class SearchService
         }
 
         if ($user->role === UserRole::SchoolAdmin) {
-            $sections[__('Triedy')] = Classroom::visibleTo($user)->where('name', 'like', $like)->limit(self::LIMIT)->get()
-                ->map(fn (Classroom $classroom): array => ['title' => $classroom->name, 'subtitle' => $classroom->school_year, 'url' => route('school.classrooms.show', $classroom)]);
+            $sections[__('Oddelenia')] = Classroom::visibleTo($user)->where('name', 'like', $like)->limit(self::LIMIT)->get()
+                ->map(fn (Classroom $classroom): array => ['title' => $classroom->name, 'subtitle' => null, 'url' => route('school.classrooms.show', $classroom)]);
         }
 
         if ($user->isSuperAdmin()) {
-            $sections[__('Školy')] = School::where('name', 'like', $like)->orWhere('city', 'like', $like)->limit(self::LIMIT)->get()
+            $sections[__('Organizácie')] = School::where('name', 'like', $like)->orWhere('city', 'like', $like)->limit(self::LIMIT)->get()
                 ->map(fn (School $school): array => [
                     'title' => $school->name,
                     'subtitle' => $school->city,
-                    'url' => route($school->isCompany() ? 'admin.organizations.edit' : 'admin.schools.edit', $school),
+                    'url' => route('admin.organizations.edit', $school),
                 ]);
         }
 

@@ -1,7 +1,7 @@
 @php use App\Support\Format; @endphp
 <x-layouts::app :title="__('Výskum: pred a po vzdelávaní')">
     <x-page-header :title="__('Výskum: pred a po vzdelávaní')"
-        :description="__('Porovnanie prvého pokusu vo vstupnom a výstupnom teste. Študenti sú uvedení iba pod pseudonymným kódom.')"
+        :description="__('Porovnanie prvého pokusu vo vstupnom a výstupnom teste. Zamestnanci sú uvedení iba pod pseudonymným kódom.')"
         :breadcrumbs="[['label' => __('Analytika'), 'url' => route('teacher.analytics.index')], ['label' => __('Výskum')]]" />
 
     @if ($pairs->isEmpty())
@@ -20,7 +20,7 @@
                 </select>
             </div>
             <div>
-                <label for="classroom" class="block text-xs font-medium text-slate-600">{{ __('Trieda') }}</label>
+                <label for="classroom" class="block text-xs font-medium text-slate-600">{{ __('Oddelenie') }}</label>
                 <select id="classroom" name="classroom" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm">
                     <option value="">{{ __('Všetky') }}</option>
                     @foreach ($classrooms as $id => $name)
@@ -39,7 +39,7 @@
         @php $stats = $result['stats']; @endphp
 
         <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <x-stat :label="__('Spárovaní študenti')" :value="$stats['paired']" :hint="__('vstupný: :pre, výstupný: :post', ['pre' => $stats['pre_participants'], 'post' => $stats['post_participants']])" icon="users" />
+            <x-stat :label="__('Spárovaní zamestnanci')" :value="$stats['paired']" :hint="__('vstupný: :pre, výstupný: :post', ['pre' => $stats['pre_participants'], 'post' => $stats['post_participants']])" icon="users" />
             <x-stat :label="__('Priemer pred')" :value="Format::percent($stats['mean_pre'])" icon="chart" />
             <x-stat :label="__('Priemer po')" :value="Format::percent($stats['mean_post'])" icon="chart" />
             <x-stat :label="__('Priemerné zlepšenie')" :value="$stats['mean_delta'] === null ? '—' : ($stats['mean_delta'] > 0 ? '+' : '').Format::number($stats['mean_delta'], 1).' p. b.'"
@@ -75,7 +75,7 @@
                 @endforelse
             </x-card>
 
-            <x-card :title="__('Skupiny (triedy)')">
+            <x-card :title="__('Skupiny (oddelenia)')">
                 @if ($result['groups']->isEmpty())
                     <p class="text-sm text-slate-500">{{ __('Bez údajov.') }}</p>
                 @else
@@ -92,7 +92,7 @@
         </div>
 
         <section class="mt-6" aria-labelledby="paired-heading">
-            <h2 id="paired-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Jednotliví študenti (pseudonymizovane)') }}</h2>
+            <h2 id="paired-heading" class="mb-3 text-lg font-semibold text-slate-900">{{ __('Jednotliví zamestnanci (pseudonymizovane)') }}</h2>
             @if ($result['students']->isEmpty())
                 <x-empty-state icon="users" :title="__('Zatiaľ nikto neabsolvoval oba testy')" />
             @else

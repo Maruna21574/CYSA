@@ -39,7 +39,6 @@ class PersonalDataExporter
             ],
             'classrooms' => $user->classrooms()->get()->map(fn ($classroom): array => [
                 'name' => $classroom->name,
-                'school_year' => $classroom->school_year,
                 'role' => $classroom->pivot->role,
             ])->all(),
             'course_progress' => CourseProgress::where('user_id', $user->id)->with('course:id,title')->get()->map(fn ($progress): array => [

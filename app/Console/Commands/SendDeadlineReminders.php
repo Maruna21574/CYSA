@@ -14,7 +14,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 
 #[Signature('notifications:deadlines {--hours=24 : Upozorniť na testy s termínom v najbližších N hodinách}')]
-#[Description('Upozorní študentov na blížiaci sa termín testu, ktorý ešte neodovzdali')]
+#[Description('Upozorní zamestnancov na blížiaci sa termín testu, ktorý ešte neodovzdali')]
 class SendDeadlineReminders extends Command
 {
     public function handle(CourseNotifier $notifier): int

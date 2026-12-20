@@ -1,6 +1,6 @@
 @php use App\Support\Format; @endphp
-<x-layouts::app :title="__('Prehľad učiteľa')">
-    <x-page-header :title="__('Vitajte, :name', ['name' => auth()->user()->first_name])" :description="__('Prehľad vašich kurzov, tried a výsledkov.')" />
+<x-layouts::app :title="__('Prehľad školiteľa')">
+    <x-page-header :title="__('Vitajte, :name', ['name' => auth()->user()->first_name])" :description="__('Prehľad vašich kurzov, oddelení a výsledkov.')" />
 
     <nav aria-label="{{ __('Rýchle akcie') }}" class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ([
@@ -17,7 +17,7 @@
 
     <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-stat :label="__('Kurzy')" :value="$coursesCount" :hint="__(':n publikovaných', ['n' => $publishedCourses])" icon="book" />
-        <x-stat :label="__('Študenti v mojich triedach')" :value="$studentsCount" :hint="trans_choice('{0} žiadna trieda|{1} :count trieda|[2,4] :count triedy|[5,*] :count tried', $classrooms->count(), ['count' => $classrooms->count()])" icon="users" />
+        <x-stat :label="__('Zamestnanci v mojich oddeleniach')" :value="$studentsCount" :hint="trans_choice('{0} žiadne oddelenie|{1} :count oddelenie|[2,4] :count oddelenia|[5,*] :count oddelení', $classrooms->count(), ['count' => $classrooms->count()])" icon="users" />
         <x-stat :label="__('Priemerná úspešnosť')" :value="Format::percent($summary['average'])" :hint="__(':n odovzdaných testov', ['n' => $summary['attempts']])" icon="chart" />
         <x-stat :label="__('Úspešné pokusy')" :value="Format::percent($summary['pass_rate'])" icon="check-circle" />
     </div>
@@ -36,7 +36,7 @@
         </x-card>
 
         <div class="flex flex-col gap-6">
-            <x-card :title="__('Študenti, ktorí potrebujú pomoc')">
+            <x-card :title="__('Zamestnanci, ktorí potrebujú pomoc')">
                 @forelse ($struggling as $student)
                     <div class="border-b border-slate-100 py-2 last:border-0">
                         <p class="text-sm font-medium text-slate-900">{{ $student->name }}</p>
@@ -60,14 +60,14 @@
                 @endforelse
             </x-card>
 
-            <x-card :title="__('Moje triedy')">
+            <x-card :title="__('Moje oddelenia')">
                 @forelse ($classrooms as $classroom)
                     <div class="flex justify-between border-b border-slate-100 py-2 text-sm last:border-0">
                         <span class="font-medium">{{ $classroom->name }}</span>
-                        <span class="text-slate-500">{{ trans_choice('{1} :count študent|[2,4] :count študenti|[0,*] :count študentov', $classroom->students_count, ['count' => $classroom->students_count]) }}</span>
+                        <span class="text-slate-500">{{ trans_choice('{1} :count zamestnanec|[2,4] :count zamestnanci|[0,*] :count zamestnancov', $classroom->students_count, ['count' => $classroom->students_count]) }}</span>
                     </div>
                 @empty
-                    <p class="text-sm text-slate-500">{{ __('Zatiaľ vás školský administrátor nepriradil do žiadnej triedy.') }}</p>
+                    <p class="text-sm text-slate-500">{{ __('Zatiaľ vás administrátor firmy nepriradil do žiadneho oddelenia.') }}</p>
                 @endforelse
             </x-card>
         </div>

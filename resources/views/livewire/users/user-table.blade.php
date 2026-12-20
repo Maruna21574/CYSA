@@ -14,9 +14,9 @@
 
         @if ($this->schoolOptions && ! $organization)
             <div class="sm:w-56">
-                <label for="filter-school" class="sr-only">{{ __('Škola / organizácia') }}</label>
+                <label for="filter-school" class="sr-only">{{ __('Organizácia') }}</label>
                 <select id="filter-school" wire:model.live="schoolId" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30">
-                    <option value="">{{ __('Všetky školy a organizácie') }}</option>
+                    <option value="">{{ __('Všetky organizácie') }}</option>
                     @foreach ($this->schoolOptions as $id => $name)
                         <option value="{{ $id }}">{{ $name }}</option>
                     @endforeach
@@ -43,7 +43,7 @@
                     <x-table.th>{{ __('Meno') }}</x-table.th>
                     <x-table.th>{{ __('Rola') }}</x-table.th>
                     @if ($this->schoolOptions && ! $organization)
-                        <x-table.th>{{ __('Škola / organizácia') }}</x-table.th>
+                        <x-table.th>{{ __('Organizácia') }}</x-table.th>
                     @endif
                     <x-table.th>{{ __('Posledné prihlásenie') }}</x-table.th>
                     <x-table.th>{{ __('Stav') }}</x-table.th>

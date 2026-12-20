@@ -238,7 +238,7 @@ class QuizAttemptTest extends TestCase
         $this->actingAs($this->student)
             ->get(route('attempts.show', $attempt))
             ->assertOk()
-            ->assertSee(__('Výsledok ti oznámi učiteľ.'))
+            ->assertSee(__('Výsledok ti oznámi školiteľ.'))
             ->assertDontSee(__('Prehľad odpovedí'));
 
         $this->actingAs($this->course->author)

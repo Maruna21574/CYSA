@@ -68,13 +68,9 @@ class UserTable extends Component
     #[Computed]
     public function roleOptions(): array
     {
-        $organization = $this->organization();
-
         return collect(UserRole::assignableBy(auth()->user()->role))
             ->mapWithKeys(fn (UserRole $role): array => [
-                $role->value => auth()->user()->isSuperAdmin() && ! $organization
-                    ? $role->genericLabel()
-                    : $role->label($organization),
+                $role->value => $role->label(),
             ])
             ->all();
     }
@@ -82,10 +78,10 @@ class UserTable extends Component
     public function organization(): ?School
     {
         if (! auth()->user()->isSuperAdmin() || $this->schoolId === '') {
-            return auth()->user()->school?->isCompany() ? auth()->user()->school : null;
+            return auth()->user()->school;
         }
 
-        return School::companies()->find((int) $this->schoolId);
+        return School::find((int) $this->schoolId);
     }
 
     /**
@@ -107,7 +103,7 @@ class UserTable extends Component
             ->when(UserRole::tryFrom($this->role), fn ($query, UserRole $role) => $query->where('role', $role))
             ->when($this->schoolId !== '' && auth()->user()->isSuperAdmin(), fn ($query) => $query->where('school_id', (int) $this->schoolId))
             ->when($this->status !== '', fn ($query) => $query->where('is_active', $this->status === 'active'))
-            ->with('school:id,name,type')
+            ->with('school:id,name')
             ->orderBy('last_name')
             ->orderBy('first_name')
             ->paginate(25);

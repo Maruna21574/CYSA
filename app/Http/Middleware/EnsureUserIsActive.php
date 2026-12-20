@@ -34,7 +34,7 @@ class EnsureUserIsActive
             $request->session()->regenerateToken();
 
             return redirect()->route('login')
-                ->withErrors(['email' => __('Váš účet je deaktivovaný. Kontaktujte administrátora školy.')]);
+                ->withErrors(['email' => __('Váš účet je deaktivovaný. Kontaktujte administrátora firmy.')]);
         }
 
         return $next($request);

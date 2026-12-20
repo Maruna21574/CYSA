@@ -1,6 +1,6 @@
 <div>
     <h1 class="text-xl font-semibold text-slate-900">{{ __('Prihlásenie') }}</h1>
-    <p class="mt-1 text-sm text-slate-600">{{ __('Prihlás sa účtom, ktorý ti vytvorila škola.') }}</p>
+    <p class="mt-1 text-sm text-slate-600">{{ __('Prihlás sa účtom, ktorý ti vytvorila tvoja firma.') }}</p>
 
     <form wire:submit="login" class="mt-6 flex flex-col gap-4" novalidate>
         <x-form.input name="email" type="email" :label="__('E-mail')" wire:model="email" autocomplete="username" required autofocus />
